@@ -1,0 +1,3 @@
+[submodule "pjrmi"]
+	path = pjrmi
+	url = git@github.com:deshaw/pjrmi.git
