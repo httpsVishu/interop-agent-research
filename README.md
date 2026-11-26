@@ -1,4 +1,4 @@
-# interop-agent-research
+# Interop Agent Research
 
 A small benchmark harness that tests how well LLM coding agents fix bugs in [PJRmi](https://github.com/deshaw/pjrmi), an open source bridge between Python and Java.
 
