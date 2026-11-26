@@ -1,0 +1,1 @@
+{"task": "syn_cross_01", "category": "cross", "model": "qwen/qwen3.8-27b", "trial": 0, "status": "step_limit", "resolved": false, "steps": 30, "bad_calls": 0, "stop_reason": "step_limit", "patch_lines": 0, "files_changed": [], "tokens_in": 90958, "tokens_out": 1759, "secs": 1502, "origin": "synthetic", "transcript": "results/transcripts/qwen/qwen3.8-27b/syn_cross_01_t0.json"}

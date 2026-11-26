@@ -1,0 +1,24 @@
+== waiting for the agent runs to finish Wed Nov 25 14:54:08 UTC 2026
+== checking that every task is stable on clean code Wed Nov 25 15:19:34 UTC 2026
+OK  mut_03bf2be_javatest 
+OK  mut_0433135_javatest 
+OK  mut_0433135_pythontest 
+OK  mut_53bbaa6_javatest 
+OK  mut_db08ed6_javatest 
+OK  mut_ec6d0df_pythontest 
+OK  mut_eecf2db_pythontest 
+== pairs
+| mutant | fault | python test entry | java test entry |
+|---|---|---|---|
+| 03bf2be | fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:1045 | - | 0/1 |
+| 0433135 | fault java java/src/main/java/com/deshaw/python/PythonPickle.java:930 | 0/1 | 0/1 |
+| 53bbaa6 | fault java java/src/main/java/com/deshaw/python/PythonPickle.java:403 | - | 0/1 |
+| db08ed6 | fault python python/pjrmi/__init__.py:4321 | - | 0/1 |
+| ec6d0df | fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:1506 | 0/1 | - |
+| eecf2db | fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:586 | 0/1 | - |
+== analysis Wed Nov 25 15:27:08 UTC 2026
+Traceback (most recent call last):
+  File "/home/vishu/interop-agent-research/agent-interop-bench-groq/scripts/analyze.py", line 8, in <module>
+    from interop_bench import config, report
+ModuleNotFoundError: No module named 'interop_bench'
+== all done Wed Nov 25 15:27:08 UTC 2026

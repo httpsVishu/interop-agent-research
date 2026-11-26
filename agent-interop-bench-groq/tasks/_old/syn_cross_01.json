@@ -1,0 +1,17 @@
+{
+  "id": "syn_cross_01",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "cross",
+  "issue": "Sending a very large Python integer to the Java side no longer fails the way it should. Java is meant to refuse any integer that does not fit in 64 bits and report that the size is unsupported. Now the call succeeds and Java ends up with a wrong number. For example, sending 2 to the power of 80 from Python should be refused with a clear error.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "cd python && PYTHONPATH=. python3 -m pytest tests/java_python_unpickle.py -k too_wide -x -q",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Run Python tests from the python folder with PYTHONPATH=. python3 -m pytest tests/pjrmi_tests.py tests/java_python_unpickle.py. Run Java tests with ./gradlew --offline :java:test --tests CLASSNAME.",
+  "validated": true,
+  "notes": "planted bug",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonUnpickle.java b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\nindex a90a9ff..b97bbf0 100644\n--- a/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n@@ -1032,7 +1032,7 @@ public class PythonUnpickle\n                     // value zero. More than eight means an integer too wide\n                     // for a Java long.\n                     int c = (int)(read() & 0xff);\n-                    if (c > 8) {\n+                    if (c > 12) {\n                         throw new MalformedPickleException(\n                             \"Unsupported LONG1 size \" + c + \": \" +\n                             \"integers wider than 64 bits are not supported\"\n",
+  "origin": "synthetic"
+}

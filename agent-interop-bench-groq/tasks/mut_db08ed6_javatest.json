@@ -1,0 +1,17 @@
+{
+  "id": "mut_db08ed6_javatest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "cross",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue (com.deshaw.pjrmi.PythonCallbackException: Unknown argument marshall type 'b'E'' 69         File \"/repo/python/pjrmi/__init__.py\", line 2531, in _work           )\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "./gradlew --offline :java:test --tests com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault python python/pjrmi/__init__.py:4321 ; elif arg_type == self._VALUE_FORMAT_SHMDATA: -> elif arg_type != self._VALUE_FORMAT_SHMDATA: ; tests java",
+  "injection_patch": "diff --git a/python/pjrmi/__init__.py b/python/pjrmi/__init__.py\nindex f05d2a2..86cd9eb 100644\n--- a/python/pjrmi/__init__.py\n+++ b/python/pjrmi/__init__.py\n@@ -4318,7 +4318,7 @@ public class TestInjectSource {\n                     \"No callback object found for ID %d\" % object_id\n                 )\n \n-        elif arg_type == self._VALUE_FORMAT_SHMDATA:\n+        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n             (filename,  idx) = self._read_utf16(bytes_, idx)\n             (num_elems, idx) = self._read_int32(bytes_, idx)\n             (arr_type,  idx) = self._read_char (bytes_, idx)\n",
+  "origin": "synthetic"
+}

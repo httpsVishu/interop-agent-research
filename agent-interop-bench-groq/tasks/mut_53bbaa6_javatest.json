@@ -1,0 +1,17 @@
+{
+  "id": "mut_53bbaa6_javatest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "java",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- com.deshaw.python.PickleTest.testPrimitives (org.opentest4j.AssertionFailedError: IN[10000000 <class java.lang.Integer>] != OUT[38528 <class java.lang.Integer>] ==> expected: <true> but was: <false>)\n- com.deshaw.python.PickleTest.testMap (com.deshaw.python.Dict$MissingKeyException: Missing key '10000000')\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "./gradlew --offline :java:test --tests com.deshaw.python.PickleTest.testPrimitives --tests com.deshaw.python.PickleTest.testMap",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonPickle.java:403 ; if (a[2] == 0 && a[3] == 0) { -> if (a[3] == 0 && a[3] == 0) { ; tests java",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonPickle.java b/java/src/main/java/com/deshaw/python/PythonPickle.java\nindex 82141a9..47e9cc0 100644\n--- a/java/src/main/java/com/deshaw/python/PythonPickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonPickle.java\n@@ -400,7 +400,7 @@ public class PythonPickle\n         final byte[] a =\n             myFourByteBuffer.order(ByteOrder.LITTLE_ENDIAN).putInt(0, o)\n                             .array();\n-        if (a[2] == 0 && a[3] == 0) {\n+        if (a[3] == 0 && a[3] == 0) {\n             if (a[1] == 0) {\n                 // BININT1 is for integers [0, 256), not [-128, 128).\n                 write(Operations.BININT1);\n",
+  "origin": "synthetic"
+}

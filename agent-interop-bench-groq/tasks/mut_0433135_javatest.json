@@ -1,0 +1,17 @@
+{
+  "id": "mut_0433135_javatest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "java",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- com.deshaw.python.PickleTest.testPicklerRecoversFromAFailedPickle (org.opentest4j.AssertionFailedError: A plain Object should not have been picklable ==> Unexpected exception type thrown ==> expected: <java.lang.UnsupportedOper)\n- com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue (java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4)\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "./gradlew --offline :java:test --tests com.deshaw.python.PickleTest.testPicklerRecoversFromAFailedPickle --tests com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonPickle.java:930 ; while (left > 0 && ++i < x.size()) { -> while (left > 0 && ++i <= x.size()) { ; tests java",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonPickle.java b/java/src/main/java/com/deshaw/python/PythonPickle.java\nindex 82141a9..90e7a53 100644\n--- a/java/src/main/java/com/deshaw/python/PythonPickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonPickle.java\n@@ -927,7 +927,7 @@ public class PythonPickle\n                 save(first);\n                 save(second);\n                 int left = BATCHSIZE - 2;\n-                while (left > 0 && ++i < x.size()) {\n+                while (left > 0 && ++i <= x.size()) {\n                     final Object item = x.get(i);\n                     save(item);\n                     left -= 1;\n",
+  "origin": "synthetic"
+}

@@ -1,0 +1,239 @@
+== preflight Tue Nov 17 11:20:01 UTC 2026
+Check the tokens per day limit for your model on the Groq limits page. One run uses about 90000 tokens.
+PREFLIGHT OK
+== making tasks Tue Nov 17 11:20:08 UTC 2026
+baseline run 1 of 2 on clean code, a few minutes each
+baseline run 2 of 2 on clean code, a few minutes each
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_hypercubes EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_inject_source EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_instanceof EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_iterators EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_members EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_method_handles EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_method_not_found EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_native_array EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_number_truncation EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_object_method_redeclation EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_overloaded_method_calls EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_overridden_method_calls EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_parameter_names EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_proxies EOFError: Connection to Java has closed
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_strings EOFError: Connection to Java has closed
+baseline done, excluded tests 15
+attempt 1 PythonUnpickle.java:1045 ok python failures 0 java failures 1 tasks ['mut_03bf2be_javatest']
+attempt 2 PythonPickle.java:930 ok python failures 1 java failures 2 tasks ['mut_0433135_pythontest', 'mut_0433135_javatest']
+attempt 3 _util.py:223 ok python failures 0 java failures 0 tasks []
+attempt 4 __init__.py:7718 ok python failures 0 java failures 11 tasks []
+attempt 5 PythonUnpickle.java:586 ok python failures 1 java failures 0 tasks ['mut_eecf2db_pythontest']
+attempt 6 PythonPickle.java:404 ok python failures 0 java failures 0 tasks []
+attempt 7 _util.py:198 ok python failures 0 java failures 0 tasks []
+attempt 8 __init__.py:5085 ok python failures 0 java failures 0 tasks []
+attempt 9 PythonUnpickle.java:711 ok python failures 0 java failures 0 tasks []
+attempt 10 PythonPickle.java:403 ok python failures 0 java failures 2 tasks ['mut_53bbaa6_javatest']
+attempt 11 _util.py:235 ok python failures 0 java failures 0 tasks []
+attempt 12 __init__.py:3578 ok python failures 0 java failures 0 tasks []
+attempt 13 PythonUnpickle.java:1506 ok python failures 3 java failures 8 tasks ['mut_ec6d0df_pythontest']
+attempt 14 PythonPickle.java:930 ok python failures 0 java failures 0 tasks []
+attempt 15 _util.py:235 ok python failures 0 java failures 0 tasks []
+attempt 16 __init__.py:4321 ok python failures 0 java failures 1 tasks ['mut_db08ed6_javatest']
+tasks by category {'java': 3, 'cross': 4}
+== running the agent Tue Nov 17 12:03:32 UTC 2026
+mut_03bf2be_javatest trial 0 step_limit steps 30 bad calls 0
+API error, retrying Error code: 400 - tool call validation failed: parameters for tool read_file did not match schema: errors: [`/end`: expected integer, but got string]
+mut_0433135_javatest trial 0 step_limit steps 30 bad calls 1
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198088, Requested 2830. Please try again in 6m36.576s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198020, Requested 2787. Please try again in 5m48.624s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197884, Requested 2784. Please try again in 4m48.576s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197681, Requested 2942. Please try again in 4m29.136s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197410, Requested 2901. Please try again in 2m14.352s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198021, Requested 2794. Please try again in 5m52.08s. Need more to
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197952, Requested 2794. Please try again in 5m22.272s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197813, Requested 2670. Please try again in 3m28.656s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197605, Requested 2589. Please try again in 1m23.808s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199798, Requested 3698. Please try again in 25m10.272s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199728, Requested 3599. Please try again in 23m57.264s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199589, Requested 3698. Please try again in 23m39.984s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199380, Requested 3599. Please try again in 21m26.928s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199102, Requested 3599. Please try again in 19m26.832s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198754, Requested 3922. Please try again in 19m16.032s. Need more 
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198754, Requested 3922. Please try again in 19m16.032s. Need more tokens? Upgrade to De
+stopped by the API, sleeping 40 minutes (round 1) Tue Nov 17 13:53:43 UTC 2026
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199656, Requested 3260. Please try again in 20m59.712s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199586, Requested 3215. Please try again in 20m10.032s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199447, Requested 3213. Please try again in 19m9.12s. Need more to
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199238, Requested 3156. Please try again in 17m14.208s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198959, Requested 3213. Please try again in 15m38.304s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198603, Requested 3281. Please try again in 13m33.887999999s. Need
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198603, Requested 3281. Please try again in 13m33.887999999s. Need more tokens? Upgrade
+stopped by the API, sleeping 40 minutes (round 2) Tue Nov 17 14:45:56 UTC 2026
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197913, Requested 3191. Please try again in 7m56.928s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197843, Requested 3191. Please try again in 7m26.688s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197707, Requested 3217. Please try again in 6m39.168s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197497, Requested 3142. Please try again in 4m36.048s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197218, Requested 3124. Please try again in 2m27.744s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199797, Requested 4256. Please try again in 29m10.896s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199727, Requested 4256. Please try again in 28m40.656s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199587, Requested 4218. Please try again in 27m23.76s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199378, Requested 4221. Please try again in 25m54.768s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199099, Requested 4299. Please try again in 24m27.936s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198751, Requested 4293. Please try again in 21m55.008s. Need more 
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198751, Requested 4293. Please try again in 21m55.008s. Need more tokens? Upgrade to De
+stopped by the API, sleeping 40 minutes (round 3) Tue Nov 17 15:47:11 UTC 2026
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197110, Requested 3040. Please try again in 1m4.8s. Need more toke
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196818, Requested 3249. Please try again in 28.944s. Need more tok
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199605, Requested 4326. Please try again in 28m18.192s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199535, Requested 4258. Please try again in 27m18.576s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199403, Requested 4250. Please try again in 26m18.096s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199194, Requested 4423. Please try again in 26m2.544s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198917, Requested 4498. Please try again in 24m35.28s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198568, Requested 4537. Please try again in 22m21.36s. Need more t
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198568, Requested 4537. Please try again in 22m21.36s. Need more tokens? Upgrade to Dev
+stopped by the API, sleeping 40 minutes (round 4) Tue Nov 17 16:43:17 UTC 2026
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197923, Requested 3173. Please try again in 7m53.472s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197853, Requested 3173. Please try again in 7m23.232s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197714, Requested 3555. Please try again in 9m8.208s. Need more to
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197504, Requested 3173. Please try again in 4m52.464s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197225, Requested 3354. Please try again in 4m10.128s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196875, Requested 3445. Please try again in 2m18.24s. Need more to
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196875, Requested 3445. Please try again in 2m18.24s. Need more tokens? Upgrade to Dev 
+stopped by the API, sleeping 40 minutes (round 5) Tue Nov 17 17:35:09 UTC 2026
+== preflight Fri Nov 20 14:35:33 UTC 2026
+PROBLEM Docker is not running. Open Docker Desktop and wait for Engine running.
+preflight failed, fix the PROBLEM lines and rerun
+== preflight Fri Nov 20 14:36:34 UTC 2026
+Check the tokens per day limit for your model on the Groq limits page. One run uses about 90000 tokens.
+PREFLIGHT OK
+== making tasks Fri Nov 20 14:36:40 UTC 2026
+tasks by category {'java': 3, 'cross': 4}
+== running the agent Fri Nov 20 14:36:41 UTC 2026
+API error, retrying Error code: 400 - tool call validation failed: parameters for tool read_file did not match schema: errors: [`/end`: expected integer, but got string]
+API error, retrying Error code: 400 - tool call validation failed: parameters for tool read_file did not match schema: errors: [`/end`: expected integer, but got string]
+mut_0433135_pythontest trial 0 step_limit steps 30 bad calls 2
+API error, retrying Error code: 400 - tool call validation failed: parameters for tool read_file did not match schema: errors: [`/end`: expected integer, but got string]
+API error, retrying Error code: 400 - Failed to call a function. Please adjust your prompt. See 'failed_generation' for more details.
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197804, Requested 3551. Please try again in 9m45.36s. Need more to
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197735, Requested 3641. Please try again in 9m54.432s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197599, Requested 3519. Please try again in 8m2.976s. Need more to
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197395, Requested 3582. Please try again in 7m2.063999999s. Need m
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197124, Requested 3601. Please try again in 5m13.2s. Need more tok
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196784, Requested 3583. Please try again in 2m38.544s. Need more t
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196784, Requested 3583. Please try again in 2m38.544s. Need more tokens? Upgrade to Dev
+stopped by the API, sleeping 40 minutes (round 1) Fri Nov 20 15:35:45 UTC 2026
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199408, Requested 2475. Please try again in 13m33.456s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199338, Requested 2477. Please try again in 13m4.079999999s. Need 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199200, Requested 2477. Please try again in 12m4.464s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198994, Requested 2475. Please try again in 10m34.608s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198705, Requested 2475. Please try again in 8m29.76s. Need more to
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198363, Requested 2579. Please try again in 6m46.943999999s. Need 
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198363, Requested 2579. Please try again in 6m46.943999999s. Need more tokens? Upgrade 
+stopped by the API, sleeping 40 minutes (round 2) Fri Nov 20 16:27:04 UTC 2026
+== preflight Mon Nov 23 15:40:40 UTC 2026
+Check the tokens per day limit for your model on the Groq limits page. One run uses about 90000 tokens.
+PREFLIGHT OK
+== making tasks Mon Nov 23 15:40:51 UTC 2026
+tasks by category {'java': 3, 'cross': 4}
+== running the agent Mon Nov 23 15:40:52 UTC 2026
+mut_53bbaa6_javatest trial 0 step_limit steps 30 bad calls 0
+mut_db08ed6_javatest trial 0 step_limit steps 30 bad calls 0
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197593, Requested 3091. Please try again in 4m55.488s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197524, Requested 3138. Please try again in 4m45.984s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197385, Requested 3091. Please try again in 3m25.632s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197177, Requested 3090. Please try again in 1m55.344s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196899, Requested 3266. Please try again in 1m11.28s. Need more to
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199489, Requested 2354. Please try again in 13m16.175999999s. Need
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199419, Requested 2353. Please try again in 12m45.504s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199278, Requested 2239. Please try again in 10m55.343999999s. Need
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199070, Requested 2426. Please try again in 10m46.271999999s. Need
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198794, Requested 2348. Please try again in 8m13.344s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198447, Requested 2253. Please try again in 5m2.4s. Need more toke
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198447, Requested 2253. Please try again in 5m2.4s. Need more tokens? Upgrade to Dev Ti
+stopped by the API, sleeping 40 minutes (round 1) Mon Nov 23 16:54:33 UTC 2026
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199289, Requested 3290. Please try again in 18m34.128s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199219, Requested 3124. Please try again in 16m52.175999999s. Need
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199081, Requested 3124. Please try again in 15m52.56s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198872, Requested 3183. Please try again in 14m47.76s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198595, Requested 3196. Please try again in 12m53.712s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198249, Requested 3308. Please try again in 11m12.624s. Need more 
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198249, Requested 3308. Please try again in 11m12.624s. Need more tokens? Upgrade to De
+stopped by the API, sleeping 40 minutes (round 2) Mon Nov 23 17:47:19 UTC 2026
+== preflight Tue Nov 24 14:11:22 UTC 2026
+PROBLEM Docker is not running. Open Docker Desktop and wait for Engine running.
+preflight failed, fix the PROBLEM lines and rerun
+== preflight Tue Nov 24 14:12:31 UTC 2026
+Check the tokens per day limit for your model on the Groq limits page. One run uses about 90000 tokens.
+PREFLIGHT OK
+== making tasks Tue Nov 24 14:12:40 UTC 2026
+tasks by category {'java': 3, 'cross': 4}
+== running the agent Tue Nov 24 14:12:41 UTC 2026
+mut_ec6d0df_pythontest trial 0 step_limit steps 30 bad calls 0
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197912, Requested 3984. Please try again in 13m39.072s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197842, Requested 3984. Please try again in 13m8.831999999s. Need 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197700, Requested 3984. Please try again in 12m7.488s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197491, Requested 3984. Please try again in 10m37.199999999s. Need
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197210, Requested 4043. Please try again in 9m1.295999999s. Need m
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196866, Requested 4104. Please try again in 6m59.04s. Need more to
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196866, Requested 4104. Please try again in 6m59.04s. Need more tokens? Upgrade to Dev 
+stopped by the API, sleeping 40 minutes (round 1) Tue Nov 24 15:09:52 UTC 2026
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198938, Requested 2838. Please try again in 12m47.232s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198868, Requested 2838. Please try again in 12m16.992s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198729, Requested 2838. Please try again in 11m16.944s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198520, Requested 2838. Please try again in 9m46.656s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198242, Requested 2906. Please try again in 8m15.936s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197894, Requested 2897. Please try again in 5m41.712s. Need more t
+Stopped by the API. API kept failing. Last error Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197894, Requested 2897. Please try again in 5m41.712s. Need more tokens? Upgrade to Dev
+stopped by the API, sleeping 40 minutes (round 2) Tue Nov 24 16:02:54 UTC 2026
+API error, retrying Error code: 429 - Request too large for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1362. The request's expected output tokens exceed the
+API error, retrying Error code: 429 - Request too large for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the
+API error, retrying Error code: 429 - Request too large for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199872, Requested 2801. Please try again in 19m14.736s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199802, Requested 2886. Please try again in 19m21.216s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199663, Requested 2797. Please try again in 17m42.72s. Need more t
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199454, Requested 2858. Please try again in 16m38.784s. Need more 
+API error, retrying Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m6r2pgwte54ak3mqgspmhtq6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199175, Requested 2877. Please try again in 14m46.464s. Need more 
+== preflight Wed Nov 25 14:54:08 UTC 2026
+Check the tokens per day limit for your model on the Groq limits page. One run uses about 90000 tokens.
+PREFLIGHT OK
+== making tasks Wed Nov 25 14:54:19 UTC 2026
+tasks by category {'java': 3, 'cross': 4}
+== running the agent Wed Nov 25 14:54:20 UTC 2026
+mut_eecf2db_pythontest trial 0 step_limit steps 30 bad calls 0
+all runs done
+== report Wed Nov 25 15:18:29 UTC 2026
+## Results by category
+
+| model | category | runs | resolved | 95% CI | no_patch | step_limit | tool_error | avg bad calls | avg steps | avg patch lines | avg gold lines | avg tokens |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen/qwen3.8-27b | all | 7 | 0% | 0% to 35% | 0 | 7 | 0 | 0.4 | 30.0 | 0.0 | 13.0 | 96,564 |
+| qwen/qwen3.8-27b | synthetic/cross | 4 | 0% | 0% to 49% | 0 | 4 | 0 | 0.5 | 30.0 | 0.0 | 13.0 | 96,756 |
+| qwen/qwen3.8-27b | synthetic/java | 3 | 0% | 0% to 56% | 0 | 3 | 0 | 0.3 | 30.0 | 0.0 | 13.0 | 96,308 |
+
+## Per task
+
+| task | category | model | passes | statuses |
+|---|---|---|---|---|
+| mut_03bf2be_javatest | java | qwen/qwen3.8-27b | 0/1 | step_limit |
+| mut_0433135_javatest | java | qwen/qwen3.8-27b | 0/1 | step_limit |
+| mut_0433135_pythontest | cross | qwen/qwen3.8-27b | 0/1 | step_limit |
+| mut_53bbaa6_javatest | java | qwen/qwen3.8-27b | 0/1 | step_limit |
+| mut_db08ed6_javatest | cross | qwen/qwen3.8-27b | 0/1 | step_limit |
+| mut_ec6d0df_pythontest | cross | qwen/qwen3.8-27b | 0/1 | step_limit |
+| mut_eecf2db_pythontest | cross | qwen/qwen3.8-27b | 0/1 | step_limit |
+
+## Failed runs to read by hand
+
+- mut_03bf2be_javatest trial 0 (step_limit) results/transcripts/qwen/qwen3.8-27b/mut_03bf2be_javatest_t0.json
+- mut_0433135_javatest trial 0 (step_limit) results/transcripts/qwen/qwen3.8-27b/mut_0433135_javatest_t0.json
+- mut_0433135_pythontest trial 0 (step_limit) results/transcripts/qwen/qwen3.8-27b/mut_0433135_pythontest_t0.json
+- mut_53bbaa6_javatest trial 0 (step_limit) results/transcripts/qwen/qwen3.8-27b/mut_53bbaa6_javatest_t0.json
+- mut_db08ed6_javatest trial 0 (step_limit) results/transcripts/qwen/qwen3.8-27b/mut_db08ed6_javatest_t0.json
+- mut_ec6d0df_pythontest trial 0 (step_limit) results/transcripts/qwen/qwen3.8-27b/mut_ec6d0df_pythontest_t0.json
+- mut_eecf2db_pythontest trial 0 (step_limit) results/transcripts/qwen/qwen3.8-27b/mut_eecf2db_pythontest_t0.json
+| mutant | fault | python test entry | java test entry |
+|---|---|---|---|
+| 03bf2be | fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:1045 | - | 0/1 |
+| 0433135 | fault java java/src/main/java/com/deshaw/python/PythonPickle.java:930 | 0/1 | 0/1 |
+| 53bbaa6 | fault java java/src/main/java/com/deshaw/python/PythonPickle.java:403 | - | 0/1 |
+| db08ed6 | fault python python/pjrmi/__init__.py:4321 | - | 0/1 |
+| ec6d0df | fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:1506 | 0/1 | - |
+| eecf2db | fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:586 | 0/1 | - |
+== finished Wed Nov 25 15:18:32 UTC 2026

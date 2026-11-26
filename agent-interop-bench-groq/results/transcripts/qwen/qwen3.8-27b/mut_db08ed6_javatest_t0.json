@@ -1,0 +1,246 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && ./gradlew --offline :java:test --tests com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue 2>&1 | tail -40"
+      },
+      "output": "[exit 0]\n\n> Task :java:processTestResources NO-SOURCE\n> Task :java:testClasses\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :cpp:compileDebugCpp\n> Task :cpp:linkDebug\n> Task :java:jni:compileDebugCpp\n> Task :java:jni:linkDebug\n\n> Task :java:test\nWARNING: Using incubator modules: jdk.incubator.vector\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    com.deshaw.pjrmi.PythonCallbackException at PJRmiTest.java:84\n        Caused by: java.lang.Exception at NativeConstructorAccessorImpl.java:-2\n\n1 test completed, 1 failed\n\n> Task :java:test FAILED\n[Incubating] Problems report is available at: file:///repo/build/reports/problems/problems-report.html\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILED in 18s\n18 actionable tasks: 7 executed, 11 up-to-date\n"
+    },
+    {
+      "step": 2,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '2500,2560p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n(arg)\n\n                        # What we'll give back to Java. If this raises an exception\n                        # then we throw that back to the Java side and let it deal\n                        # with it. All the formatting of the result is done under\n                        # the try so that we also see exceptions for that on the\n                        # Java side.\n                        try:\n                            # Pull the function into our local context, call it,\n                            # and render the result into the appropriate payload\n                            function = str2obj(func_name)\n                            result = self._format_by_class(klass, function(*args))\n                            is_exception = False\n\n                        except JavaException as e:\n                            result = self._format_by_class(self._get_class(e._type_id), e)\n                            is_exception = True\n\n                        except Exception as e:\n                            (_, _, tb) = sys.exc_info()\n                            result = self._format_by_class(\n                                self._java_lang_Exception,\n                                self._java_lang_Exception(\n                                    \"Calling Python function %s raised exception: %s\\n%s\" %\n                                    (func_name, e, _tb2jexstr(tb))\n                                )\n                            )\n                            is_exception"
+    },
+    {
+      "step": 3,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"Unknown argument marshall type\" python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n4337:            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n"
+    },
+    {
+      "step": 4,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4280,4360p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nif arg is None:\n                raise ValueError(\n                    \"No callback object found for ID %d\" % object_id\n                )\n\n        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n            (filename,  idx) = self._read_utf16(bytes_, idx)\n            (num_elems, idx) = self._read_int32(bytes_, idx)\n            (arr_type,  idx) = self._read_char (bytes_, idx)\n\n            # Read the data\n            try:\n                arg = pjrmi.extension.read_array(filename,\n                                                 num_elems,\n                                                 arr_type.encode('utf-8'))\n            except (NameError,AttributeError) as e:\n                raise ValueError(\n                    \"Cannot read SHM data without the extension\"\n                ) from e\n\n        else:\n            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n                             (arg_type, ord(arg_type)))\n\n        # Give back what we got and the new index\n        return (arg, idx)\n\n\n    def _get_class(self, type_id: int) -> type:\n        \"\"\"\n        Get the Class instance for a given type ID.\n        \"\"\"\n\n        try:\n            klass = self._classes_by_id[type_id]\n        except KeyError:\n            klass = self._request_class(type_id)\n            self._classes_by_id  [klass._type_id]   = klass\n            self._classes_by_name[klass._classname] = klass\n\n        return klass\n\n\n    def _request_class(self, type_id_or_name: Union[int,str]) -> type:\n   "
+    },
+    {
+      "step": 5,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4200,4285p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nes,int]:\n        \"\"\"\n        Reads a byte array from some data looking like [int32:size][byte[]:data]\n        from a byte buffer.\n\n        :param bytes_: The buffer to read from.\n        :param index:  The offset to read at.\n\n        :return: The bytes, and the new offset into the byte buffer.\n\n        :raises IOError: if the buffer or the declared length was malformed;\n                         see ``_read_sized_bytes``.\n        \"\"\"\n        return self._read_sized_bytes(bytes_, index,\n                                      self._read_int32, _STRUCT_INT32.size)\n\n\n    def _read_int8_array(self,\n                         bytes_: bytes,\n                         index : int) ->  tuple[numpy.ndarray,int]:\n        \"\"\"\n        Reads an array of 8 bit integers array from some data looking like\n        [int32:size][byte[]:data] from a byte buffer.\n\n        :return: An array-like of int8s, the new offset into the byte buffer.\n        \"\"\"\n\n        # Hand off to the version which reads the values as a string\n        (byte_array, index) = self._read_byte_array(bytes_, index)\n\n        # Convert to an array of int8s\n        int8_array = numpy.array(bytearray(byte_array)).astype(numpy.int8)\n\n        return (int8_array, index)\n\n\n    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n        \"\"\"\n        Reads a function call argument from the stream. This might be by reference\n        or by (compressed) value.\n\n        :return: The argument, the new offset into the byte"
+    },
+    {
+      "step": 6,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4233,4285p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nes,int]:\n        \"\"\"\n        Reads a byte array from some data looking like [int32:size][byte[]:data]\n        from a byte buffer.\n\n        :param bytes_: The buffer to read from.\n        :param index:  The offset to read at.\n\n        :return: The bytes, and the new offset into the byte buffer.\n\n        :raises IOError: if the buffer or the declared length was malformed;\n                         see ``_read_sized_bytes``.\n        \"\"\"\n        return self._read_sized_bytes(bytes_, index,\n                                      self._read_int32, _STRUCT_INT32.size)\n\n\n    def _read_int8_array(self,\n                         bytes_: bytes,\n                         index : int) ->  tuple[numpy.ndarray,int]:\n        \"\"\"\n        Reads an array of 8 bit integers array from some data looking like\n        [int32:size][byte[]:data] from a byte buffer.\n\n        :return: An array-like of int8s, the new offset into the byte buffer.\n        \"\"\"\n\n        # Hand off to the version which reads the values as a string\n        (byte_array, index) = self._read_byte_array(bytes_, index)\n\n        # Convert to an array of int8s\n        int8_array = numpy.array(bytearray(byte_array)).astype(numpy.int8)\n\n        return (int8_array, index)\n\n\n    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n        \"\"\"\n        Reads a function call argument from the stream. This might be by reference\n        or by (compressed) value.\n\n        :return: The argument, the new offset into the byte"
+    },
+    {
+      "step": 7,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"_read_argument\" python/pjrmi/__init__.py | head"
+      },
+      "output": "[exit 0]\n2316:                            (arg, idx) = self._read_argument(payload, idx)\n2324:                            (arg,  idx) = self._read_argument(payload, idx)\n2396:                            (arg, idx) = self._read_argument(payload, idx)\n2404:                            (arg,  idx) = self._read_argument(payload, idx)\n2531:                            (arg, idx) = self._read_argument(payload, idx)\n2625:                            (arg, idx) = self._read_argument(payload, idx)\n2727:                        (value,  idx) = self._read_argument(payload, idx)\n4280:    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n"
+    },
+    {
+      "step": 8,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4280,4360p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nif arg is None:\n                raise ValueError(\n                    \"No callback object found for ID %d\" % object_id\n                )\n\n        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n            (filename,  idx) = self._read_utf16(bytes_, idx)\n            (num_elems, idx) = self._read_int32(bytes_, idx)\n            (arr_type,  idx) = self._read_char (bytes_, idx)\n\n            # Read the data\n            try:\n                arg = pjrmi.extension.read_array(filename,\n                                                 num_elems,\n                                                 arr_type.encode('utf-8'))\n            except (NameError,AttributeError) as e:\n                raise ValueError(\n                    \"Cannot read SHM data without the extension\"\n                ) from e\n\n        else:\n            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n                             (arg_type, ord(arg_type)))\n\n        # Give back what we got and the new index\n        return (arg, idx)\n\n\n    def _get_class(self, type_id: int) -> type:\n        \"\"\"\n        Get the Class instance for a given type ID.\n        \"\"\"\n\n        try:\n            klass = self._classes_by_id[type_id]\n        except KeyError:\n            klass = self._request_class(type_id)\n            self._classes_by_id  [klass._type_id]   = klass\n            self._classes_by_name[klass._classname] = klass\n\n        return klass\n\n\n    def _request_class(self, type_id_or_name: Union[int,str]) -> type:\n   "
+    },
+    {
+      "step": 9,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4280,4300p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n        \"\"\"\n        Reads a function call argument from the stream. This might be by reference\n        or by (compressed) value.\n\n        :return: The argument, the new offset into the byte buffer.\n        \"\"\"\n\n        (arg_type, idx) = self._read_byte(bytes_, idx)\n        if arg_type == self._VALUE_FORMAT_REFERENCE:\n            (type_id, idx) = self._read_int32(bytes_, idx)\n            (handle,  idx) = self._read_int64(bytes_, idx)\n            (raw_len, idx) = self._read_int32(bytes_, idx)\n            if raw_len >= 0:\n                raw  = bytes_[idx : idx + raw_len]\n                idx += raw_len\n            else:\n                raw = None\n            arg = self._create_object(type_id, handle, raw)\n\n        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n"
+    },
+    {
+      "step": 10,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"_VALUE_FORMAT\" python/pjrmi/__init__.py | head -30"
+      },
+      "output": "[exit 0]\nE_FORMAT_SHMDATA                  = b'E'\n215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\n216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\n218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\n219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\n220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\n242:    _ACCEPTED_VALUE_FORMATS = frozenset((\n243:        _VALUE_FORMAT_REFERENCE,\n244:        _VALUE_FORMAT_RAW_PICKLE,\n245:        _VALUE_FORMAT_SNAPPY_PICKLE,\n246:        _VALUE_FORMAT_PYTHON_REFERENCE,\n247:        _VALUE_FORMAT_SHMDATA,\n248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\n249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\n1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\n1107:                value_format = self._VALUE_FORMAT_SNAPPY_PICKLE\n1110:                value_format = self._VALUE_FORMAT_BESTEFFORT_PICKLE\n1112:                value_format = self._VALUE_FORMAT_RAW_PICKLE\n1124:            value_format = self._VALUE_FORMAT_SHMDATA\n1166:                self._VALUE_FORMAT_SNAPPY_PICKLE if as_value else \\\n1167:                self._VALUE_FORMAT_REFERENCE\n2165:        if value_format in (self._VALUE_FORMAT_SNAPPY_PICKLE,\n2166:                            self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE):\n2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\n4289:        if arg_type == self._VALUE_FORMAT_REFERENCE:\n4300:        elif arg_type == self._VALUE_FORMAT_RAW"
+    },
+    {
+      "step": 11,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '205,250p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nb'D'\n    _VALUE_FORMAT_SHMDATA                  = b'E'\n    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\n    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\n    # Expose some of these for the public user\n    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\n    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\n    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\n\n    # TypeFlags (corresponds to values in PJRmi.TypeFlags)\n    _TYPE_FLAGS_IS_PRIMITIVE            = 1 << 0\n    _TYPE_FLAGS_IS_THROWABLE            = 1 << 1\n    _TYPE_FLAGS_IS_INTERFACE            = 1 << 2\n    _TYPE_FLAGS_IS_ENUM                 = 1 << 3\n    _TYPE_FLAGS_IS_ARRAY                = 1 << 4\n    _TYPE_FLAGS_IS_FUNCTIONAL_INTERFACE = 1 << 5\n\n    # MethodFlags (corresponds to values in PJRmi.MethodFlags)\n    _METHOD_FLAGS_IS_STATIC     = 1 << 0\n    _METHOD_FLAGS_IS_DEPRECATED = 1 << 1\n    _METHOD_FLAGS_IS_EXPLICIT   = 1 << 2\n    _METHOD_FLAGS_HAS_KWARGS    = 1 << 3\n    _METHOD_FLAGS_IS_DEFAULT    = 1 << 8\n\n    # Types of method invocation\n    SYNC_MODE_SYNCHRONOUS = b'S'\n    SYNC_MODE_JAVA_THREAD = b'J'\n\n    # Accepted values for various kwargs (for faster access)\n    _ACCEPTED_VALUE_FORMATS = frozenset((\n        _VALUE_FORMAT_REFERENCE,\n        _VALUE_FORMAT_RAW_PICKLE,\n        _VALUE_FORMAT_SNAPPY_PICKLE,\n        _VALUE_FORMAT_PYTHON_REFERENCE,\n        _VALUE_FORMAT_SHMDATA,\n        _VALUE_FORMAT_BESTEFFORT_PICKLE,\n        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE"
+    },
+    {
+      "step": 12,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"SHMDATA\\|shmd\" python/pjrmi/__init__.py | head -40"
+      },
+      "output": "[exit 0]\nist()\n803:                    self._shmdata_tidylists.append(self._shmdata_files)\n804:                    while len(self._shmdata_tidylists) > 0:\n805:                        tidylist = self._shmdata_tidylists.pop()\n815:            LOG.debug(\"Started a shmdata cleaner thread\")\n834:                self._shmdata_tidylists.append(self._shmdata_files)\n835:                while self._shmdata_tidylists:\n836:                    tidylist = self._shmdata_tidylists.pop()\n1116:            self._use_shmdata              and\n1124:            value_format = self._VALUE_FORMAT_SHMDATA\n2173:    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:\n2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\n3015:                          allow_format_shmdata: bool = True) -> bytes:\n3073:                                            allow_format_shmdata=allow_format_shmdata)\n3078:    def _can_format_shmdata(self, value: Any, klass: type) -> bool:\n3085:        if not (self._use_shmdata and self._transport.is_localhost()):\n3164:    def _format_shmdata(self,\n3180:                                         allow_format_shmdata=False)\n3187:        self._shmdata_files.append(native_filename)\n3189:        return (self._ARGUMENT_SHMDATA +\n3199:                         allow_format_shmdata: bool = True) -> bytes:\n3375:                elif allow_format_shmdata and self._can_format_shmdata(value, klass):\n3377:                    return self._format_shmdata(klass, value, stric"
+    },
+    {
+      "step": 13,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '2160,2210p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\ne: bytes, payload: bytes) -> Any:\n        # We are receiving the components of a JniPJRmi$ArrayHandle\n        # which we will use to read an array, in the following format:\n        #  byte    : Return format\n        #  int32   : Length of filename\n        #  byte[]  : Filename\n        #  int32   : Number of elements in the array\n        #  int16   : Type of the array\n\n        # Read in the return format. The Java side should be sending us the\n        # right thing so we `assert` that this is the case.\n        (value_format, idx) = self._read_byte(payload, 0)\n        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\n               'Got the wrong value format: %s' % value_format\n\n        # Read each component of the JniPJRmi$ArrayHandle\n        (filename,   idx) = self._read_utf16(payload, idx)\n        (num_elems,  idx) = self._read_int32(payload, idx)\n        (arr_type,   idx) = self._read_char( payload, idx)\n\n        # Read the array\n        return pjrmi.extension.read_array(filename,\n                                          num_elems,\n                                          arr_type.encode('utf-8'))\n\n\n    def _handle_empty_ack(self, msg_type: bytes, payload: bytes) -> None:\n        # Nothing in this\n        return None\n\n\n    def _handle_array_length(self, msg_type: bytes, payload: bytes) -> int:\n        # This is an int\n        value = self._read_int32(payload, 0)[0]\n        return value\n\n\n    def _handle_python_reference(self, msg_type: bytes, payload: bytes)"
+    },
+    {
+      "step": 14,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"_handle_\" python/pjrmi/__init__.py | head -40"
+      },
+      "output": "[exit 0]\nFERENCE : self._handle_python_reference,\n374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\n561:        # We can now map the handlers for _handle_arbitrary_item\n562:        self._handle_arbitrary_item_handlers = {\n700:                            self._handle_pending_drops()\n1769:                self._handle_incoming_request(msg_type, thread_id, payload)\n1876:    def _handle_object_reference(self,\n1895:    def _handle_type_description(self,\n2090:    def _handle_arbitrary_item(self, msg_type: bytes, payload: bytes) -> Any:\n2098:        handler = self._handle_arbitrary_item_handlers.get(type_id)\n2116:    def _handle_exception(self, msg_type: bytes, payload: bytes) -> None:\n2138:    def _handle_ascii_value(self, msg_type: bytes, payload: bytes) -> str:\n2144:    def _handle_utf16_value(self, msg_type: bytes, payload: bytes) -> str:\n2150:    def _handle_pickle_bytes(self, msg_type: bytes, payload: bytes) -> Any:\n2173:    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:\n2199:    def _handle_empty_ack(self, msg_type: bytes, payload: bytes) -> None:\n2204:    def _handle_array_length(self, msg_type: bytes, payload: bytes) -> int:\n2210:    def _handle_python_reference(self, msg_type: bytes, payload: bytes) -> Any:\n2223:    def _handle_incoming_request(self,\n5928:    def _handle_pending_drops(self) -> None:\n6272:def _handle_pickle_bytes_create_object(pjrmi_id: int,\n6276:    Special helper method for ``_handle_pickle_bytes()`` which can f"
+    },
+    {
+      "step": 15,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '340,380p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n list()\n        self._service_name       = None\n        self._connected          = False\n        self._eof                = False\n        self._JavaClass          = _JavaClass\n        self._use_shmdata        = use_shm_arg_passing\n        self._shmdata_files      = list()\n        self._shmdata_tidylists  = list()\n        self._thread_id_xor      = random.randint(0, 0x7fffffffffffffff)\n\n        # The handlers for different message types. We use these like a type of\n        # switch statement. It also makes profiling easier since we can see what\n        # method is being called and how long it's taking.\n        self._handlers = {\n            self._OBJECT_REFERENCE : self._handle_object_reference,\n            self._TYPE_DESCRIPTION : self._handle_type_description,\n            self._ARBITRARY_ITEM   : self._handle_arbitrary_item,\n            self._EXCEPTION        : self._handle_exception,\n            self._ASCII_VALUE      : self._handle_ascii_value,\n            self._UTF16_VALUE      : self._handle_utf16_value,\n            self._PICKLE_BYTES     : self._handle_pickle_bytes,\n            self._EMPTY_ACK        : self._handle_empty_ack,\n            self._ARRAY_LENGTH     : self._handle_array_length,\n            self._PYTHON_REFERENCE : self._handle_python_reference,\n            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\n        }\n\n\n    def __del__(self) -> None:\n        # Drop the connection upon deletion and remove ourselves from the global\n        # table of i"
+    },
+    {
+      "step": 16,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"_VALUE_FORMAT_SHMDATA\\|_SHMDATA_BYTES\\|_VALUE_FORMAT_\" python/pjrmi/__init__.py | head -40"
+      },
+      "output": "[exit 0]\n    _VALUE_FORMAT_SNAPPY_PICKLE,\n246:        _VALUE_FORMAT_PYTHON_REFERENCE,\n247:        _VALUE_FORMAT_SHMDATA,\n248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\n249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\n374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\n1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\n1107:                value_format = self._VALUE_FORMAT_SNAPPY_PICKLE\n1110:                value_format = self._VALUE_FORMAT_BESTEFFORT_PICKLE\n1112:                value_format = self._VALUE_FORMAT_RAW_PICKLE\n1124:            value_format = self._VALUE_FORMAT_SHMDATA\n1166:                self._VALUE_FORMAT_SNAPPY_PICKLE if as_value else \\\n1167:                self._VALUE_FORMAT_REFERENCE\n2165:        if value_format in (self._VALUE_FORMAT_SNAPPY_PICKLE,\n2166:                            self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE):\n2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\n4289:        if arg_type == self._VALUE_FORMAT_REFERENCE:\n4300:        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n4309:        elif arg_type == self._VALUE_FORMAT_SNAPPY_PICKLE:\n4313:        elif arg_type == self._VALUE_FORMAT_PYTHON_REFERENCE:\n4321:        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n4731:                                       self._VALUE_FORMAT_REFERENCE)\n5281:                                         self._VALUE_FORMAT_REFERENCE,\n6763:                                        self._pjrmi._VALUE_FORMAT_RE"
+    },
+    {
+      "step": 17,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"_VALUE_FORMAT_SHMDATA\\s*=\\|_SHMDATA_BYTES\\s*=\\|_VALUE_FORMAT_PYTHON_REFERENCE\\s*=\" python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n193:    _SHMDATA_BYTES         = b'r' # Server to client\n213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\n214:    _VALUE_FORMAT_SHMDATA                  = b'E'\n"
+    },
+    {
+      "step": 18,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '180,260p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nE            = 1 << 0\n    _TYPE_FLAGS_IS_THROWABLE            = 1 << 1\n    _TYPE_FLAGS_IS_INTERFACE            = 1 << 2\n    _TYPE_FLAGS_IS_ENUM                 = 1 << 3\n    _TYPE_FLAGS_IS_ARRAY                = 1 << 4\n    _TYPE_FLAGS_IS_FUNCTIONAL_INTERFACE = 1 << 5\n\n    # MethodFlags (corresponds to values in PJRmi.MethodFlags)\n    _METHOD_FLAGS_IS_STATIC     = 1 << 0\n    _METHOD_FLAGS_IS_DEPRECATED = 1 << 1\n    _METHOD_FLAGS_IS_EXPLICIT   = 1 << 2\n    _METHOD_FLAGS_HAS_KWARGS    = 1 << 3\n    _METHOD_FLAGS_IS_DEFAULT    = 1 << 8\n\n    # Types of method invocation\n    SYNC_MODE_SYNCHRONOUS = b'S'\n    SYNC_MODE_JAVA_THREAD = b'J'\n\n    # Accepted values for various kwargs (for faster access)\n    _ACCEPTED_VALUE_FORMATS = frozenset((\n        _VALUE_FORMAT_REFERENCE,\n        _VALUE_FORMAT_RAW_PICKLE,\n        _VALUE_FORMAT_SNAPPY_PICKLE,\n        _VALUE_FORMAT_PYTHON_REFERENCE,\n        _VALUE_FORMAT_SHMDATA,\n        _VALUE_FORMAT_BESTEFFORT_PICKLE,\n        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\n    ))\n    _ACCEPTED_SYNC_MODES = frozenset((\n        SYNC_MODE_SYNCHRONOUS,\n        SYNC_MODE_JAVA_THREAD\n    ))\n\n    # Java can't represent arrays which are any larger than this value\n    # (inclusive). Integer.MAX_VALUE is 2^31-1, but some VMs reserve a few\n    # header words and refuse anything within 8 of it, so the real ceiling is\n    # eight lower. This guards what we send; the receiving Java class states\n    # the same ceiling for itself where it allocates the array. A value"
+    },
+    {
+      "step": 19,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '185,215p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n    _CALLBACK              = b'j' # Server to client\n    _PYTHON_EVAL_OR_EXEC   = b'k' # Server to client\n    _PYTHON_INVOKE         = b'l' # Server to client\n    _OBJECT_CALLBACK       = b'm' # Server to client\n    _GET_OBJECT            = b'n' # Server to client\n    _PYTHON_REFERENCE      = b'o' # Server to client\n    _GETATTR               = b'p' # Server to client\n    _SET_GLOBAL_VARIABLE   = b'q' # Server to client\n    _SHMDATA_BYTES         = b'r' # Server to client\n\n    # The Python request ID used by Java for unsolicited callbacks\n    _CALLBACK_REQUEST_ID = -1\n\n    # Some special values\n    _NULL_HANDLE = 0\n\n    # Method argument types\n    _ARGUMENT_VALUE     = b'V'\n    _ARGUMENT_REFERENCE = b'R'\n    _ARGUMENT_SHMDATA   = b'S'\n    _ARGUMENT_METHOD    = b'M'\n    _ARGUMENT_LAMBDA    = b'L'\n\n    # The wire format for passing objects from Java to python in things like\n    # method calls\n    _VALUE_FORMAT_REFERENCE                = b'A'\n    _VALUE_FORMAT_RAW_PICKLE               = b'B'\n    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\n    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\n    _VALUE_FORMAT_SHMDATA                  = b'E'\n    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\n"
+    },
+    {
+      "step": 20,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4233,4280p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n       return self._read_sized_view(bytes_, index,\n                                     self._read_int64, _STRUCT_INT64.size)\n\n\n    def _read_byte_array(self, bytes_: bytes, index: int) -> tuple[bytes,int]:\n        \"\"\"\n        Reads a byte array from some data looking like [int32:size][byte[]:data]\n        from a byte buffer.\n\n        :param bytes_: The buffer to read from.\n        :param index:  The offset to read at.\n\n        :return: The bytes, and the new offset into the byte buffer.\n\n        :raises IOError: if the buffer or the declared length was malformed;\n                         see ``_read_sized_bytes``.\n        \"\"\"\n        return self._read_sized_bytes(bytes_, index,\n                                      self._read_int32, _STRUCT_INT32.size)\n\n\n    def _read_int8_array(self,\n                         bytes_: bytes,\n                         index : int) ->  tuple[numpy.ndarray,int]:\n        \"\"\"\n        Reads an array of 8 bit integers array from some data looking like\n        [int32:size][byte[]:data] from a byte buffer.\n\n        :return: An array-like of int8s, the new offset into the byte buffer.\n        \"\"\"\n\n        # Hand off to the version which reads the values as a string\n        (byte_array, index) = self._read_byte_array(bytes_, index)\n\n        # Convert to an array of int8s\n        int8_array = numpy.array(bytearray(byte_array)).astype(numpy.int8)\n\n        return (int8_array, index)\n\n\n    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[A"
+    },
+    {
+      "step": 21,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4280,4340p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nctly.\n            (data, idx) = self._read_byte_list_view(bytes_, idx)\n            arg = pickle.loads(data, encoding=\"bytes\")\n\n        elif arg_type == self._VALUE_FORMAT_SNAPPY_PICKLE:\n            (data, idx) = self._read_byte_list_view(bytes_, idx)\n            arg = pickle.loads(snappy.decompress(data), encoding=\"bytes\")\n\n        elif arg_type == self._VALUE_FORMAT_PYTHON_REFERENCE:\n            (object_id, idx) = self._read_int32(bytes_, idx)\n            arg = self._get_callback_object(object_id)\n            if arg is None:\n                raise ValueError(\n                    \"No callback object found for ID %d\" % object_id\n                )\n\n        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n            (filename,  idx) = self._read_utf16(bytes_, idx)\n            (num_elems, idx) = self._read_int32(bytes_, idx)\n            (arr_type,  idx) = self._read_char (bytes_, idx)\n\n            # Read the data\n            try:\n                arg = pjrmi.extension.read_array(filename,\n                                                 num_elems,\n                                                 arr_type.encode('utf-8'))\n            except (NameError,AttributeError) as e:\n                raise ValueError(\n                    \"Cannot read SHM data without the extension\"\n                ) from e\n\n        else:\n            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n                             (arg_type, ord(arg_type)))\n\n        # Give back what we got and the n"
+    },
+    {
+      "step": 22,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4285,4300p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n        :return: The argument, the new offset into the byte buffer.\n        \"\"\"\n\n        (arg_type, idx) = self._read_byte(bytes_, idx)\n        if arg_type == self._VALUE_FORMAT_REFERENCE:\n            (type_id, idx) = self._read_int32(bytes_, idx)\n            (handle,  idx) = self._read_int64(bytes_, idx)\n            (raw_len, idx) = self._read_int32(bytes_, idx)\n            if raw_len >= 0:\n                raw  = bytes_[idx : idx + raw_len]\n                idx += raw_len\n            else:\n                raw = None\n            arg = self._create_object(type_id, handle, raw)\n\n        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n"
+    },
+    {
+      "step": 23,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"testPythonInvokeByValue\" -r java/src python | head"
+      },
+      "output": "[exit 0]\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:69:    public void testPythonInvokeByValue()\n"
+    },
+    {
+      "step": 24,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '50,110p' java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java"
+      },
+      "output": "[exit 0]\n    public void testPythonInvokeByValue()\n        throws Throwable\n    {\n        // A collection is never sent via shared memory, so this always takes\n        // the pickling path\n        assertEquals(\n            Byte.valueOf((byte)4),\n            PYTHON.invoke(\"len\",\n                          PythonMinion.byValue(Arrays.asList(1, 2, 3, 4)))\n        );\n\n        // An array may go either way, depending on whether shared memory is\n        // available, but should give the same answer regardless\n        assertEquals(\n            Byte.valueOf((byte)3),\n            PYTHON.invoke(\"len\",\n                          PythonMinion.byValue(new double[] { 1.5, -2.5, 3.25 }))\n        );\n\n        // And the contents should survive the trip, not just the length\n        assertEquals(\n            Byte.valueOf((byte)60),\n            PYTHON.invoke(\"sum\",\n                          PythonMinion.byValue(Arrays.asList(10, 20, 30)))\n        );\n    }\n\n    /**\n     * Test the decision about whether data can be Snappy-compressed.\n     *\n     * <p>This is what chooses between sending a pickle compressed and\n     * downgrading it to the uncompressed format. Both of its bounds sit at\n     * sizes which no test can actually allocate, so they are checked directly\n     * rather than by round-tripping data.\n     */\n    @Test\n    public void testIsCompressible()\n        throws Throwable\n    {\n        // The everyday cases\n        assertTrue(PJRmi.isCompressible(0));\n        assertTrue(PJRmi.isCompressi"
+    },
+    {
+      "step": 25,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -rn \"SHMDATA\" java/src/main | head -30"
+      },
+      "output": "[exit 0]\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:728:        SHMDATA_BYTES        ((byte) 'r', false), // Server to client\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:867:        SHMDATA                 ((byte) 'E'),\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2815:            SHMDATA   ((byte) 'S'), // Value is written in a shared file\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5725:                    // We'd prefer to send it via SHMDATA methods, if we can:\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5774:                        out.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6541:            bados.dataOut.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6550:                         MessageType.SHMDATA_BYTES,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7123:            case SHMDATA: {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7145:                    LOG.finest(\"SHMDATA filename: \" + filename);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7153:                    LOG.finest(\"SHMDATA numElems: \" + numElems);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7174:                    LOG.finest(\"SHMDATA type: \" + type);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:8442:            else if (valueFormat == PythonValueFormat.SHMDATA) {\n"
+    },
+    {
+      "step": 26,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '840,880p' java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[exit 0]\n\n                // Turn the array and the shape into (a tuple of) arguments and\n                // call the function\n                write(Operations.TUPLE2);\n                write(Operations.REDUCE);\n            }\n            else {\n                super.saveObject(obj);\n            }\n        }\n    }\n\n    /**\n     * The wire format to use when sending objects to python.\n     *\n     * <p>On a reply this says what was actually sent, which is not always what\n     * was asked for. Data too large to compress goes out under the format which\n     * {@link #uncompressed()} gives back, in place of the SNAPPY form which was\n     * requested; the client keys off the format byte it receives rather than\n     * the one it asked for.\n     */\n    private enum PythonValueFormat\n    {\n        REFERENCE               ((byte) 'A'),\n        RAW_PICKLE              ((byte) 'B'),\n        SNAPPY_PICKLE           ((byte) 'C'),\n        PYTHON_REFERENCE        ((byte) 'D'),\n        SHMDATA                 ((byte) 'E'),\n        BESTEFFORT_PICKLE       ((byte) 'F'),\n        BESTEFFORT_SNAPPY_PICKLE((byte) 'G'),\n        ;\n\n        /**\n         * All the possible types, keyed by ID.\n         */\n        private static final PythonValueFormat[] VALUES =\n            new PythonValueFormat[0xff];\n        static {\n            for (PythonValueFormat rf : PythonValueFormat.values()) {\n                VALUES[Byte.toUnsignedInt(rf.id)] = rf;\n            }\n"
+    },
+    {
+      "step": 27,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"SHMDATA\\|_handle_shmdata\\|_handle_python_reference\\|_handle_reference\\|_handle_raw_pickle\\|_handle_snappy\" python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n193:    _SHMDATA_BYTES         = b'r' # Server to client\n204:    _ARGUMENT_SHMDATA   = b'S'\n214:    _VALUE_FORMAT_SHMDATA                  = b'E'\n220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\n247:        _VALUE_FORMAT_SHMDATA,\n373:            self._PYTHON_REFERENCE : self._handle_python_reference,\n374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\n1124:            value_format = self._VALUE_FORMAT_SHMDATA\n2173:    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:\n2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\n2210:    def _handle_python_reference(self, msg_type: bytes, payload: bytes) -> Any:\n3189:        return (self._ARGUMENT_SHMDATA +\n4321:        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n5723:                        self.VALUE_FORMAT_SHMDATA if self._use_shmdata else\n"
+    },
+    {
+      "step": 28,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '2160,2230p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n %s' % value_format\n\n        # Read each component of the JniPJRmi$ArrayHandle\n        (filename,   idx) = self._read_utf16(payload, idx)\n        (num_elems,  idx) = self._read_int32(payload, idx)\n        (arr_type,   idx) = self._read_char( payload, idx)\n\n        # Read the array\n        return pjrmi.extension.read_array(filename,\n                                          num_elems,\n                                          arr_type.encode('utf-8'))\n\n\n    def _handle_empty_ack(self, msg_type: bytes, payload: bytes) -> None:\n        # Nothing in this\n        return None\n\n\n    def _handle_array_length(self, msg_type: bytes, payload: bytes) -> int:\n        # This is an int\n        value = self._read_int32(payload, 0)[0]\n        return value\n\n\n    def _handle_python_reference(self, msg_type: bytes, payload: bytes) -> Any:\n        object_id = self._read_int32(payload, 0)[0]\n        return self._get_callback_object(object_id)\n\n\n    def _unhandled_message_type(self, msg_type: bytes, payload: bytes) -> None:\n        raise ValueError(\"Received unhandled message type: %s\" % msg_type)\n\n    #\n    # MESSAGE HANDLERS END\n    #\n    # --------------------------------------------------------------------------\n\n    def _handle_incoming_request(self,\n                                 msg_type : bytes,\n                                 thread_id: int,\n                                 payload  : bytes) -> None:\n        \"\"\"\n        Handle an unsolicited message coming from Java to us.\n    "
+    },
+    {
+      "step": 29,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && grep -n \"SHMDATA\\|_handle_shmdata\\|_handle_python_reference\\|_handle_reference\\|_handle_raw_pickle\\|_handle_snappy\" python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\n193:    _SHMDATA_BYTES         = b'r' # Server to client\n204:    _ARGUMENT_SHMDATA   = b'S'\n214:    _VALUE_FORMAT_SHMDATA                  = b'E'\n220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\n247:        _VALUE_FORMAT_SHMDATA,\n373:            self._PYTHON_REFERENCE : self._handle_python_reference,\n374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\n1124:            value_format = self._VALUE_FORMAT_SHMDATA\n2173:    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:\n2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\n2210:    def _handle_python_reference(self, msg_type: bytes, payload: bytes) -> Any:\n3189:        return (self._ARGUMENT_SHMDATA +\n4321:        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n5723:                        self.VALUE_FORMAT_SHMDATA if self._use_shmdata else\n"
+    },
+    {
+      "step": 30,
+      "tool": "bash",
+      "args": {
+        "command": "cd /repo && sed -n '4300,4340p' python/pjrmi/__init__.py"
+      },
+      "output": "[exit 0]\nctly.\n            (data, idx) = self._read_byte_list_view(bytes_, idx)\n            arg = pickle.loads(data, encoding=\"bytes\")\n\n        elif arg_type == self._VALUE_FORMAT_SNAPPY_PICKLE:\n            (data, idx) = self._read_byte_list_view(bytes_, idx)\n            arg = pickle.loads(snappy.decompress(data), encoding=\"bytes\")\n\n        elif arg_type == self._VALUE_FORMAT_PYTHON_REFERENCE:\n            (object_id, idx) = self._read_int32(bytes_, idx)\n            arg = self._get_callback_object(object_id)\n            if arg is None:\n                raise ValueError(\n                    \"No callback object found for ID %d\" % object_id\n                )\n\n        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n            (filename,  idx) = self._read_utf16(bytes_, idx)\n            (num_elems, idx) = self._read_int32(bytes_, idx)\n            (arr_type,  idx) = self._read_char (bytes_, idx)\n\n            # Read the data\n            try:\n                arg = pjrmi.extension.read_array(filename,\n                                                 num_elems,\n                                                 arr_type.encode('utf-8'))\n            except (NameError,AttributeError) as e:\n                raise ValueError(\n                    \"Cannot read SHM data without the extension\"\n                ) from e\n\n        else:\n            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n                             (arg_type, ord(arg_type)))\n\n        # Give back what we got and the n"
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :java:compileJava UP-TO-DATE\n> Task :java:processResources NO-SOURCE\n> Task :java:classes UP-TO-DATE\n> Task :java:generatePomFileForPjrmiPublication\n> Task :java:jar UP-TO-DATE\n> Task :cpp:compileDebugCpp UP-TO-DATE\n> Task :cpp:linkDebug UP-TO-DATE\n> Task :java:compileTestJava UP-TO-DATE\n> Task :java:processTestResources NO-SOURCE\n> Task :java:testClasses UP-TO-DATE\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :java:jni:compileDebugCpp UP-TO-DATE\n> Task :java:jni:linkDebug UP-TO-DATE\n\n> Task :java:test\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    com.deshaw.pjrmi.PythonCallbackException at PJRmiTest.java:84\n        Caused by: java.lang.Exception at NativeConstructorAccessorImpl.java:-2\n\n> Task :java:test FAILED\n18 actionable tasks: 2 executed, 16 up-to-date\nWARNING: Using incubator modules: jdk.incubator.vector\n\n1 test completed, 1 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILED in 13s\n"
+}

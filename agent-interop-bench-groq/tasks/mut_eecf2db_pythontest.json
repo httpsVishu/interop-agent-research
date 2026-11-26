@@ -1,0 +1,17 @@
+{
+  "id": "mut_eecf2db_pythontest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "cross",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer (pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Bad array size, 0, in [[0], dtype(...)\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "cd python && PYTHONPATH=. python3 -m pytest tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer -x -q -p no:cacheprovider",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:586 ; if (size < 0 || size > Integer.MAX_VALUE) { -> if (size <= 0 || size > Integer.MAX_VALUE) { ; tests python",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonUnpickle.java b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\nindex a90a9ff..e19574c 100644\n--- a/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n@@ -583,7 +583,7 @@ public class PythonUnpickle\n                 final int[] shapeArray = new int[shape.size()];\n                 for (int i = 0; i < shape.size(); i++) {\n                     long size = ((Number) shape.get(i)).longValue();\n-                    if (size < 0 || size > Integer.MAX_VALUE) {\n+                    if (size <= 0 || size > Integer.MAX_VALUE) {\n                         throw new MalformedPickleException(\n                             \"Bad array size, \" + size + \", in \" + render(tuple)\n                         );\n",
+  "origin": "synthetic"
+}
