@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Interop Agent Research
 
 A small benchmark harness that tests how well LLM coding agents fix bugs in [PJRmi](https://github.com/deshaw/pjrmi), an open source bridge between Python and Java.
@@ -200,4 +199,4 @@ PJRmi's Python code needs `psutil`, its C extension needs the `py3c` header and 
 ## License
 
 MIT for the harness code. PJRmi keeps its own license.
->>>>>>> c8bd0f8 (Add Gemini flash-lite results and update README)
+
