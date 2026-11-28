@@ -1,14 +1,21 @@
-# interop-agent-research
+# Interop Agent Research
 
-A small benchmark harness that tests how well LLM coding agents fix bugs in [PJRmi](https://github.com/deshaw/pjrmi), an open source bridge between Python and Java.
+interop-agent-research is a small, reproducible benchmark that measures how well AI coding agents can find and fix bugs in software that spans two programming languages. It takes the open source project PJRmi, plants small bugs in its Java and Python code, gives an agent the failing tests inside a locked-down Docker sandbox and checks whether the agent's edit makes the original tests pass again. The main question is whether an agent copes as well when a bug sits on the other side of the Java and Python boundary from its failing test as it does when both are in the same language. It is an independent student project, and the first results are small and say more about the harness than about the models.
 
-This is an independent student project. It is not affiliated with D. E. Shaw. PJRmi is included as a git submodule and is used unmodified.
+[PJRmi](https://github.com/deshaw/pjrmi) is an open source library from D. E. Shaw & Co. that connects Python and Java. Its package description calls it remote method invocation between the two languages. Python code can call Java methods and Java code can call back into Python, with support for passing numerical data such as NumPy arrays across the boundary. It is built from a Java library, a small C++ extension and a Python package, all assembled with Gradle, and it is released under the BSD 3-Clause license. This project uses PJRmi unmodified as a git submodule.
 
-Status as of late November 2026. The harness works end to end. Two free models have been run on 7 planted-bug tasks. One fixed none and the other fixed one.
+A bridge between two languages is a good place to test an agent. A fault in the Java code that reads data sent from Python can surface as a failing Python test, and the reverse. The agent has to follow the failure across the boundary to find its cause, which is harder than fixing a bug next to its failing test.
 
-## Research question
+Status as of late November 2026. The harness works end to end. Two free models have been run on 7 planted-bug tasks with one trial each. One fixed none and the other fixed one. The numbers are too small to say anything about cross-language difficulty.
 
-When a bug sits in Java code but the failing test is a Python test (or the other way round), can an AI coding agent still trace the failure across the language boundary and fix it?
+This is not affiliated with D. E. Shaw, and the firm has not reviewed it. The bugs are planted, not real historical regressions.
+
+### What this project does
+
+- Plants one-line bugs, such as a flipped comparison or a changed constant, in four PJRmi source files.
+- Keeps a planted bug only if an existing test catches it and the failure repeats on a rerun.
+- Turns each kept bug into one or two tasks, one entered through the failing Python tests and one through the failing Java tests. A task is labelled `cross` when the bug and the failing test are in different languages.
+- Runs the agent in a fresh worktree and a container with no network, then scores it by rerunning the original failing tests on its edit.
 
 ## How it works
 
