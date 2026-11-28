@@ -90,10 +90,7 @@ def run_agent(sb, model, max_steps, ckpt=None):
         msg = resp.choices[0].message
         entry = {"role": "assistant", "content": msg.content or ""}
         if msg.tool_calls:
-            entry["tool_calls"] = [
-                {"id": c.id, "type": "function",
-                 "function": {"name": c.function.name, "arguments": c.function.arguments}}
-                for c in msg.tool_calls]
+            entry["tool_calls"] = [c.model_dump(exclude_none=True) for c in msg.tool_calls]
         messages.append(entry)
         if msg.content:
             transcript.append({"step": steps, "model_text": msg.content[:2000]})

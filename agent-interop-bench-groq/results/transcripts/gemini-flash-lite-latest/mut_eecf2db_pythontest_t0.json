@@ -1,0 +1,284 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "cd python && PYTHONPATH=. python3 -m pytest tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer -x -q -p no:cacheprovider"
+      },
+      "output": "[exit 1]\n.PythonUnpickle$UnpickleableNumpyArray.setState(PythonUnpickle.java:588)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:1301)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed "
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "pattern": "UnpickleableNumpyArray",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:222:            return new UnpickleableNumpyArray();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:542:    private static class UnpickleableNumpyArray\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:549:        public UnpickleableNumpyArray()"
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "end": 620,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 540
+      },
+      "output": "[lines 540-619 of 1539]\n540\t     * A version of the NumpyArray for unpickling.\n541\t     */\n542\t    private static class UnpickleableNumpyArray\n543\t        extends NumpyArray\n544\t        implements Instance\n545\t    {\n546\t        /**\n547\t         * Constructor\n548\t         */\n549\t        public UnpickleableNumpyArray()\n550\t        {\n551\t            super();\n552\t        }\n553\t\n554\t        /**\n555\t         * {@inheritDoc}\n556\t         */\n557\t        @Override\n558\t        public void setState(Object args)\n559\t            throws MalformedPickleException\n560\t        {\n561\t            List tuple = (List) args;\n562\t            if (tuple.size() == 5) {\n563\t                int version = ((Number) tuple.get(0)).intValue();\n564\t                if (version < 0 || version > 1) {\n565\t                    throw new MalformedPickleException(\n566\t                        \"Unsupported numpy array pickle version \" + version\n567\t                    );\n568\t                }\n569\t                tuple = tuple.subList(1, tuple.size());\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tu"
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "pattern": "NumpyArray",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/Dict.java:215:     * Return the {@link NumpyArray} corresponding to the given key.\njava/src/main/java/com/deshaw/python/Dict.java:222:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:224:    public NumpyArray getArray(Object key)\njava/src/main/java/com/deshaw/python/Dict.java:226:        return (NumpyArray) get(key);\njava/src/main/java/com/deshaw/python/Dict.java:230:     * Return the {@link NumpyArray} corresponding to the given key and validate\njava/src/main/java/com/deshaw/python/Dict.java:233:     * <p>See also {@link NumpyArray#validateShape(String, int...)}.\njava/src/main/java/com/deshaw/python/Dict.java:241:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:243:    public NumpyArray getArray(Object key, int... expectedShape)\njava/src/main/java/com/deshaw/python/Dict.java:245:        NumpyArray array = getArray(key);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:222:            return new UnpickleableNumpyArray();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:280:         * Shape to pass to {@code NumpyArray} constructor.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:320:            // Use NumpyArray to do the actual parsing\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:323:            final NumpyArray dummyArray =\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:324:               "
+    },
+    {
+      "step": 5,
+      "tool": "search",
+      "args": {
+        "pattern": "size <= 0",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:586:                    if (size <= 0 || size > Integer.MAX_VALUE) {\njava/src/main/java/com/deshaw/hypercube/NaturalIndex.java:31:        if (size <= 0) {\njava/src/main/java/com/deshaw/io/BlockingPipe.java:124:        if (size <= 0) {"
+    },
+    {
+      "step": 6,
+      "tool": "search",
+      "args": {
+        "pattern": "shape",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:89:    /** See numpy.ndarray. */ public final int[]              shape;\njava/src/main/java/com/deshaw/python/DType.java:257:        shape           = EMPTY_INT_ARRAY;\njava/src/main/java/com/deshaw/python/Dict.java:233:     * <p>See also {@link NumpyArray#validateShape(String, int...)}.\njava/src/main/java/com/deshaw/python/Dict.java:236:     * @param expectedShape  The expected shape of the return value.\njava/src/main/java/com/deshaw/python/Dict.java:243:    public NumpyArray getArray(Object key, int... expectedShape)\njava/src/main/java/com/deshaw/python/Dict.java:246:        array.validateShape(String.valueOf(key), expectedShape);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:280:         * Shape to pass to {@code NumpyArray} constructor.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:282:        private static final int[] SCALAR_ARRAY_SHAPE = { 1 };\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:324:                new NumpyArray(dtype, false, SCALAR_ARRAY_SHAPE, rawData.data());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:575:                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:582:                final List shape = (List) tuple.get(0);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:583:                final int[] shapeArray = new int[shape.size()];\njava/src/main/java/com/deshaw/python/Pytho"
+    },
+    {
+      "step": 7,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 570,
+        "end": 660
+      },
+      "output": "[lines 570-649 of 1539]\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tuple.get(0);\n583\t                final int[] shapeArray = new int[shape.size()];\n584\t                for (int i = 0; i < shape.size(); i++) {\n585\t                    long size = ((Number) shape.get(i)).longValue();\n586\t                    if (size <= 0 || size > Integer.MAX_VALUE) {\n587\t                        throw new MalformedPickleException(\n588\t                            \"Bad array size, \" + size + \", in \" + render(tuple)\n589\t                        );\n590\t                    }\n591\t                    shapeArray[i] = (int)size;\n592\t                }\n593\t\n594\t                final DType dtype = (DType) tuple.get(1);\n595\t\n596\t                final boolean isFortran =\n597\t                    (tuple.get(2) instanceof Number)\n598\t                        ? (((Number)tuple.get(2)).intValue() != 0)\n599\t                        : (Boolean) tuple.get(2);\n600\t\n601\t                final ByteBuffer data;\n602\t                if (tuple.get(3) instanceof BinString) {\n603\t                    data ="
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "Bad array size"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:588:                            \"Bad array size, \" + size + \", in \" + render(tuple)"
+    },
+    {
+      "step": 9,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "shapeArray"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:583:                final int[] shapeArray = new int[shape.size()];\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:591:                    shapeArray[i] = (int)size;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:609:                initArray(dtype, isFortran, shapeArray, null, data);\njava/src/main/java/com/deshaw/python/NumpyArray.java:1129:     * @param shapeArray  The shape of the resultant arrau.\njava/src/main/java/com/deshaw/python/NumpyArray.java:1135:                             final int[]      shapeArray,\njava/src/main/java/com/deshaw/python/NumpyArray.java:1142:        myShape = shapeArray.clone();"
+    },
+    {
+      "step": 10,
+      "tool": "search",
+      "args": {
+        "pattern": "initArray",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:609:                initArray(dtype, isFortran, shapeArray, null, data);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:654:                initArray(dtype, false, shape, null, rawData.data());\njava/src/main/java/com/deshaw/python/NumpyArray.java:420:        initArray(dtype, isFortran, shape, null, data);\njava/src/main/java/com/deshaw/python/NumpyArray.java:438:        initArray(dtype, isFortran, shape, strides, data);\njava/src/main/java/com/deshaw/python/NumpyArray.java:1133:    protected void initArray(final DType      dtype,"
+    },
+    {
+      "step": 11,
+      "tool": "read_file",
+      "args": {
+        "start": 560,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 615
+      },
+      "output": "[lines 560-615 of 1539]\n560\t        {\n561\t            List tuple = (List) args;\n562\t            if (tuple.size() == 5) {\n563\t                int version = ((Number) tuple.get(0)).intValue();\n564\t                if (version < 0 || version > 1) {\n565\t                    throw new MalformedPickleException(\n566\t                        \"Unsupported numpy array pickle version \" + version\n567\t                    );\n568\t                }\n569\t                tuple = tuple.subList(1, tuple.size());\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tuple.get(0);\n583\t                final int[] shapeArray = new int[shape.size()];\n584\t                for (int i = 0; i < shape.size(); i++) {\n585\t                    long size = ((Number) shape.get(i)).longValue();\n586\t                    if (size <= 0 || size > Integer.MAX_VALUE) {\n587\t                        throw new MalformedPickleException(\n588\t                            \"Bad array size, \" + size + \", in \" + render(tuple)\n589\t                        );\n590\t                    }\n591\t                    shapeArray[i] = (i"
+    },
+    {
+      "step": 12,
+      "tool": "search",
+      "args": {
+        "pattern": "NumpyArray",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/Dict.java:215:     * Return the {@link NumpyArray} corresponding to the given key.\njava/src/main/java/com/deshaw/python/Dict.java:222:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:224:    public NumpyArray getArray(Object key)\njava/src/main/java/com/deshaw/python/Dict.java:226:        return (NumpyArray) get(key);\njava/src/main/java/com/deshaw/python/Dict.java:230:     * Return the {@link NumpyArray} corresponding to the given key and validate\njava/src/main/java/com/deshaw/python/Dict.java:233:     * <p>See also {@link NumpyArray#validateShape(String, int...)}.\njava/src/main/java/com/deshaw/python/Dict.java:241:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:243:    public NumpyArray getArray(Object key, int... expectedShape)\njava/src/main/java/com/deshaw/python/Dict.java:245:        NumpyArray array = getArray(key);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:222:            return new UnpickleableNumpyArray();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:280:         * Shape to pass to {@code NumpyArray} constructor.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:320:            // Use NumpyArray to do the actual parsing\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:323:            final NumpyArray dummyArray =\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:324:               "
+    },
+    {
+      "step": 13,
+      "tool": "read_file",
+      "args": {
+        "start": 400,
+        "end": 460,
+        "path": "java/src/main/java/com/deshaw/python/NumpyArray.java:410"
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 14,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "class NumpyArray"
+      },
+      "output": "java/src/main/java/com/deshaw/python/NumpyArray.java:24:public class NumpyArray"
+    },
+    {
+      "step": 15,
+      "tool": "read_file",
+      "args": {
+        "end": 150,
+        "start": 1,
+        "path": "java/src/main/java/com/deshaw/python/NumpyArray.java"
+      },
+      "output": "[lines 1-80 of 1170]\n1\tpackage com.deshaw.python;\n2\t\n3\timport com.deshaw.python.DType.Type;\n4\timport com.deshaw.util.StringUtil;\n5\t\n6\timport java.lang.reflect.Array;\n7\t\n8\timport java.nio.ByteBuffer;\n9\timport java.nio.ByteOrder;\n10\t\n11\timport java.util.Arrays;\n12\timport java.util.ArrayList;\n13\timport java.util.List;\n14\timport java.util.Objects;\n15\t\n16\t/**\n17\t * Simple {@code numpy} array implementation.\n18\t *\n19\t * <p>Caveats: <ul>\n20\t *   <li>Signedness of integers is ignored.\n21\t *   <li>Arrays greater than 2GB are not supported.\n22\t * </ul>\n23\t */\n24\tpublic class NumpyArray\n25\t{\n26\t    /**\n27\t     * Callback interface for {@link #visitElements(ElementVisitor)}.\n28\t     */\n29\t    public static interface ElementVisitor\n30\t    {\n31\t        /**\n32\t         * Callback visiting an element of an array at index {@code ixs}.\n33\t         *\n34\t         * @param array  The array to visit.\n35\t         * @param ixs    The index.\n36\t         */\n37\t        public void visit(final NumpyArray array, final int[] ixs);\n38\t    }\n39\t\n40\t    // ----------------------------------------------------------------------\n41\t\n42\t    /**\n43\t     * Array's dtype.\n44\t     */\n45\t    private DType myDType;\n46\t\n47\t    /**\n48\t     * Type of an array element.\n49\t     */\n50\t    private Type myType;\n51\t\n52\t    /**\n53\t     * Byte buffer wrapping the underlying data.\n54\t     */\n55\t    private ByteBuffer myByteBuffer;\n56\t\n57\t    /**\n58\t     * Number of dimensions.\n59\t     */\n60\t    private int myNumDimensions;\n61\t\n62"
+    },
+    {
+      "step": 16,
+      "tool": "search",
+      "args": {
+        "pattern": "estimateShape",
+        "path": "java/src/main"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 17,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "shape"
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:89:    /** See numpy.ndarray. */ public final int[]              shape;\njava/src/main/java/com/deshaw/python/DType.java:257:        shape           = EMPTY_INT_ARRAY;\njava/src/main/java/com/deshaw/python/Dict.java:233:     * <p>See also {@link NumpyArray#validateShape(String, int...)}.\njava/src/main/java/com/deshaw/python/Dict.java:236:     * @param expectedShape  The expected shape of the return value.\njava/src/main/java/com/deshaw/python/Dict.java:243:    public NumpyArray getArray(Object key, int... expectedShape)\njava/src/main/java/com/deshaw/python/Dict.java:246:        array.validateShape(String.valueOf(key), expectedShape);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:280:         * Shape to pass to {@code NumpyArray} constructor.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:282:        private static final int[] SCALAR_ARRAY_SHAPE = { 1 };\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:324:                new NumpyArray(dtype, false, SCALAR_ARRAY_SHAPE, rawData.data());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:575:                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:582:                final List shape = (List) tuple.get(0);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:583:                final int[] shapeArray = new int[shape.size()];\njava/src/main/java/com/deshaw/python/Pytho"
+    },
+    {
+      "step": 18,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 575,
+        "end": 615
+      },
+      "output": "[lines 575-615 of 1539]\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tuple.get(0);\n583\t                final int[] shapeArray = new int[shape.size()];\n584\t                for (int i = 0; i < shape.size(); i++) {\n585\t                    long size = ((Number) shape.get(i)).longValue();\n586\t                    if (size <= 0 || size > Integer.MAX_VALUE) {\n587\t                        throw new MalformedPickleException(\n588\t                            \"Bad array size, \" + size + \", in \" + render(tuple)\n589\t                        );\n590\t                    }\n591\t                    shapeArray[i] = (int)size;\n592\t                }\n593\t\n594\t                final DType dtype = (DType) tuple.get(1);\n595\t\n596\t                final boolean isFortran =\n597\t                    (tuple.get(2) instanceof Number)\n598\t                        ? (((Number)tuple.get(2)).intValue() != 0)\n599\t                        : (Boolean) tuple.get(2);\n600\t\n601\t                final ByteBuffer data;\n602\t                if (tuple.get(3) instanceof BinString) {\n603\t                    data = ((BinString) tuple.get(3)).data();\n604\t                }\n605\t                else {\n606\t                    data = ByteBuffer.wrap(((String)tuple.get(3)).getBytes());\n607\t                }\n608\t\n609\t"
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "pattern": "NumpyArray",
+        "path": "java/src/main"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 20,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "MalformedPickleException"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:174:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:183:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:218:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:247:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:254:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:309:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:314:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:340:                throw new MalformedPickleException(\"Can't handle \" + dtype);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:365:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:391:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:394:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:401:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:431:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:434:       "
+    },
+    {
+      "step": 21,
+      "tool": "read_file",
+      "args": {
+        "start": 550,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 630
+      },
+      "output": "[lines 550-629 of 1539]\n550\t        {\n551\t            super();\n552\t        }\n553\t\n554\t        /**\n555\t         * {@inheritDoc}\n556\t         */\n557\t        @Override\n558\t        public void setState(Object args)\n559\t            throws MalformedPickleException\n560\t        {\n561\t            List tuple = (List) args;\n562\t            if (tuple.size() == 5) {\n563\t                int version = ((Number) tuple.get(0)).intValue();\n564\t                if (version < 0 || version > 1) {\n565\t                    throw new MalformedPickleException(\n566\t                        \"Unsupported numpy array pickle version \" + version\n567\t                    );\n568\t                }\n569\t                tuple = tuple.subList(1, tuple.size());\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tuple.get(0);\n583\t                final int[] shapeArray = new int[shape.size()];\n584\t                for (int i = 0; i < shape.size(); i++) {\n585\t                    long size = ((Number) shape.get(i)).longValue();\n586\t                    if (size <= 0 || size > Integer.MAX_VALUE) {\n587\t        "
+    },
+    {
+      "step": 22,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "unpickle"
+      },
+      "output": "python/pjrmi/__init__.py:2169:        # And actually do the unpickle\npython/build.gradle:427:    commandLine \"python3\", \"-m\", \"pytest\", \"tests/pjrmi_tests.py\", \"tests/java_python_unpickle.py\", \"-v\"\npython/tests/java_python_unpickle.py:9:    Pickle an object in Python and unpickle it in Java.\npython/tests/java_python_unpickle.py:11:    # Only pickle versions [0, 2] are supported in com.deshaw.python.PythonUnpickle\npython/tests/java_python_unpickle.py:14:        # PythonUnpickle uses byte[], and Java's byte is signed.\npython/tests/java_python_unpickle.py:22:    PythonUnpickle = pjrmi.class_for_name(\"com.deshaw.python.PythonUnpickle\")\npython/tests/java_python_unpickle.py:23:    return PythonUnpickle.loadPickle(pickle_as_list_of_bytes)\npython/tests/java_python_unpickle.py:26:class TestJavaPythonUnpickle(TestCase):\npython/tests/java_python_unpickle.py:28:    These units tests exercise the Java code in ``com.deshaw.python.PythonUnpickle``.\npython/tests/pjrmi_tests.py:118:        'com.deshaw.python.PythonUnpickle',"
+    },
+    {
+      "step": 23,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "toNumpyArray"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 24,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "numpy"
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:6: * Encapsulation of a single-element numpy dtype object.\njava/src/main/java/com/deshaw/python/DType.java:8: * @see <a href=\"http://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html\">Data type objects</a>\njava/src/main/java/com/deshaw/python/DType.java:29:        /** See numpy. */ public final String   dtypename;\njava/src/main/java/com/deshaw/python/DType.java:30:        /** See numpy. */ public final byte     alignment;\njava/src/main/java/com/deshaw/python/DType.java:31:        /** See numpy. */ public final byte     num;\njava/src/main/java/com/deshaw/python/DType.java:53:         * @param num       The numpy number.\njava/src/main/java/com/deshaw/python/DType.java:72:    /** See numpy.ndarray. */ public final byte               alignment;\njava/src/main/java/com/deshaw/python/DType.java:73:    /** See numpy.ndarray. */ public final DType              base;\njava/src/main/java/com/deshaw/python/DType.java:74:    /** See numpy.ndarray. */ public final char               byteorder;\njava/src/main/java/com/deshaw/python/DType.java:75:    /** See numpy.ndarray. */ public final List<List<String>> descr;\njava/src/main/java/com/deshaw/python/DType.java:76:    /** See numpy.ndarray. */ public final long               flags;\njava/src/main/java/com/deshaw/python/DType.java:77:    /** See numpy.ndarray. */ public final Object             fields;\njava/src/main/java/com/deshaw/python/DType.java:78:    /** See numpy.ndarray. */ public final"
+    },
+    {
+      "step": 25,
+      "tool": "search",
+      "args": {
+        "pattern": "Bad array size",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:588:                            \"Bad array size, \" + size + \", in \" + render(tuple)"
+    },
+    {
+      "step": 26,
+      "tool": "read_file",
+      "args": {
+        "start": 550,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 605
+      },
+      "output": "[lines 550-605 of 1539]\n550\t        {\n551\t            super();\n552\t        }\n553\t\n554\t        /**\n555\t         * {@inheritDoc}\n556\t         */\n557\t        @Override\n558\t        public void setState(Object args)\n559\t            throws MalformedPickleException\n560\t        {\n561\t            List tuple = (List) args;\n562\t            if (tuple.size() == 5) {\n563\t                int version = ((Number) tuple.get(0)).intValue();\n564\t                if (version < 0 || version > 1) {\n565\t                    throw new MalformedPickleException(\n566\t                        \"Unsupported numpy array pickle version \" + version\n567\t                    );\n568\t                }\n569\t                tuple = tuple.subList(1, tuple.size());\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tuple.get(0);\n583\t                final int[] shapeArray = new int[shape.size()];\n584\t                for (int i = 0; i < shape.size(); i++) {\n585\t                    long size = ((Number) shape.get(i)).longValue();\n586\t                    if (size <= 0 || size > Integer.MAX_VALUE) {\n587\t        "
+    },
+    {
+      "step": 27,
+      "tool": "search",
+      "args": {
+        "pattern": "ndarray",
+        "path": "python/pjrmi"
+      },
+      "output": "python/pjrmi/__init__.py:1020:        ``ndarray`` makes for vastly more efficient array access patterns on the\npython/pjrmi/__init__.py:2964:        if not isinstance(value, (numpy.ndarray, list, tuple)):\npython/pjrmi/__init__.py:3099:        if not isinstance(value, numpy.ndarray) or len(value.shape) != 1:\npython/pjrmi/__init__.py:3385:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int8':\npython/pjrmi/__init__.py:3391:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int16':\npython/pjrmi/__init__.py:3397:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int32':\npython/pjrmi/__init__.py:3403:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int64':\npython/pjrmi/__init__.py:3409:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'float32':\npython/pjrmi/__init__.py:3415:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'float64':\npython/pjrmi/__init__.py:3421:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'bool':\npython/pjrmi/__init__.py:3428:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name.startswith('str'):\npython/pjrmi/__init__.py:3955:        "
+    },
+    {
+      "step": 28,
+      "tool": "search",
+      "args": {
+        "pattern": "pickle",
+        "path": "python/pjrmi"
+      },
+      "output": "python/pjrmi/__init__.py:16:import pickle\npython/pjrmi/__init__.py:184:    _PICKLE_BYTES          = b'i' # Server to client\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:370:            self._PICKLE_BYTES     : self._handle_pickle_bytes,\npython/pjrmi/__init__.py:1040:        supported by the Java ``PythonPickle`` code and is therefore subject to\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1110:                value_format = self._VALUE_FORMAT_BESTEFFORT_PICKLE\npython/pjrmi/__init__.py:1112:                value_format = self._VALUE_FORMAT_RAW_P"
+    },
+    {
+      "step": 29,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "unpickle"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:27: * Unpickler for Python binary pickle files.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:29: * <p>This unpickler will probably require more work to handle general pickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:76:public class PythonUnpickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:204:         *               {@link PythonUnpickle#registerGlobal} from the module\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:222:            return new UnpickleableNumpyArray();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:295:         *               {@link PythonUnpickle#registerGlobal} from the module\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:407:            return new UnpickleableDType(dtype);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:542:    private static class UnpickleableNumpyArray\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:549:        public UnpickleableNumpyArray()\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:631:     * Unpickle a basic numpy array with the frombuffer method.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:675:    private static class UnpickleableDType\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:682:        public UnpickleableDType(String dtype)\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:727:     * unpickler by their module and name. New global objects"
+    },
+    {
+      "step": 30,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 640,
+        "start": 540
+      },
+      "output": "[lines 540-619 of 1539]\n540\t     * A version of the NumpyArray for unpickling.\n541\t     */\n542\t    private static class UnpickleableNumpyArray\n543\t        extends NumpyArray\n544\t        implements Instance\n545\t    {\n546\t        /**\n547\t         * Constructor\n548\t         */\n549\t        public UnpickleableNumpyArray()\n550\t        {\n551\t            super();\n552\t        }\n553\t\n554\t        /**\n555\t         * {@inheritDoc}\n556\t         */\n557\t        @Override\n558\t        public void setState(Object args)\n559\t            throws MalformedPickleException\n560\t        {\n561\t            List tuple = (List) args;\n562\t            if (tuple.size() == 5) {\n563\t                int version = ((Number) tuple.get(0)).intValue();\n564\t                if (version < 0 || version > 1) {\n565\t                    throw new MalformedPickleException(\n566\t                        \"Unsupported numpy array pickle version \" + version\n567\t                    );\n568\t                }\n569\t                tuple = tuple.subList(1, tuple.size());\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tu"
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "           raw  = payload[idx : idx + raw_len]\n            idx += raw_len\n        else:\n            raw = None\n    \n        # Create the object (having this handle makes debugging easier)\n        ex = self._create_object(type_id, handle, raw)\n    \n        # And raise the exception with this object\n>       raise ex\nE       pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Bad array size, 0, in [[0], dtype('<i8'), false, \"\"]\nE       \tat com.deshaw.python.PythonUnpickle$UnpickleableNumpyArray.setState(PythonUnpickle.java:588)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:1301)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.99s\n"
+}

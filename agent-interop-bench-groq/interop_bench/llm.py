@@ -20,7 +20,7 @@ def client():
         key = os.getenv("LLM_API_KEY")
         if not key:
             raise SystemExit("LLM_API_KEY is missing. Put it in .env")
-        _client = OpenAI(api_key=key, base_url=config.LLM_BASE_URL)
+        _client = OpenAI(api_key=key, base_url=config.LLM_BASE_URL, timeout=120)
     return _client
 
 
@@ -56,7 +56,7 @@ def chat(model, messages, tools=None, retries=6):
         except Exception as e:
             last = str(e)
             print("API error, retrying", last[:250].replace("\n", " "))
-            if any(c in str(e) for c in ("413", "429", "500", "502", "503")):
+            if any(c in str(e) for c in ("413", "429", "500", "502", "503", "504", "timed out", "Timeout", "Connection error")):
                 time.sleep(30 * (attempt + 1))
                 continue
             raise

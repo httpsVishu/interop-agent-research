@@ -1,0 +1,291 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "./gradlew --offline :java:test --tests com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue"
+      },
+      "output": "[exit 1]\nessResources NO-SOURCE\n> Task :java:classes UP-TO-DATE\n> Task :java:generatePomFileForPjrmiPublication\n> Task :java:jar UP-TO-DATE\n\n> Task :java:compileTestJava\n\n> Task :java:processTestResources NO-SOURCE\n> Task :java:testClasses\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:compileDebugCpp\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :cpp:linkDebug\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :java:jni:compileDebugCpp\n> Task :java:jni:linkDebug\n\n> Task :java:test FAILED\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    com.deshaw.pjrmi.PythonCallbackException at PJRmiTest.java:84\n        Caused by: java.lang.Exception at NativeConstructorAccessorImpl.java:-2\n[Incubating] Problems report is available at: file:///repo/build/reports/problems/problems-report.html\n18 actionable tasks: 7 executed, 11 up-to-date\nwarning: using incubating module(s): jdk.incubator.vector\n1 warning\nWARNING: Using incubator modules: jdk.incubator.vector\n\n1 test completed, 1 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILE"
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "pattern": "_work",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:151:    _FLAG_USE_WORKERS = 1\npython/pjrmi/__init__.py:350:        self._workers            = list()\npython/pjrmi/__init__.py:643:        if (self._flags & self._FLAG_USE_WORKERS != 0):\npython/pjrmi/__init__.py:2261:                    self_._work(*self_._task)\npython/pjrmi/__init__.py:2265:                    self._workers.append(self_)\npython/pjrmi/__init__.py:2283:            def _work(self_,\npython/pjrmi/__init__.py:2853:            worker = self._workers.pop()\npython/pjrmi/__init__.py:6426:      ``num_workers`` -- ``int``\npython/tests/pjrmi_tests.py:156:        application_args=(\"num_workers=2\",\npython/tests/pjrmi_tests.py:2509:            application_args=(\"num_workers=2\",),"
+    },
+    {
+      "step": 3,
+      "tool": "search",
+      "args": {
+        "pattern": "2531",
+        "path": "python"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "Unknown argument marshall type"
+      },
+      "output": "python/pjrmi/__init__.py:4337:            raise ValueError(\"Unknown argument marshall type '%s' %d\" %"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "start": 4300,
+        "end": 4360,
+        "path": "python/pjrmi/__init__.py"
+      },
+      "output": "[lines 4300-4360 of 8499]\n4300\t        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n4301\t            # An int64 length, since a pickle can be bigger than 2GB. The Java\n4302\t            # side sends this format, rather than the compressed one, for data\n4303\t            # which is too large to compress. A view rather than a copy, since\n4304\t            # this is the branch which carries the multi-gigabyte payloads and\n4305\t            # pickle.loads() takes a buffer directly.\n4306\t            (data, idx) = self._read_byte_list_view(bytes_, idx)\n4307\t            arg = pickle.loads(data, encoding=\"bytes\")\n4308\t\n4309\t        elif arg_type == self._VALUE_FORMAT_SNAPPY_PICKLE:\n4310\t            (data, idx) = self._read_byte_list_view(bytes_, idx)\n4311\t            arg = pickle.loads(snappy.decompress(data), encoding=\"bytes\")\n4312\t\n4313\t        elif arg_type == self._VALUE_FORMAT_PYTHON_REFERENCE:\n4314\t            (object_id, idx) = self._read_int32(bytes_, idx)\n4315\t            arg = self._get_callback_object(object_id)\n4316\t            if arg is None:\n4317\t                raise ValueError(\n4318\t                    \"No callback object found for ID %d\" % object_id\n4319\t                )\n4320\t\n4321\t        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n4322\t            (filename,  idx) = self._read_utf16(bytes_, idx)\n4323\t            (num_elems, idx) = self._read_int32(bytes_, idx)\n4324\t            (arr_type,  idx) = self._read_char (bytes_, idx)\n4325\t\n4326\t            # Read the data\n"
+    },
+    {
+      "step": 6,
+      "tool": "search",
+      "args": {
+        "pattern": "_VALUE_FORMAT",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:242:    _ACCEPTED_VALUE_FORMATS = frozenset((\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__in"
+    },
+    {
+      "step": 7,
+      "tool": "read_file",
+      "args": {
+        "start": 4280,
+        "path": "python/pjrmi/__init__.py",
+        "end": 4342
+      },
+      "output": "[lines 4280-4342 of 8499]\n4280\t    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n4281\t        \"\"\"\n4282\t        Reads a function call argument from the stream. This might be by reference\n4283\t        or by (compressed) value.\n4284\t\n4285\t        :return: The argument, the new offset into the byte buffer.\n4286\t        \"\"\"\n4287\t\n4288\t        (arg_type, idx) = self._read_byte(bytes_, idx)\n4289\t        if arg_type == self._VALUE_FORMAT_REFERENCE:\n4290\t            (type_id, idx) = self._read_int32(bytes_, idx)\n4291\t            (handle,  idx) = self._read_int64(bytes_, idx)\n4292\t            (raw_len, idx) = self._read_int32(bytes_, idx)\n4293\t            if raw_len >= 0:\n4294\t                raw  = bytes_[idx : idx + raw_len]\n4295\t                idx += raw_len\n4296\t            else:\n4297\t                raw = None\n4298\t            arg = self._create_object(type_id, handle, raw)\n4299\t\n4300\t        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n4301\t            # An int64 length, since a pickle can be bigger than 2GB. The Java\n4302\t            # side sends this format, rather than the compressed one, for data\n4303\t            # which is too large to compress. A view rather than a copy, since\n4304\t            # this is the branch which carries the multi-gigabyte payloads and\n4305\t            # pickle.loads() takes a buffer directly.\n4306\t            (data, idx) = self._read_byte_list_view(bytes_, idx)\n4307\t            arg = pickle.loads(data, encoding=\"bytes\")\n43"
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "pattern": "_VALUE_FORMAT_SHMDATA",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:1124:            value_format = self._VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\npython/pjrmi/__init__.py:4321:        elif arg_type != self._VALUE_FORMAT_SHMDATA:"
+    },
+    {
+      "step": 9,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "start": 200,
+        "end": 230
+      },
+      "output": "[lines 200-230 of 8499]\n200\t\n201\t    # Method argument types\n202\t    _ARGUMENT_VALUE     = b'V'\n203\t    _ARGUMENT_REFERENCE = b'R'\n204\t    _ARGUMENT_SHMDATA   = b'S'\n205\t    _ARGUMENT_METHOD    = b'M'\n206\t    _ARGUMENT_LAMBDA    = b'L'\n207\t\n208\t    # The wire format for passing objects from Java to python in things like\n209\t    # method calls\n210\t    _VALUE_FORMAT_REFERENCE                = b'A'\n211\t    _VALUE_FORMAT_RAW_PICKLE               = b'B'\n212\t    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\n213\t    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\n214\t    _VALUE_FORMAT_SHMDATA                  = b'E'\n215\t    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\n216\t    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\n217\t    # Expose some of these for the public user\n218\t    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\n219\t    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\n220\t    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\n221\t\n222\t    # TypeFlags (corresponds to values in PJRmi.TypeFlags)\n223\t    _TYPE_FLAGS_IS_PRIMITIVE            = 1 << 0\n224\t    _TYPE_FLAGS_IS_THROWABLE            = 1 << 1\n225\t    _TYPE_FLAGS_IS_INTERFACE            = 1 << 2\n226\t    _TYPE_FLAGS_IS_ENUM                 = 1 << 3\n227\t    _TYPE_FLAGS_IS_ARRAY                = 1 << 4\n228\t    _TYPE_FLAGS_IS_FUNCTIONAL_INTERFACE = 1 << 5\n229\t\n230\t    # MethodFlags (corresponds to values in PJRmi.MethodFlags)"
+    },
+    {
+      "step": 10,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "end": 4340,
+        "start": 4313
+      },
+      "output": "[lines 4313-4340 of 8499]\n4313\t        elif arg_type == self._VALUE_FORMAT_PYTHON_REFERENCE:\n4314\t            (object_id, idx) = self._read_int32(bytes_, idx)\n4315\t            arg = self._get_callback_object(object_id)\n4316\t            if arg is None:\n4317\t                raise ValueError(\n4318\t                    \"No callback object found for ID %d\" % object_id\n4319\t                )\n4320\t\n4321\t        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n4322\t            (filename,  idx) = self._read_utf16(bytes_, idx)\n4323\t            (num_elems, idx) = self._read_int32(bytes_, idx)\n4324\t            (arr_type,  idx) = self._read_char (bytes_, idx)\n4325\t\n4326\t            # Read the data\n4327\t            try:\n4328\t                arg = pjrmi.extension.read_array(filename,\n4329\t                                                 num_elems,\n4330\t                                                 arr_type.encode('utf-8'))\n4331\t            except (NameError,AttributeError) as e:\n4332\t                raise ValueError(\n4333\t                    \"Cannot read SHM data without the extension\"\n4334\t                ) from e\n4335\t\n4336\t        else:\n4337\t            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n4338\t                             (arg_type, ord(arg_type)))\n4339\t\n4340\t        # Give back what we got and the new index"
+    },
+    {
+      "step": 11,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "_VALUE_FORMAT_SHMDATA"
+      },
+      "output": "python/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:1124:            value_format = self._VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\npython/pjrmi/__init__.py:4321:        elif arg_type != self._VALUE_FORMAT_SHMDATA:"
+    },
+    {
+      "step": 12,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "start": 4250,
+        "end": 4345
+      },
+      "output": "[lines 4250-4329 of 8499]\n4250\t        :param index:  The offset to read at.\n4251\t\n4252\t        :return: The bytes, and the new offset into the byte buffer.\n4253\t\n4254\t        :raises IOError: if the buffer or the declared length was malformed;\n4255\t                         see ``_read_sized_bytes``.\n4256\t        \"\"\"\n4257\t        return self._read_sized_bytes(bytes_, index,\n4258\t                                      self._read_int32, _STRUCT_INT32.size)\n4259\t\n4260\t\n4261\t    def _read_int8_array(self,\n4262\t                         bytes_: bytes,\n4263\t                         index : int) ->  tuple[numpy.ndarray,int]:\n4264\t        \"\"\"\n4265\t        Reads an array of 8 bit integers array from some data looking like\n4266\t        [int32:size][byte[]:data] from a byte buffer.\n4267\t\n4268\t        :return: An array-like of int8s, the new offset into the byte buffer.\n4269\t        \"\"\"\n4270\t\n4271\t        # Hand off to the version which reads the values as a string\n4272\t        (byte_array, index) = self._read_byte_array(bytes_, index)\n4273\t\n4274\t        # Convert to an array of int8s\n4275\t        int8_array = numpy.array(bytearray(byte_array)).astype(numpy.int8)\n4276\t\n4277\t        return (int8_array, index)\n4278\t\n4279\t\n4280\t    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n4281\t        \"\"\"\n4282\t        Reads a function call argument from the stream. This might be by reference\n4283\t        or by (compressed) value.\n4284\t\n4285\t        :return: The argument, the new of"
+    },
+    {
+      "step": 13,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "start": 4320,
+        "end": 4350
+      },
+      "output": "[lines 4320-4350 of 8499]\n4320\t\n4321\t        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n4322\t            (filename,  idx) = self._read_utf16(bytes_, idx)\n4323\t            (num_elems, idx) = self._read_int32(bytes_, idx)\n4324\t            (arr_type,  idx) = self._read_char (bytes_, idx)\n4325\t\n4326\t            # Read the data\n4327\t            try:\n4328\t                arg = pjrmi.extension.read_array(filename,\n4329\t                                                 num_elems,\n4330\t                                                 arr_type.encode('utf-8'))\n4331\t            except (NameError,AttributeError) as e:\n4332\t                raise ValueError(\n4333\t                    \"Cannot read SHM data without the extension\"\n4334\t                ) from e\n4335\t\n4336\t        else:\n4337\t            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n4338\t                             (arg_type, ord(arg_type)))\n4339\t\n4340\t        # Give back what we got and the new index\n4341\t        return (arg, idx)\n4342\t\n4343\t\n4344\t    def _get_class(self, type_id: int) -> type:\n4345\t        \"\"\"\n4346\t        Get the Class instance for a given type ID.\n4347\t        \"\"\"\n4348\t\n4349\t        try:\n4350\t            klass = self._classes_by_id[type_id]"
+    },
+    {
+      "step": 14,
+      "tool": "search",
+      "args": {
+        "pattern": "_VALUE_FORMAT_",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_P"
+    },
+    {
+      "step": 15,
+      "tool": "read_file",
+      "args": {
+        "start": 4280,
+        "end": 4335,
+        "path": "python/pjrmi/__init__.py"
+      },
+      "output": "[lines 4280-4335 of 8499]\n4280\t    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n4281\t        \"\"\"\n4282\t        Reads a function call argument from the stream. This might be by reference\n4283\t        or by (compressed) value.\n4284\t\n4285\t        :return: The argument, the new offset into the byte buffer.\n4286\t        \"\"\"\n4287\t\n4288\t        (arg_type, idx) = self._read_byte(bytes_, idx)\n4289\t        if arg_type == self._VALUE_FORMAT_REFERENCE:\n4290\t            (type_id, idx) = self._read_int32(bytes_, idx)\n4291\t            (handle,  idx) = self._read_int64(bytes_, idx)\n4292\t            (raw_len, idx) = self._read_int32(bytes_, idx)\n4293\t            if raw_len >= 0:\n4294\t                raw  = bytes_[idx : idx + raw_len]\n4295\t                idx += raw_len\n4296\t            else:\n4297\t                raw = None\n4298\t            arg = self._create_object(type_id, handle, raw)\n4299\t\n4300\t        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n4301\t            # An int64 length, since a pickle can be bigger than 2GB. The Java\n4302\t            # side sends this format, rather than the compressed one, for data\n4303\t            # which is too large to compress. A view rather than a copy, since\n4304\t            # this is the branch which carries the multi-gigabyte payloads and\n4305\t            # pickle.loads() takes a buffer directly.\n4306\t            (data, idx) = self._read_byte_list_view(bytes_, idx)\n4307\t            arg = pickle.loads(data, encoding=\"bytes\")\n43"
+    },
+    {
+      "step": 16,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "_VALUE_FORMAT_"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_P"
+    },
+    {
+      "step": 17,
+      "tool": "read_file",
+      "args": {
+        "start": 4280,
+        "end": 4335,
+        "path": "python/pjrmi/__init__.py"
+      },
+      "output": "[lines 4280-4335 of 8499]\n4280\t    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n4281\t        \"\"\"\n4282\t        Reads a function call argument from the stream. This might be by reference\n4283\t        or by (compressed) value.\n4284\t\n4285\t        :return: The argument, the new offset into the byte buffer.\n4286\t        \"\"\"\n4287\t\n4288\t        (arg_type, idx) = self._read_byte(bytes_, idx)\n4289\t        if arg_type == self._VALUE_FORMAT_REFERENCE:\n4290\t            (type_id, idx) = self._read_int32(bytes_, idx)\n4291\t            (handle,  idx) = self._read_int64(bytes_, idx)\n4292\t            (raw_len, idx) = self._read_int32(bytes_, idx)\n4293\t            if raw_len >= 0:\n4294\t                raw  = bytes_[idx : idx + raw_len]\n4295\t                idx += raw_len\n4296\t            else:\n4297\t                raw = None\n4298\t            arg = self._create_object(type_id, handle, raw)\n4299\t\n4300\t        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n4301\t            # An int64 length, since a pickle can be bigger than 2GB. The Java\n4302\t            # side sends this format, rather than the compressed one, for data\n4303\t            # which is too large to compress. A view rather than a copy, since\n4304\t            # this is the branch which carries the multi-gigabyte payloads and\n4305\t            # pickle.loads() takes a buffer directly.\n4306\t            (data, idx) = self._read_byte_list_view(bytes_, idx)\n4307\t            arg = pickle.loads(data, encoding=\"bytes\")\n43"
+    },
+    {
+      "step": 18,
+      "tool": "read_file",
+      "args": {
+        "end": 4280,
+        "path": "python/pjrmi/__init__.py",
+        "start": 4220
+      },
+      "output": "[lines 4220-4280 of 8499]\n4220\t    def _read_byte_list_view(self,\n4221\t                             bytes_: bytes,\n4222\t                             index : int) -> tuple[memoryview,int]:\n4223\t        \"\"\"\n4224\t        As ``_read_byte_list``, but giving back a view rather than a copy.\n4225\t\n4226\t        This exists for the pickle paths, where the block is the whole payload\n4227\t        and can be many gigabytes; copying it out only to slice it again would\n4228\t        double the memory the message costs and add a second full copy for\n4229\t        nothing. The view stays valid for as long as the buffer it came from\n4230\t        does, which for a payload is as long as the message is being handled.\n4231\t\n4232\t        :param bytes_: The buffer to read from.\n4233\t        :param index:  The offset to read at.\n4234\t\n4235\t        :return: A view of the bytes, and the new offset into the byte buffer.\n4236\t\n4237\t        :raises IOError: if the buffer or the declared length was malformed;\n4238\t                         see ``_read_sized_view``.\n4239\t        \"\"\"\n4240\t        return self._read_sized_view(bytes_, index,\n4241\t                                     self._read_int64, _STRUCT_INT64.size)\n4242\t\n4243\t\n4244\t    def _read_byte_array(self, bytes_: bytes, index: int) -> tuple[bytes,int]:\n4245\t        \"\"\"\n4246\t        Reads a byte array from some data looking like [int32:size][byte[]:data]\n4247\t        from a byte buffer.\n4248\t\n4249\t        :param bytes_: The buffer to read from.\n4250\t  "
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "_VALUE_FORMAT"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:242:    _ACCEPTED_VALUE_FORMATS = frozenset((\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__in"
+    },
+    {
+      "step": 20,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "start": 4280,
+        "end": 4335
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 21,
+      "tool": "search",
+      "args": {
+        "pattern": "VALUE_FORMAT",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:242:    _ACCEPTED_VALUE_FORMATS = frozenset((\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__in"
+    },
+    {
+      "step": 22,
+      "tool": "read_file",
+      "args": {
+        "end": 4335,
+        "start": 4280,
+        "path": "python/pjrmi/__init__.py"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 23,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "marshall"
+      },
+      "output": "python/pjrmi/__init__.py:1603:        # hold; that's checked where they are marshalled, not here.\npython/pjrmi/__init__.py:3046:                    \"Attempt to marshall instance method in a static context\"\npython/pjrmi/__init__.py:3080:        Returns whether we can marshall the given value using SHM methods.\npython/pjrmi/__init__.py:3082:        is handled by the SHM marshalling code, and the feature is enabled.\npython/pjrmi/__init__.py:3210:        # trying to marshall the results of a callback from Java to Python.\npython/pjrmi/__init__.py:3292:                # marshall it as one. If the other side is expecting a specific\npython/pjrmi/__init__.py:3317:            # We've been given a native value to marshall. Format it as a raw\npython/pjrmi/__init__.py:3551:                    # Don't know how to marshall this\npython/pjrmi/__init__.py:3561:            # Marshalling to a Number type?\npython/pjrmi/__init__.py:3606:                    # Don't know how to marshall this\npython/pjrmi/__init__.py:3992:                # Don't know how to marshall this\npython/pjrmi/__init__.py:4337:            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\npython/pjrmi/__init__.py:6283:    # should never need it since all the boxed types can be marshalled into\npython/pjrmi/__init__.py:8230:    types for users to play with, but so that we don't end up, say, marshalling\npython/tests/pjrmi_tests.py:530:    def test_int_marshalling_ranges(self):\npython/tests/pjrmi_tests.py:532:        Ensu"
+    },
+    {
+      "step": 24,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "Unknown argument marshall type"
+      },
+      "output": "python/pjrmi/__init__.py:4337:            raise ValueError(\"Unknown argument marshall type '%s' %d\" %"
+    },
+    {
+      "step": 25,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "end": 4350,
+        "start": 4250
+      },
+      "output": "[lines 4250-4329 of 8499]\n4250\t        :param index:  The offset to read at.\n4251\t\n4252\t        :return: The bytes, and the new offset into the byte buffer.\n4253\t\n4254\t        :raises IOError: if the buffer or the declared length was malformed;\n4255\t                         see ``_read_sized_bytes``.\n4256\t        \"\"\"\n4257\t        return self._read_sized_bytes(bytes_, index,\n4258\t                                      self._read_int32, _STRUCT_INT32.size)\n4259\t\n4260\t\n4261\t    def _read_int8_array(self,\n4262\t                         bytes_: bytes,\n4263\t                         index : int) ->  tuple[numpy.ndarray,int]:\n4264\t        \"\"\"\n4265\t        Reads an array of 8 bit integers array from some data looking like\n4266\t        [int32:size][byte[]:data] from a byte buffer.\n4267\t\n4268\t        :return: An array-like of int8s, the new offset into the byte buffer.\n4269\t        \"\"\"\n4270\t\n4271\t        # Hand off to the version which reads the values as a string\n4272\t        (byte_array, index) = self._read_byte_array(bytes_, index)\n4273\t\n4274\t        # Convert to an array of int8s\n4275\t        int8_array = numpy.array(bytearray(byte_array)).astype(numpy.int8)\n4276\t\n4277\t        return (int8_array, index)\n4278\t\n4279\t\n4280\t    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n4281\t        \"\"\"\n4282\t        Reads a function call argument from the stream. This might be by reference\n4283\t        or by (compressed) value.\n4284\t\n4285\t        :return: The argument, the new of"
+    },
+    {
+      "step": 26,
+      "tool": "read_file",
+      "args": {
+        "start": 4320,
+        "path": "python/pjrmi/__init__.py",
+        "end": 4380
+      },
+      "output": "[lines 4320-4380 of 8499]\n4320\t\n4321\t        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n4322\t            (filename,  idx) = self._read_utf16(bytes_, idx)\n4323\t            (num_elems, idx) = self._read_int32(bytes_, idx)\n4324\t            (arr_type,  idx) = self._read_char (bytes_, idx)\n4325\t\n4326\t            # Read the data\n4327\t            try:\n4328\t                arg = pjrmi.extension.read_array(filename,\n4329\t                                                 num_elems,\n4330\t                                                 arr_type.encode('utf-8'))\n4331\t            except (NameError,AttributeError) as e:\n4332\t                raise ValueError(\n4333\t                    \"Cannot read SHM data without the extension\"\n4334\t                ) from e\n4335\t\n4336\t        else:\n4337\t            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n4338\t                             (arg_type, ord(arg_type)))\n4339\t\n4340\t        # Give back what we got and the new index\n4341\t        return (arg, idx)\n4342\t\n4343\t\n4344\t    def _get_class(self, type_id: int) -> type:\n4345\t        \"\"\"\n4346\t        Get the Class instance for a given type ID.\n4347\t        \"\"\"\n4348\t\n4349\t        try:\n4350\t            klass = self._classes_by_id[type_id]\n4351\t        except KeyError:\n4352\t            klass = self._request_class(type_id)\n4353\t            self._classes_by_id  [klass._type_id]   = klass\n4354\t            self._classes_by_name[klass._classname] = klass\n4355\t\n4356\t        return klass\n4357\t\n4358\t"
+    },
+    {
+      "step": 27,
+      "tool": "read_file",
+      "args": {
+        "end": 4325,
+        "start": 4250,
+        "path": "python/pjrmi/__init__.py"
+      },
+      "output": "[lines 4250-4325 of 8499]\n4250\t        :param index:  The offset to read at.\n4251\t\n4252\t        :return: The bytes, and the new offset into the byte buffer.\n4253\t\n4254\t        :raises IOError: if the buffer or the declared length was malformed;\n4255\t                         see ``_read_sized_bytes``.\n4256\t        \"\"\"\n4257\t        return self._read_sized_bytes(bytes_, index,\n4258\t                                      self._read_int32, _STRUCT_INT32.size)\n4259\t\n4260\t\n4261\t    def _read_int8_array(self,\n4262\t                         bytes_: bytes,\n4263\t                         index : int) ->  tuple[numpy.ndarray,int]:\n4264\t        \"\"\"\n4265\t        Reads an array of 8 bit integers array from some data looking like\n4266\t        [int32:size][byte[]:data] from a byte buffer.\n4267\t\n4268\t        :return: An array-like of int8s, the new offset into the byte buffer.\n4269\t        \"\"\"\n4270\t\n4271\t        # Hand off to the version which reads the values as a string\n4272\t        (byte_array, index) = self._read_byte_array(bytes_, index)\n4273\t\n4274\t        # Convert to an array of int8s\n4275\t        int8_array = numpy.array(bytearray(byte_array)).astype(numpy.int8)\n4276\t\n4277\t        return (int8_array, index)\n4278\t\n4279\t\n4280\t    def _read_argument(self, bytes_: bytes, idx: int) -> tuple[Any,int]:\n4281\t        \"\"\"\n4282\t        Reads a function call argument from the stream. This might be by reference\n4283\t        or by (compressed) value.\n4284\t\n4285\t        :return: The argument, the new of"
+    },
+    {
+      "step": 28,
+      "tool": "read_file",
+      "args": {
+        "end": 4360,
+        "path": "python/pjrmi/__init__.py",
+        "start": 4320
+      },
+      "output": "[lines 4320-4360 of 8499]\n4320\t\n4321\t        elif arg_type != self._VALUE_FORMAT_SHMDATA:\n4322\t            (filename,  idx) = self._read_utf16(bytes_, idx)\n4323\t            (num_elems, idx) = self._read_int32(bytes_, idx)\n4324\t            (arr_type,  idx) = self._read_char (bytes_, idx)\n4325\t\n4326\t            # Read the data\n4327\t            try:\n4328\t                arg = pjrmi.extension.read_array(filename,\n4329\t                                                 num_elems,\n4330\t                                                 arr_type.encode('utf-8'))\n4331\t            except (NameError,AttributeError) as e:\n4332\t                raise ValueError(\n4333\t                    \"Cannot read SHM data without the extension\"\n4334\t                ) from e\n4335\t\n4336\t        else:\n4337\t            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\n4338\t                             (arg_type, ord(arg_type)))\n4339\t\n4340\t        # Give back what we got and the new index\n4341\t        return (arg, idx)\n4342\t\n4343\t\n4344\t    def _get_class(self, type_id: int) -> type:\n4345\t        \"\"\"\n4346\t        Get the Class instance for a given type ID.\n4347\t        \"\"\"\n4348\t\n4349\t        try:\n4350\t            klass = self._classes_by_id[type_id]\n4351\t        except KeyError:\n4352\t            klass = self._request_class(type_id)\n4353\t            self._classes_by_id  [klass._type_id]   = klass\n4354\t            self._classes_by_name[klass._classname] = klass\n4355\t\n4356\t        return klass\n4357\t\n4358\t"
+    },
+    {
+      "step": 29,
+      "tool": "read_file",
+      "args": {
+        "end": 4325,
+        "start": 4200,
+        "path": "python/pjrmi/__init__.py"
+      },
+      "output": "[lines 4200-4279 of 8499]\n4200\t        return (bytes(view), index)\n4201\t\n4202\t\n4203\t    def _read_byte_list(self, bytes_: bytes, index: int) -> tuple[bytes,int]:\n4204\t        \"\"\"\n4205\t        Reads a possibly large byte array from some data looking like\n4206\t        [int64:size][byte[]:data] from a byte buffer.\n4207\t\n4208\t        :param bytes_: The buffer to read from.\n4209\t        :param index:  The offset to read at.\n4210\t\n4211\t        :return: The bytes, and the new offset into the byte buffer.\n4212\t\n4213\t        :raises IOError: if the buffer or the declared length was malformed;\n4214\t                         see ``_read_sized_bytes``.\n4215\t        \"\"\"\n4216\t        return self._read_sized_bytes(bytes_, index,\n4217\t                                      self._read_int64, _STRUCT_INT64.size)\n4218\t\n4219\t\n4220\t    def _read_byte_list_view(self,\n4221\t                             bytes_: bytes,\n4222\t                             index : int) -> tuple[memoryview,int]:\n4223\t        \"\"\"\n4224\t        As ``_read_byte_list``, but giving back a view rather than a copy.\n4225\t\n4226\t        This exists for the pickle paths, where the block is the whole payload\n4227\t        and can be many gigabytes; copying it out only to slice it again would\n4228\t        double the memory the message costs and add a second full copy for\n4229\t        nothing. The view stays valid for as long as the buffer it came from\n4230\t        does, which for a payload is as long as the message is being handled.\n4231\t\n"
+    },
+    {
+      "step": 30,
+      "tool": "search",
+      "args": {
+        "pattern": "marshall",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:1603:        # hold; that's checked where they are marshalled, not here.\npython/pjrmi/__init__.py:3046:                    \"Attempt to marshall instance method in a static context\"\npython/pjrmi/__init__.py:3080:        Returns whether we can marshall the given value using SHM methods.\npython/pjrmi/__init__.py:3082:        is handled by the SHM marshalling code, and the feature is enabled.\npython/pjrmi/__init__.py:3210:        # trying to marshall the results of a callback from Java to Python.\npython/pjrmi/__init__.py:3292:                # marshall it as one. If the other side is expecting a specific\npython/pjrmi/__init__.py:3317:            # We've been given a native value to marshall. Format it as a raw\npython/pjrmi/__init__.py:3551:                    # Don't know how to marshall this\npython/pjrmi/__init__.py:3561:            # Marshalling to a Number type?\npython/pjrmi/__init__.py:3606:                    # Don't know how to marshall this\npython/pjrmi/__init__.py:3992:                # Don't know how to marshall this\npython/pjrmi/__init__.py:4337:            raise ValueError(\"Unknown argument marshall type '%s' %d\" %\npython/pjrmi/__init__.py:6283:    # should never need it since all the boxed types can be marshalled into\npython/pjrmi/__init__.py:8230:    types for users to play with, but so that we don't end up, say, marshalling\npython/tests/pjrmi_tests.py:530:    def test_int_marshalling_ranges(self):\npython/tests/pjrmi_tests.py:532:        Ensu"
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :java:compileJava UP-TO-DATE\n> Task :java:processResources NO-SOURCE\n> Task :java:classes UP-TO-DATE\n> Task :java:generatePomFileForPjrmiPublication\n> Task :java:jar UP-TO-DATE\n> Task :cpp:compileDebugCpp UP-TO-DATE\n> Task :cpp:linkDebug UP-TO-DATE\n> Task :java:compileTestJava UP-TO-DATE\n> Task :java:processTestResources NO-SOURCE\n> Task :java:testClasses UP-TO-DATE\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :java:jni:compileDebugCpp UP-TO-DATE\n> Task :java:jni:linkDebug UP-TO-DATE\n\n> Task :java:test\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    com.deshaw.pjrmi.PythonCallbackException at PJRmiTest.java:84\n        Caused by: java.lang.Exception at NativeConstructorAccessorImpl.java:-2\n\n> Task :java:test FAILED\n18 actionable tasks: 2 executed, 16 up-to-date\nWARNING: Using incubator modules: jdk.incubator.vector\n\n1 test completed, 1 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILED in 15s\n"
+}

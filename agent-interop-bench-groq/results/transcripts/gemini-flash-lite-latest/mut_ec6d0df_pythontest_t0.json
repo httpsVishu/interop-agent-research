@@ -1,0 +1,289 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "cd python && PYTHONPATH=. python3 -m pytest tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_list_integer tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer -x -q -p no:cacheprovider"
+      },
+      "output": "[exit 1]\neException: com.deshaw.python.MalformedPickleException: Global . is not supported\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:964)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed "
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "path": "java",
+        "pattern": "Global . is not supported"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 3,
+      "tool": "search",
+      "args": {
+        "pattern": "MalformedPickleException",
+        "path": "java"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:174:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:183:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:218:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:247:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:254:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:309:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:314:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:340:                throw new MalformedPickleException(\"Can't handle \" + dtype);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:365:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:391:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:394:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:401:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:431:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:434:       "
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "Global"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n70: *       {@link #registerGlobal(String, String, Global)} to add support for\n178:     * Callable global object recognized by the pickle framework.\n180:    private static interface Global\n191:        implements Global\n204:         *               {@link PythonUnpickle#registerGlobal} from the module\n240:        implements Global\n277:        implements Global\n295:         *               {@link PythonUnpickle#registerGlobal} from the module\n358:        implements Global\n384:        implements Global\n424:        implements Global\n495:        implements Global\n726:     * Global objects that are going to be recognized by the\n727:     * unpickler by their module and name. New global objects\n728:     * may be added by {@link #registerGlobal(String, String, Global)}.\n730:    private static final Map<String,Map<String,Global>> GLOBALS = new HashMap<>();\n738:        registerGlobal(np2Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n739:        registerGlobal(np2Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n740:        registerGlobal(np1Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n741:        registerGlobal(np1Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n742:        registerGlobal(\"numpy\",       \"ndarray\",      new NDArrayType());\n743:        registerGlobal(\"numpy\",       \"dtype\",        new DTypeFactory());\n744:        regist"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "end": 980,
+        "start": 910,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "[lines 910-980 of 1539]\n910\t    }\n911\t\n912\t    // ----------------------------------------------------------------------\n913\t\n914\t    /**\n915\t     * Constructor.\n916\t     */\n917\t    public PythonUnpickle(InputStream fp)\n918\t    {\n919\t        myFp = fp;\n920\t    }\n921\t\n922\t    /**\n923\t     * Unpickle an object from the stream.\n924\t     */\n925\t    @SuppressWarnings({ \"unchecked\" })\n926\t    public Object loadPickle()\n927\t        throws IOException,\n928\t               MalformedPickleException\n929\t    {\n930\t        while (true) {\n931\t            byte code = (byte)read();\n932\t            try {\n933\t                Operations op = Operations.valueOf(code);\n934\t                if (op == null) {\n935\t                    // Not every byte value is an opcode. Catch it here rather\n936\t                    // than letting the switch below dereference the null.\n937\t                    throw new MalformedPickleException(\n938\t                        \"Unknown opcode 0x\" + Integer.toHexString(code & 0xff)\n939\t                    );\n940\t                }\n941\t                switch (op) {\n942\t                case STOP:\n943\t                    if (myStack.size() != 1) {\n944\t                        if (myStack.isEmpty()) {\n945\t                            throw new MalformedPickleException(\n946\t                                \"No objects on the stack when STOP is encountered\"\n947\t                            );\n948\t                        }\n949\t                        else {\n950\t                        "
+    },
+    {
+      "step": 6,
+      "tool": "search",
+      "args": {
+        "pattern": "GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n70: *       {@link #registerGlobal(String, String, Global)} to add support for\n178:     * Callable global object recognized by the pickle framework.\n180:    private static interface Global\n191:        implements Global\n204:         *               {@link PythonUnpickle#registerGlobal} from the module\n240:        implements Global\n277:        implements Global\n295:         *               {@link PythonUnpickle#registerGlobal} from the module\n358:        implements Global\n384:        implements Global\n424:        implements Global\n495:        implements Global\n726:     * Global objects that are going to be recognized by the\n727:     * unpickler by their module and name. New global objects\n728:     * may be added by {@link #registerGlobal(String, String, Global)}.\n730:    private static final Map<String,Map<String,Global>> GLOBALS = new HashMap<>();\n738:        registerGlobal(np2Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n739:        registerGlobal(np2Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n740:        registerGlobal(np1Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n741:        registerGlobal(np1Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n742:        registerGlobal(\"numpy\",       \"ndarray\",      new NDArrayType());\n743:        registerGlobal(\"numpy\",       \"dtype\",        new DTypeFactory());\n744:        regist"
+    },
+    {
+      "step": 7,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are"
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "Operations"
+      },
+      "output": "30: * files. In particular, only operations necessary for decoding tuples, lists,\n933:                Operations op = Operations.valueOf(code);\n971:                // Memo and mark operations\n1360:                        \"Unsupported operation \" + Operations.valueOf(code)\n1367:                    Operations.valueOf(code),\n1373:                    \"Could not handle opcode \" + Operations.valueOf(code) +\n1381:                    Operations.valueOf(code),"
+    },
+    {
+      "step": 9,
+      "tool": "search",
+      "args": {
+        "pattern": "enum Operations",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 10,
+      "tool": "search",
+      "args": {
+        "pattern": "enum Operations",
+        "path": "java/src/main/java/com/deshaw/python/"
+      },
+      "output": "java/src/main/java/com/deshaw/python/Operations.java:7:public enum Operations"
+    },
+    {
+      "step": 11,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "start": 1,
+        "end": 150
+      },
+      "output": "[lines 1-80 of 99]\n1\tpackage com.deshaw.python;\n2\t\n3\t/**\n4\t * Pickle protocol opcodes. See the publicly availble Python pickle code for\n5\t * their definitions.\n6\t */\n7\tpublic enum Operations\n8\t{\n9\t    /** See Python. */ MARK           ((byte) '('),\n10\t    /** See Python. */ STOP           ((byte) '.'),\n11\t    /** See Python. */ POP            ((byte) '0'),\n12\t    /** See Python. */ POP_MARK       ((byte) '1'),\n13\t    /** See Python. */ DUP            ((byte) '2'),\n14\t    /** See Python. */ FLOAT          ((byte) 'F'),\n15\t    /** See Python. */ INT            ((byte) 'I'),\n16\t    /** See Python. */ BININT         ((byte) 'J'),\n17\t    /** See Python. */ BININT1        ((byte) 'K'),\n18\t    /** See Python. */ LONG           ((byte) 'L'),\n19\t    /** See Python. */ BININT2        ((byte) 'M'),\n20\t    /** See Python. */ NONE           ((byte) 'N'),\n21\t    /** See Python. */ PERSID         ((byte) 'P'),\n22\t    /** See Python. */ BINPERSID      ((byte) 'Q'),\n23\t    /** See Python. */ REDUCE         ((byte) 'R'),\n24\t    /** See Python. */ STRING         ((byte) 'S'),\n25\t    /** See Python. */ BINSTRING      ((byte) 'T'),\n26\t    /** See Python. */ SHORT_BINSTRING((byte) 'U'),\n27\t    /** See Python. */ UNICODE        ((byte) 'V'),\n28\t    /** See Python. */ BINUNICODE     ((byte) 'X'),\n29\t    /** See Python. */ APPEND         ((byte) 'a'),\n30\t    /** See Python. */ BUILD          ((byte) 'b'),\n31\t    /** See Python. */ GLOBAL         ((byte) 'c'),\n32\t    /** See Python. */ DICT           "
+    },
+    {
+      "step": 12,
+      "tool": "search",
+      "args": {
+        "pattern": "STOP",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "41: *       at different points. A protocol 3 stream is stopped by the version\n44: *       and then stops at the first opcode with no handler. In practice that\n96:     * result. Protocol 3 is still stopped by the version check, in an error\n100:     * then stops at the first opcode we do not implement. That is\n102:     * it stops on the next opcode rather than deep in the stream -- but with\n942:                case STOP:\n946:                                \"No objects on the stack when STOP is encountered\"\n952:                                \"when STOP is encountered: \" + myStack.size()"
+    },
+    {
+      "step": 13,
+      "tool": "read_file",
+      "args": {
+        "end": 965,
+        "start": 900,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "[lines 900-965 of 1539]\n900\t            }\n901\t            else {\n902\t                sb.append(value);\n903\t            }\n904\t        }\n905\t\n906\t        sb.append(']');\n907\t\n908\t        // And give it back\n909\t        return sb.toString();\n910\t    }\n911\t\n912\t    // ----------------------------------------------------------------------\n913\t\n914\t    /**\n915\t     * Constructor.\n916\t     */\n917\t    public PythonUnpickle(InputStream fp)\n918\t    {\n919\t        myFp = fp;\n920\t    }\n921\t\n922\t    /**\n923\t     * Unpickle an object from the stream.\n924\t     */\n925\t    @SuppressWarnings({ \"unchecked\" })\n926\t    public Object loadPickle()\n927\t        throws IOException,\n928\t               MalformedPickleException\n929\t    {\n930\t        while (true) {\n931\t            byte code = (byte)read();\n932\t            try {\n933\t                Operations op = Operations.valueOf(code);\n934\t                if (op == null) {\n935\t                    // Not every byte value is an opcode. Catch it here rather\n936\t                    // than letting the switch below dereference the null.\n937\t                    throw new MalformedPickleException(\n938\t                        \"Unknown opcode 0x\" + Integer.toHexString(code & 0xff)\n939\t                    );\n940\t                }\n941\t                switch (op) {\n942\t                case STOP:\n943\t                    if (myStack.size() != 1) {\n944\t                        if (myStack.isEmpty()) {\n945\t                            throw new MalformedPickleException(\n"
+    },
+    {
+      "step": 14,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 1050,
+        "start": 950
+      },
+      "output": "[lines 950-1029 of 1539]\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            );\n954\t                        }\n955\t                    }\n956\t                    return pop();\n957\t\n958\t                case GLOBAL:\n959\t                    String module = readline();\n960\t                    String name = readline();\n961\t                    Global f = GLOBALS.getOrDefault(module, Collections.emptyMap())\n962\t                                      .get(name);\n963\t                    if (f == null) {\n964\t                        throw new MalformedPickleException(\n965\t                            \"Global \" + module + \".\" + name + \" is not supported\"\n966\t                        );\n967\t                    }\n968\t                    myStack.add(f);\n969\t                    break;\n970\t\n971\t                // Memo and mark operations\n972\t\n973\t                case PUT: {\n974\t                    String repr = readline();\n975\t                    try {\n976\t                        myMemo.put(Integer.parseInt(repr), peek());\n977\t                    }\n978\t                    catch (NumberFormatException e) {\n979\t                        throw new MalformedPickleException(\n980\t                            \"Could not parse int \\\"\" + repr + \"\\\" for PUT\",\n981\t                            e\n982\t            "
+    },
+    {
+      "step": 15,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 950,
+        "start": 700
+      },
+      "output": "[lines 700-779 of 1539]\n700\t            // The state is an 8-tuple with (version, endian, self.subdtype,\n701\t            // self.names, self.fields, self.itemsize, self.alignment,\n702\t            // self.flags), with a 9th entry, self.metadata, appended when the\n703\t            // data-type carries any. The self.itemsize and self.alignment\n704\t            // entries are both -1 if the data-type object is built-in and not\n705\t            // flexible (because they are fixed on creation). The setstate\n706\t            // method takes the saved state and updates the data-type.\n707\t            //\n708\t            // Only the endianness is of interest to us, and the length of the\n709\t            // state depends on the pickle version which wrote it, so we require\n710\t            // just the entries which we go on to read.\n711\t            if (!(state instanceof List) || ((List) state).size() < 2) {\n712\t                throw new MalformedPickleException(\n713\t                    \"Invalid state passed to dtype.__setstate__: \" +\n714\t                    \"expecting a tuple of at least 2 elements, got \" + state\n715\t                );\n716\t            }\n717\t\n718\t            String endianness = String.valueOf(((List) state).get(1));\n719\t            setEndianness(endianness.equals(\">\"));\n720\t        }\n721\t    }\n722\t\n723\t    // ----------------------------------------------------------------------\n724\t\n725\t    /**\n726\t     * Global objects that are going to be recognized by the\n727\t     * unpickl"
+    },
+    {
+      "step": 16,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 900,
+        "start": 780
+      },
+      "output": "[lines 780-859 of 1539]\n780\t     *\n781\t     * @param bytes  The byte array to load from.\n782\t     *\n783\t     * @return the object.\n784\t     *\n785\t     * @throws MalformedPickleException if the byte array could not be decoded.\n786\t     * @throws IOException if the byte array could not be read.\n787\t     */\n788\t    public static Object loadPickle(final byte[] bytes)\n789\t        throws MalformedPickleException,\n790\t               IOException\n791\t    {\n792\t        return loadPickle(new ByteArrayInputStream(bytes));\n793\t    }\n794\t\n795\t    /**\n796\t     * Helper method to unpickle a single object from a stream.\n797\t     *\n798\t     * @param fp  The stream to load from.\n799\t     *\n800\t     * @return the object.\n801\t     *\n802\t     * @throws MalformedPickleException if the stream could not be decoded.\n803\t     * @throws IOException if the stream could not be read.\n804\t     */\n805\t    public static Object loadPickle(final InputStream fp)\n806\t        throws MalformedPickleException,\n807\t               IOException\n808\t    {\n809\t        // We use a buffered input stream because gzip'd streams tend to\n810\t        // interact badly with loading owing to the way in which they are read\n811\t        // in. This seems to be especially pathological for Python3 pickled\n812\t        // data.\n813\t        return (fp instanceof BufferedInputStream)\n814\t            ? new PythonUnpickle(fp).loadPickle()\n815\t            : loadPickle(new BufferedInputStream(fp));\n816\t    }\n817\t\n818\t    /**\n819\t     * Registe"
+    },
+    {
+      "step": 17,
+      "tool": "search",
+      "args": {
+        "pattern": "loadPickle",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "788:    public static Object loadPickle(final byte[] bytes)\n792:        return loadPickle(new ByteArrayInputStream(bytes));\n805:    public static Object loadPickle(final InputStream fp)\n814:            ? new PythonUnpickle(fp).loadPickle()\n815:            : loadPickle(new BufferedInputStream(fp));\n926:    public Object loadPickle()"
+    },
+    {
+      "step": 18,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 940,
+        "start": 820
+      },
+      "output": "[lines 820-899 of 1539]\n820\t     */\n821\t    private static void registerGlobal(String module, String name, Global f)\n822\t    {\n823\t        GLOBALS.computeIfAbsent(module, k -> new HashMap<>())\n824\t               .put(name, f);\n825\t    }\n826\t\n827\t    /**\n828\t     * Register a global whose rendered name follows the module and name it is\n829\t     * registered under.\n830\t     *\n831\t     * <p>The factory is handed the module-qualified name, without trailing\n832\t     * parentheses, composed from the two strings the global is filed under.\n833\t     * That leaves the registry as the only place either half is stated, so a\n834\t     * global cannot report itself as something other than what it is reached\n835\t     * through.\n836\t     *\n837\t     * @param module  The Python module the global lives in.\n838\t     * @param name    The global's name within that module.\n839\t     * @param factory Builds the global from its rendered name.\n840\t     */\n841\t    private static void registerGlobal(final String module,\n842\t                                       final String name,\n843\t                                       final Function<String,Global> factory)\n844\t    {\n845\t        registerGlobal(module, name, factory.apply(module + \".\" + name));\n846\t    }\n847\t\n848\t    /**\n849\t     * Unwind a collection as a String, with special handling of CharSequences\n850\t     * (since they might be Pythonic data).\n851\t     */\n852\t    private static String render(final Collection<?> collection)\n853\t    {\n854\t        /"
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "case STOP"
+      },
+      "output": "942:                case STOP:"
+    },
+    {
+      "step": 20,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 910,
+        "end": 960
+      },
+      "output": "[lines 910-960 of 1539]\n910\t    }\n911\t\n912\t    // ----------------------------------------------------------------------\n913\t\n914\t    /**\n915\t     * Constructor.\n916\t     */\n917\t    public PythonUnpickle(InputStream fp)\n918\t    {\n919\t        myFp = fp;\n920\t    }\n921\t\n922\t    /**\n923\t     * Unpickle an object from the stream.\n924\t     */\n925\t    @SuppressWarnings({ \"unchecked\" })\n926\t    public Object loadPickle()\n927\t        throws IOException,\n928\t               MalformedPickleException\n929\t    {\n930\t        while (true) {\n931\t            byte code = (byte)read();\n932\t            try {\n933\t                Operations op = Operations.valueOf(code);\n934\t                if (op == null) {\n935\t                    // Not every byte value is an opcode. Catch it here rather\n936\t                    // than letting the switch below dereference the null.\n937\t                    throw new MalformedPickleException(\n938\t                        \"Unknown opcode 0x\" + Integer.toHexString(code & 0xff)\n939\t                    );\n940\t                }\n941\t                switch (op) {\n942\t                case STOP:\n943\t                    if (myStack.size() != 1) {\n944\t                        if (myStack.isEmpty()) {\n945\t                            throw new MalformedPickleException(\n946\t                                \"No objects on the stack when STOP is encountered\"\n947\t                            );\n948\t                        }\n949\t                        else {\n950\t                        "
+    },
+    {
+      "step": 21,
+      "tool": "read_file",
+      "args": {
+        "start": 960,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 1100
+      },
+      "output": "[lines 960-1039 of 1539]\n960\t                    String name = readline();\n961\t                    Global f = GLOBALS.getOrDefault(module, Collections.emptyMap())\n962\t                                      .get(name);\n963\t                    if (f == null) {\n964\t                        throw new MalformedPickleException(\n965\t                            \"Global \" + module + \".\" + name + \" is not supported\"\n966\t                        );\n967\t                    }\n968\t                    myStack.add(f);\n969\t                    break;\n970\t\n971\t                // Memo and mark operations\n972\t\n973\t                case PUT: {\n974\t                    String repr = readline();\n975\t                    try {\n976\t                        myMemo.put(Integer.parseInt(repr), peek());\n977\t                    }\n978\t                    catch (NumberFormatException e) {\n979\t                        throw new MalformedPickleException(\n980\t                            \"Could not parse int \\\"\" + repr + \"\\\" for PUT\",\n981\t                            e\n982\t                        );\n983\t                    }\n984\t                    break;\n985\t                }\n986\t\n987\t                case BINPUT:\n988\t                    myMemo.put(read(), peek());\n989\t                    break;\n990\t\n991\t                case LONG_BINPUT:\n992\t                    myMemo.put(readInt32(), peek());\n993\t                    break;\n994\t\n995\t                case GET: {\n996\t                    String repr = readline();\n997\t       "
+    },
+    {
+      "step": 22,
+      "tool": "read_file",
+      "args": {
+        "end": 960,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 850
+      },
+      "output": "[lines 850-929 of 1539]\n850\t     * (since they might be Pythonic data).\n851\t     */\n852\t    private static String render(final Collection<?> collection)\n853\t    {\n854\t        // What we'll build up with\n855\t        final StringBuilder sb = new StringBuilder();\n856\t        sb.append('[');\n857\t\n858\t        // Print all the elements, with some special handling\n859\t        boolean first = true;\n860\t        for (Object element : collection) {\n861\t            // Separator?\n862\t            if (!first) {\n863\t                sb.append(\", \");\n864\t            }\n865\t            else {\n866\t                first = false;\n867\t            }\n868\t\n869\t            // What we'll render\n870\t            String value = String.valueOf(element);\n871\t\n872\t            // Handle strings specially\n873\t            if (element instanceof CharSequence) {\n874\t                sb.append('\"');\n875\t\n876\t                // Handle the fact that strings might be data\n877\t                boolean truncated = false;\n878\t                if (value.length() > 1000) {\n879\t                    value = value.substring(0, 1000);\n880\t                    truncated = true;\n881\t                }\n882\t                for (int j=0; j < value.length(); j++) {\n883\t                    char c = value.charAt(j);\n884\t                    if (' ' <= c && c <= '~') {\n885\t                        sb.append(c);\n886\t                    }\n887\t                    else {\n888\t                        sb.append('\\\\').append(\"0x\");\n889\t                "
+    },
+    {
+      "step": 23,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 930,
+        "end": 1200
+      },
+      "output": "[lines 930-1009 of 1539]\n930\t        while (true) {\n931\t            byte code = (byte)read();\n932\t            try {\n933\t                Operations op = Operations.valueOf(code);\n934\t                if (op == null) {\n935\t                    // Not every byte value is an opcode. Catch it here rather\n936\t                    // than letting the switch below dereference the null.\n937\t                    throw new MalformedPickleException(\n938\t                        \"Unknown opcode 0x\" + Integer.toHexString(code & 0xff)\n939\t                    );\n940\t                }\n941\t                switch (op) {\n942\t                case STOP:\n943\t                    if (myStack.size() != 1) {\n944\t                        if (myStack.isEmpty()) {\n945\t                            throw new MalformedPickleException(\n946\t                                \"No objects on the stack when STOP is encountered\"\n947\t                            );\n948\t                        }\n949\t                        else {\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            );\n954\t                        }\n955\t                    }\n956\t                    return pop();\n957\t\n958\t                case GLOBAL:\n959\t                    String module = readline();\n960\t                    String name = readline();\n961\t        "
+    },
+    {
+      "step": 24,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "readline"
+      },
+      "output": "959:                    String module = readline();\n960:                    String name = readline();\n974:                    String repr = readline();\n996:                    String repr = readline();\n1025:                    myStack.add(Long.parseLong(readline()));\n1221:                    myStack.add(readline());\n1343:                    myStack.add(Float.parseFloat(readline()));\n1355:                    myStack.add(new BigInteger(readline()));\n1501:    private String readline()"
+    },
+    {
+      "step": 25,
+      "tool": "read_file",
+      "args": {
+        "end": 1000,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 950
+      },
+      "output": "[lines 950-1000 of 1539]\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            );\n954\t                        }\n955\t                    }\n956\t                    return pop();\n957\t\n958\t                case GLOBAL:\n959\t                    String module = readline();\n960\t                    String name = readline();\n961\t                    Global f = GLOBALS.getOrDefault(module, Collections.emptyMap())\n962\t                                      .get(name);\n963\t                    if (f == null) {\n964\t                        throw new MalformedPickleException(\n965\t                            \"Global \" + module + \".\" + name + \" is not supported\"\n966\t                        );\n967\t                    }\n968\t                    myStack.add(f);\n969\t                    break;\n970\t\n971\t                // Memo and mark operations\n972\t\n973\t                case PUT: {\n974\t                    String repr = readline();\n975\t                    try {\n976\t                        myMemo.put(Integer.parseInt(repr), peek());\n977\t                    }\n978\t                    catch (NumberFormatException e) {\n979\t                        throw new MalformedPickleException(\n980\t                            \"Could not parse int \\\"\" + repr + \"\\\" for PUT\",\n981\t                            e\n982\t            "
+    },
+    {
+      "step": 26,
+      "tool": "search",
+      "args": {
+        "pattern": "readline()",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "959:                    String module = readline();\n960:                    String name = readline();\n974:                    String repr = readline();\n996:                    String repr = readline();\n1025:                    myStack.add(Long.parseLong(readline()));\n1221:                    myStack.add(readline());\n1343:                    myStack.add(Float.parseFloat(readline()));\n1355:                    myStack.add(new BigInteger(readline()));\n1501:    private String readline()"
+    },
+    {
+      "step": 27,
+      "tool": "read_file",
+      "args": {
+        "end": 1020,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 950
+      },
+      "output": "[lines 950-1020 of 1539]\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            );\n954\t                        }\n955\t                    }\n956\t                    return pop();\n957\t\n958\t                case GLOBAL:\n959\t                    String module = readline();\n960\t                    String name = readline();\n961\t                    Global f = GLOBALS.getOrDefault(module, Collections.emptyMap())\n962\t                                      .get(name);\n963\t                    if (f == null) {\n964\t                        throw new MalformedPickleException(\n965\t                            \"Global \" + module + \".\" + name + \" is not supported\"\n966\t                        );\n967\t                    }\n968\t                    myStack.add(f);\n969\t                    break;\n970\t\n971\t                // Memo and mark operations\n972\t\n973\t                case PUT: {\n974\t                    String repr = readline();\n975\t                    try {\n976\t                        myMemo.put(Integer.parseInt(repr), peek());\n977\t                    }\n978\t                    catch (NumberFormatException e) {\n979\t                        throw new MalformedPickleException(\n980\t                            \"Could not parse int \\\"\" + repr + \"\\\" for PUT\",\n981\t                            e\n982\t            "
+    },
+    {
+      "step": 28,
+      "tool": "search",
+      "args": {
+        "pattern": "GLOBALS",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "730:    private static final Map<String,Map<String,Global>> GLOBALS = new HashMap<>();\n823:        GLOBALS.computeIfAbsent(module, k -> new HashMap<>())\n961:                    Global f = GLOBALS.getOrDefault(module, Collections.emptyMap())"
+    },
+    {
+      "step": 29,
+      "tool": "read_file",
+      "args": {
+        "start": 950,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 980
+      },
+      "output": "[lines 950-980 of 1539]\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            );\n954\t                        }\n955\t                    }\n956\t                    return pop();\n957\t\n958\t                case GLOBAL:\n959\t                    String module = readline();\n960\t                    String name = readline();\n961\t                    Global f = GLOBALS.getOrDefault(module, Collections.emptyMap())\n962\t                                      .get(name);\n963\t                    if (f == null) {\n964\t                        throw new MalformedPickleException(\n965\t                            \"Global \" + module + \".\" + name + \" is not supported\"\n966\t                        );\n967\t                    }\n968\t                    myStack.add(f);\n969\t                    break;\n970\t\n971\t                // Memo and mark operations\n972\t\n973\t                case PUT: {\n974\t                    String repr = readline();\n975\t                    try {\n976\t                        myMemo.put(Integer.parseInt(repr), peek());\n977\t                    }\n978\t                    catch (NumberFormatException e) {\n979\t                        throw new MalformedPickleException(\n980\t                            \"Could not parse int \\\"\" + repr + \"\\\" for PUT\","
+    },
+    {
+      "step": 30,
+      "tool": "search",
+      "args": {
+        "pattern": "readline",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "959:                    String module = readline();\n960:                    String name = readline();\n974:                    String repr = readline();\n996:                    String repr = readline();\n1025:                    myStack.add(Long.parseLong(readline()));\n1221:                    myStack.add(readline());\n1343:                    myStack.add(Float.parseFloat(readline()));\n1355:                    myStack.add(new BigInteger(readline()));\n1501:    private String readline()"
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "        (handle,  idx) = self._read_int64(payload, idx)\n        (raw_len, idx) = self._read_int32(payload, idx)\n        if raw_len >= 0:\n            raw  = payload[idx : idx + raw_len]\n            idx += raw_len\n        else:\n            raw = None\n    \n        # Create the object (having this handle makes debugging easier)\n        ex = self._create_object(type_id, handle, raw)\n    \n        # And raise the exception with this object\n>       raise ex\nE       pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Global . is not supported\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:964)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.10s\n"
+}
