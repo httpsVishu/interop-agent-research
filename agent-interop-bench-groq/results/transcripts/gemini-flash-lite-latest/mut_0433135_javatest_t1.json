@@ -1,0 +1,281 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "./gradlew --offline :java:test --tests com.deshaw.python.PickleTest.testPicklerRecoversFromAFailedPickle --tests com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue"
+      },
+      "output": "[exit 1]\nompileTestJava\n\n> Task :java:processTestResources NO-SOURCE\n> Task :cpp:compileDebugCpp\n> Task :java:testClasses\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :cpp:linkDebug\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :java:jni:compileDebugCpp\n> Task :java:jni:linkDebug\n\n> Task :java:test\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    java.lang.ArrayIndexOutOfBoundsException at PJRmiTest.java:76\n\nPickleTest > testPicklerRecoversFromAFailedPickle() FAILED\n    org.opentest4j.AssertionFailedError at PickleTest.java:401\n        Caused by: java.lang.ArrayIndexOutOfBoundsException at PickleTest.java:403\n\n> Task :java:test FAILED\n[Incubating] Problems report is available at: file:///repo/build/reports/problems/problems-report.html\n18 actionable tasks: 7 executed, 11 up-to-date\nwarning: using incubating module(s): jdk.incubator.vector\n1 warning\nWARNING: Using incubator modules: jdk.incubator.vector\n\n2 tests completed, 2 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILE"
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "pattern": "ArrayIndexOutOfBoundsException",
+        "path": "java/src"
+      },
+      "output": "java/src/main/java/com/deshaw/util/ByteList.java:588:            // two, and an ArrayIndexOutOfBoundsException from here would say\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2022:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2038:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2039:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2095:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2113:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2114:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2143:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2144:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2251:                throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7620:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7630:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/hypercube/BooleanHypercube.java:1554:                    catch (ArrayIndexOutOfBoundsException |"
+    },
+    {
+      "step": 3,
+      "tool": "search",
+      "args": {
+        "pattern": "Pickle",
+        "path": "java/src"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:27: * Unpickler for Python binary pickle files.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:29: * <p>This unpickler will probably require more work to handle general pickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:33: * which {@link PythonPickle} needs in order to write a value too long for a\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:76:public class PythonUnpickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:79:     * The highest pickle protocol version which we fully read.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:86:     * <p>{@link PythonPickle} declares protocol 4 when, and only when, it has\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:105:     * {@link PythonPickle} writes; raising the ceiling further would extend it\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:112:     * The most bytes which a single string in a pickle may hold. The values are\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:174:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:178:     * Callable global object recognized by the pickle framework.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:183:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:187:     * Factory class for use by the pickle framework to reconstruct\njava/src/main/java"
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "pattern": "testPythonInvokeByValue",
+        "path": "java/src/test"
+      },
+      "output": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:69:    public void testPythonInvokeByValue()"
+    },
+    {
+      "step": 5,
+      "tool": "search",
+      "args": {
+        "pattern": "testPicklerRecoversFromAFailedPickle",
+        "path": "java/src/test"
+      },
+      "output": "java/src/test/java/com/deshaw/python/PickleTest.java:392:    public void testPicklerRecoversFromAFailedPickle()"
+    },
+    {
+      "step": 6,
+      "tool": "read_file",
+      "args": {
+        "end": 120,
+        "path": "java/src/test/java/com/deshaw/python/PickleTest.javaAttributes",
+        "start": 380
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 7,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "Pickler"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:27: * Unpickler for Python binary pickle files.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:29: * <p>This unpickler will probably require more work to handle general pickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:727:     * unpickler by their module and name. New global objects\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:819:     * Register a global name to be recognized by the unpickler.\njava/src/main/java/com/deshaw/python/PythonPickle.java:31:    // Keep in sync with pickle.Pickler._BATCHSIZE. This is how many elements\njava/src/main/java/com/deshaw/python/PythonPickle.java:800:            // BINSTRING yields whatever the unpickler's encoding says. Both\njava/src/main/java/com/deshaw/python/PythonPickle.java:801:            // give bytes for an unpickler using encoding='bytes', which is\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5217:         * Our per-thread PythonPicklers, for converting values to Python's\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6465:                // best-effort pickler is a different instance, not just a\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:9691:     * Our per-thread PythonPicklers, for converting values to pickle format."
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "pattern": "testPythonInvokeByValue",
+        "path": "java/src/main"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 9,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "InvokeByValue"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 10,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "ArrayIndexOutOfBoundsException"
+      },
+      "output": "java/src/main/java/com/deshaw/util/ByteList.java:588:            // two, and an ArrayIndexOutOfBoundsException from here would say\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2022:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2038:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2039:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2095:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2113:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2114:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2143:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2144:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2251:                throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7620:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7630:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/hypercube/BooleanHypercube.java:1554:                    catch (ArrayIndexOutOfBoundsException |"
+    },
+    {
+      "step": 11,
+      "tool": "search",
+      "args": {
+        "pattern": "PickleTest",
+        "path": "java/src/main"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 12,
+      "tool": "search",
+      "args": {
+        "path": "java/src/test",
+        "pattern": "testPicklerRecoversFromAFailedPickle"
+      },
+      "output": "java/src/test/java/com/deshaw/python/PickleTest.java:392:    public void testPicklerRecoversFromAFailedPickle()"
+    },
+    {
+      "step": 13,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/test/java/com/deshaw/python/PickleTest.java",
+        "end": 430,
+        "start": 385
+      },
+      "output": "[lines 385-430 of 772]\n385\t     * <p>A pickle refers to a value it has already written by its position in\n386\t     * the memo, so every one of those positions has to have been written by\n387\t     * the same stream which refers to it. An object which a failed pickle\n388\t     * memoised is not in the next pickle's stream, and a back-reference to it\n389\t     * makes a pickle which is only found to be broken when it is read.\n390\t     */\n391\t    @Test\n392\t    public void testPicklerRecoversFromAFailedPickle()\n393\t        throws Exception\n394\t    {\n395\t        final PythonPickle pickle = new PythonPickle();\n396\t\n397\t        // A value which the failing pickle gets as far as writing, and so\n398\t        // memoises, before it meets something it cannot handle\n399\t        final List<String> shared = Arrays.asList(\"alpha\", \"beta\");\n400\t\n401\t        Assertions.assertThrows(\n402\t            UnsupportedOperationException.class,\n403\t            () -> pickle.toByteArray(Arrays.asList(shared, new Object())),\n404\t            \"A plain Object should not have been picklable\"\n405\t        );\n406\t\n407\t        // The next pickle has to stand alone, so it must write the value out\n408\t        // again rather than pointing at where the failed pickle put it\n409\t        Assertions.assertEquals(\n410\t            shared,\n411\t            PythonUnpickle.loadPickle(pickle.toByteArray(shared)),\n412\t            \"the pickle taken after a failed one\"\n413\t        );\n414\t\n415\t        // And the pickler is otherwise n"
+    },
+    {
+      "step": 14,
+      "tool": "search",
+      "args": {
+        "pattern": "PythonPickle",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:33: * which {@link PythonPickle} needs in order to write a value too long for a\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:86:     * <p>{@link PythonPickle} declares protocol 4 when, and only when, it has\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:105:     * {@link PythonPickle} writes; raising the ceiling further would extend it\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1229:                    // A 64-bit length, which PythonPickle writes for anything\njava/src/main/java/com/deshaw/python/PythonPickle.java:29:public class PythonPickle\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:3:import com.deshaw.python.PythonPickle;\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:17:     * {@link PythonPickle} class.\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:61:     * {@link PythonPickle} class.\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:143:     * {@link PythonPickle} class will be used to send it over the wire,\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:169:     * PythonPickle} class will be used to send it over the wire, otherwise\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:18:import com.deshaw.python.PythonPickle;\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:783:     * Our extended version of the {@link PythonPickle} class, which\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:786:    private static class PJRmiPythonPickle\njava/src/ma"
+    },
+    {
+      "step": 15,
+      "tool": "search",
+      "args": {
+        "path": "java/src/test",
+        "pattern": "testPythonInvokeByValue"
+      },
+      "output": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:69:    public void testPythonInvokeByValue()"
+    },
+    {
+      "step": 16,
+      "tool": "read_file",
+      "args": {
+        "start": 60,
+        "end": 120,
+        "path": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java"
+      },
+      "output": "[lines 60-120 of 560]\n60\t\n61\t    /**\n62\t     * Test invoke() with arguments sent by value.\n63\t     *\n64\t     * <p>A by-value argument is pickled and sent as data, rather than as a\n65\t     * handle back to the Java object, so this is what exercises the pickled\n66\t     * argument encoding.\n67\t     */\n68\t    @Test\n69\t    public void testPythonInvokeByValue()\n70\t        throws Throwable\n71\t    {\n72\t        // A collection is never sent via shared memory, so this always takes\n73\t        // the pickling path\n74\t        assertEquals(\n75\t            Byte.valueOf((byte)4),\n76\t            PYTHON.invoke(\"len\",\n77\t                          PythonMinion.byValue(Arrays.asList(1, 2, 3, 4)))\n78\t        );\n79\t\n80\t        // An array may go either way, depending on whether shared memory is\n81\t        // available, but should give the same answer regardless\n82\t        assertEquals(\n83\t            Byte.valueOf((byte)3),\n84\t            PYTHON.invoke(\"len\",\n85\t                          PythonMinion.byValue(new double[] { 1.5, -2.5, 3.25 }))\n86\t        );\n87\t\n88\t        // And the contents should survive the trip, not just the length\n89\t        assertEquals(\n90\t            Byte.valueOf((byte)60),\n91\t            PYTHON.invoke(\"sum\",\n92\t                          PythonMinion.byValue(Arrays.asList(10, 20, 30)))\n93\t        );\n94\t    }\n95\t\n96\t    /**\n97\t     * Test the decision about whether data can be Snappy-compressed.\n98\t     *\n99\t     * <p>This is what chooses between sending a pickle compressed an"
+    },
+    {
+      "step": 17,
+      "tool": "search",
+      "args": {
+        "pattern": "byValue",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:369:            foo = PythonMinion.byValue(foo);\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:19:    public static final class ByValue\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:31:        protected ByValue(final Object reference)\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:52:            return \"ByValue{\" + myReference + \"}\";\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:67:    public static ByValue byValue(final Object reference)\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:69:        return new ByValue(reference);\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:142:     * <p>If an argument is wrapped by {@code byValue()} then the\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:168:     * If an argument is wrapped by {@code byValue()} then the {@link\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5714:            if (arg instanceof ByValue) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5716:                final Object reference = ((ByValue)arg).get();"
+    },
+    {
+      "step": 18,
+      "tool": "search",
+      "args": {
+        "pattern": "ArrayIndexOutOfBoundsException",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/util/ByteList.java:588:            // two, and an ArrayIndexOutOfBoundsException from here would say\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2022:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2038:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2039:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2095:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2113:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2114:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2143:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2144:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2251:                throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7620:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7630:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/hypercube/BooleanHypercube.java:1554:                    catch (ArrayIndexOutOfBoundsException |"
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "Pickler"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:27: * Unpickler for Python binary pickle files.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:29: * <p>This unpickler will probably require more work to handle general pickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:727:     * unpickler by their module and name. New global objects\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:819:     * Register a global name to be recognized by the unpickler.\njava/src/main/java/com/deshaw/python/PythonPickle.java:31:    // Keep in sync with pickle.Pickler._BATCHSIZE. This is how many elements\njava/src/main/java/com/deshaw/python/PythonPickle.java:800:            // BINSTRING yields whatever the unpickler's encoding says. Both\njava/src/main/java/com/deshaw/python/PythonPickle.java:801:            // give bytes for an unpickler using encoding='bytes', which is\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5217:         * Our per-thread PythonPicklers, for converting values to Python's\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6465:                // best-effort pickler is a different instance, not just a\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:9691:     * Our per-thread PythonPicklers, for converting values to pickle format."
+    },
+    {
+      "step": 20,
+      "tool": "search",
+      "args": {
+        "pattern": "UnsupportedOperationException",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:367:            throw new UnsupportedOperationException(\"NDArrayType is not callable\");\njava/src/main/java/com/deshaw/python/NumpyArray.java:264:     * throw an {@link UnsupportedOperationException}.\njava/src/main/java/com/deshaw/python/NumpyArray.java:271:        throws UnsupportedOperationException\njava/src/main/java/com/deshaw/python/NumpyArray.java:274:            throw new UnsupportedOperationException(\"Can't cast to null DType\");\njava/src/main/java/com/deshaw/python/NumpyArray.java:290:            throw new UnsupportedOperationException(\"Can't cast to \" + dtype);\njava/src/main/java/com/deshaw/python/NumpyArray.java:561:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:584:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:608:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:631:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:654:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:676:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:859:     * @throws UnsupportedOperationException if it can't be cast to the given type.\njava/src/main/java/com/deshaw/python/Numpy"
+    },
+    {
+      "step": 21,
+      "tool": "search",
+      "args": {
+        "pattern": "pickler",
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java"
+      },
+      "output": "31:    // Keep in sync with pickle.Pickler._BATCHSIZE. This is how many elements\n800:            // BINSTRING yields whatever the unpickler's encoding says. Both\n801:            // give bytes for an unpickler using encoding='bytes', which is"
+    },
+    {
+      "step": 22,
+      "tool": "read_file",
+      "args": {
+        "start": 1,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "end": 100
+      },
+      "output": "[lines 1-80 of 1000]\n1\tpackage com.deshaw.python;\n2\t\n3\timport com.deshaw.util.ByteList;\n4\t\n5\timport java.io.ByteArrayOutputStream;\n6\timport java.io.IOException;\n7\timport java.io.OutputStream;\n8\t\n9\timport java.nio.ByteBuffer;\n10\timport java.nio.ByteOrder;\n11\timport java.nio.charset.StandardCharsets;\n12\t\n13\timport java.util.Arrays;\n14\timport java.util.Collection;\n15\timport java.util.IdentityHashMap;\n16\timport java.util.Iterator;\n17\timport java.util.List;\n18\timport java.util.Map;\n19\timport java.util.Map.Entry;\n20\timport java.util.RandomAccess;\n21\t\n22\t/**\n23\t * Serialization of basic Java objects into a format compatible with Python's\n24\t * pickle protocol. This should allow objects to be marshalled from Java into\n25\t * Python.\n26\t *\n27\t * <p>This class is not thread-safe.\n28\t */\n29\tpublic class PythonPickle\n30\t{\n31\t    // Keep in sync with pickle.Pickler._BATCHSIZE. This is how many elements\n32\t    // batch_list/dict() pumps out before doing APPENDS/SETITEMS. Nothing will\n33\t    // break if this gets out of sync with pickle.py, but it's unclear that\n34\t    // would help anything either.\n35\t    private static final int  BATCHSIZE = 1000;\n36\t    private static final byte MARK_V    = Operations.MARK.code;\n37\t\n38\t    /**\n39\t     * The pickle protocol version which we open a stream with.\n40\t     */\n41\t    private static final byte DEFAULT_PROTOCOL = 2;\n42\t\n43\t    /**\n44\t     * The pickle protocol version which first has an opcode carrying a 64bit\n45\t     * length, which is needed for"
+    },
+    {
+      "step": 23,
+      "tool": "bash",
+      "args": {
+        "command": "git status"
+      },
+      "output": "[exit 128]\nfatal: not a git repository: /home/vishu/interop-agent-research/.git/modules/pjrmi/worktrees/mut_0433135_javatest_4a0375\n"
+    },
+    {
+      "step": 24,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "Pickle"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:27: * Unpickler for Python binary pickle files.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:29: * <p>This unpickler will probably require more work to handle general pickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:33: * which {@link PythonPickle} needs in order to write a value too long for a\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:76:public class PythonUnpickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:79:     * The highest pickle protocol version which we fully read.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:86:     * <p>{@link PythonPickle} declares protocol 4 when, and only when, it has\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:105:     * {@link PythonPickle} writes; raising the ceiling further would extend it\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:112:     * The most bytes which a single string in a pickle may hold. The values are\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:174:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:178:     * Callable global object recognized by the pickle framework.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:183:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:187:     * Factory class for use by the pickle framework to reconstruct\njava/src/main/java"
+    },
+    {
+      "step": 25,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "PythonPickle"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:33: * which {@link PythonPickle} needs in order to write a value too long for a\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:86:     * <p>{@link PythonPickle} declares protocol 4 when, and only when, it has\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:105:     * {@link PythonPickle} writes; raising the ceiling further would extend it\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1229:                    // A 64-bit length, which PythonPickle writes for anything\njava/src/main/java/com/deshaw/python/PythonPickle.java:29:public class PythonPickle\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:3:import com.deshaw.python.PythonPickle;\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:17:     * {@link PythonPickle} class.\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:61:     * {@link PythonPickle} class.\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:143:     * {@link PythonPickle} class will be used to send it over the wire,\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:169:     * PythonPickle} class will be used to send it over the wire, otherwise\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:18:import com.deshaw.python.PythonPickle;\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:783:     * Our extended version of the {@link PythonPickle} class, which\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:786:    private static class PJRmiPythonPickle\njava/src/ma"
+    },
+    {
+      "step": 26,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "start": 1,
+        "end": 200
+      },
+      "output": "[lines 1-80 of 1000]\n1\tpackage com.deshaw.python;\n2\t\n3\timport com.deshaw.util.ByteList;\n4\t\n5\timport java.io.ByteArrayOutputStream;\n6\timport java.io.IOException;\n7\timport java.io.OutputStream;\n8\t\n9\timport java.nio.ByteBuffer;\n10\timport java.nio.ByteOrder;\n11\timport java.nio.charset.StandardCharsets;\n12\t\n13\timport java.util.Arrays;\n14\timport java.util.Collection;\n15\timport java.util.IdentityHashMap;\n16\timport java.util.Iterator;\n17\timport java.util.List;\n18\timport java.util.Map;\n19\timport java.util.Map.Entry;\n20\timport java.util.RandomAccess;\n21\t\n22\t/**\n23\t * Serialization of basic Java objects into a format compatible with Python's\n24\t * pickle protocol. This should allow objects to be marshalled from Java into\n25\t * Python.\n26\t *\n27\t * <p>This class is not thread-safe.\n28\t */\n29\tpublic class PythonPickle\n30\t{\n31\t    // Keep in sync with pickle.Pickler._BATCHSIZE. This is how many elements\n32\t    // batch_list/dict() pumps out before doing APPENDS/SETITEMS. Nothing will\n33\t    // break if this gets out of sync with pickle.py, but it's unclear that\n34\t    // would help anything either.\n35\t    private static final int  BATCHSIZE = 1000;\n36\t    private static final byte MARK_V    = Operations.MARK.code;\n37\t\n38\t    /**\n39\t     * The pickle protocol version which we open a stream with.\n40\t     */\n41\t    private static final byte DEFAULT_PROTOCOL = 2;\n42\t\n43\t    /**\n44\t     * The pickle protocol version which first has an opcode carrying a 64bit\n45\t     * length, which is needed for"
+    },
+    {
+      "step": 27,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "pattern": "UnsupportedOperationException"
+      },
+      "output": "184:     * @throws UnsupportedOperationException if the object could not be pickled.\n188:               UnsupportedOperationException\n205:     * @throws UnsupportedOperationException if the object could not be pickled.\n208:        throws UnsupportedOperationException\n224:     * @throws UnsupportedOperationException if the object could not be\n233:        throws UnsupportedOperationException\n253:     * @throws UnsupportedOperationException if the object could not be pickled.\n256:        throws UnsupportedOperationException\n258:        throw new UnsupportedOperationException(\n681:        throws UnsupportedOperationException\n756:            catch (UnsupportedOperationException e) {"
+    },
+    {
+      "step": 28,
+      "tool": "read_file",
+      "args": {
+        "end": 275,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "start": 170
+      },
+      "output": "[lines 170-249 of 1000]\n170\t    {\n171\t        return MAX_RETAINED_CAPACITY;\n172\t    }\n173\t\n174\t    /**\n175\t     * Dump an object out to a given stream.\n176\t     *\n177\t     * <p>Unlike {@link #toByteArray(Object)} this has no size limit, since\n178\t     * nothing is ever materialised as a single {@code byte[]}.\n179\t     *\n180\t     * @param o       The object to pickle.\n181\t     * @param stream  The stream to write the pickle to.\n182\t     *\n183\t     * @throws IOException                   if writing to the stream failed.\n184\t     * @throws UnsupportedOperationException if the object could not be pickled.\n185\t     */\n186\t    public void toStream(Object o, OutputStream stream)\n187\t        throws IOException,\n188\t               UnsupportedOperationException\n189\t    {\n190\t        // Might be better to use the stream directly, rather than staging\n191\t        // locally.\n192\t        toPickle(o);\n193\t        myBuffer.writeTo(stream);\n194\t    }\n195\t\n196\t    /**\n197\t     * Dump to a {@link ByteList}.\n198\t     *\n199\t     * @param o  The object to pickle.\n200\t     *\n201\t     * @return the pickled form of the given object. Do not mutate this\n202\t     *         result. Subsequent calls to pickling methods on this instance\n203\t     *         will invalidate the result.\n204\t     *\n205\t     * @throws UnsupportedOperationException if the object could not be pickled.\n206\t     */\n207\t    public ByteList toByteList(Object o)\n208\t        throws UnsupportedOperationException\n209\t    {\n210\t        toP"
+    },
+    {
+      "step": 29,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "pattern": "toPickle"
+      },
+      "output": "149:     * opcode; see {@link #toPickle(Object)}.\n192:        toPickle(o);\n210:        toPickle(o);\n235:        toPickle(o);\n633:    private void toPickle(Object o)"
+    },
+    {
+      "step": 30,
+      "tool": "read_file",
+      "args": {
+        "end": 700,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "start": 620
+      },
+      "output": "[lines 620-699 of 1000]\n620\t\n621\t        for (double d : o) {\n622\t            write(myEightByteBuffer.putDouble(0, d));\n623\t        }\n624\t\n625\t        addNumpyArrayEnding(DType.Type.FLOAT64, o);\n626\t    }\n627\t\n628\t    // ----------------------------------------------------------------------------\n629\t\n630\t    /**\n631\t     * Actually do the dump.\n632\t     */\n633\t    private void toPickle(Object o)\n634\t    {\n635\t        // Give back the space taken by an outsized pickle, rather than holding\n636\t        // on to it for the life of this instance. The replacement starts at a\n637\t        // sensible working size, rather than at zero, so that the next pickle\n638\t        // does not have to grow from DEFAULT_INITIAL_CAPACITY a step at a time.\n639\t        if (myBuffer.capacity() > MAX_RETAINED_CAPACITY) {\n640\t            myBuffer = new ByteList(INITIAL_BUFFER_CAPACITY);\n641\t        }\n642\t        else {\n643\t            myBuffer.clear();\n644\t        }\n645\t        myProtocol = DEFAULT_PROTOCOL;\n646\t\n647\t        // The memo is emptied at the end, and not up here with the rest of the\n648\t        // per-pickle state, so that a finished pickle stops holding a reference\n649\t        // to every object it saw. That makes emptying it conditional on getting\n650\t        // to the end, but that won't happen if save() throws for an object it\n651\t        // cannot pickle. If that occurs, then entries added by the current\n652\t        // pickle would still be in the memo for the next one. Those stale\n6"
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :java:compileJava UP-TO-DATE\n> Task :java:processResources NO-SOURCE\n> Task :java:classes UP-TO-DATE\n> Task :java:generatePomFileForPjrmiPublication\n> Task :java:jar UP-TO-DATE\n> Task :cpp:compileDebugCpp UP-TO-DATE\n> Task :cpp:linkDebug UP-TO-DATE\n> Task :java:compileTestJava UP-TO-DATE\n> Task :java:processTestResources NO-SOURCE\n> Task :java:testClasses UP-TO-DATE\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :java:jni:compileDebugCpp UP-TO-DATE\n> Task :java:jni:linkDebug UP-TO-DATE\n\n> Task :java:test\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    java.lang.ArrayIndexOutOfBoundsException at PJRmiTest.java:76\n\nPickleTest > testPicklerRecoversFromAFailedPickle() FAILED\n    org.opentest4j.AssertionFailedError at PickleTest.java:401\n        Caused by: java.lang.ArrayIndexOutOfBoundsException at PickleTest.java:403\n\n> Task :java:test FAILED\n18 actionable tasks: 2 executed, 16 up-to-date\nWARNING: Using incubator modules: jdk.incubator.vector\n\n2 tests completed, 2 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILED in 11s\n"
+}

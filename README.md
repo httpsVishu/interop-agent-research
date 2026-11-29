@@ -6,7 +6,7 @@ interop-agent-research is a small, reproducible benchmark that measures how well
 
 A bridge between two languages is a good place to test an agent. A fault in the Java code that reads data sent from Python can surface as a failing Python test, and the reverse. The agent has to follow the failure across the boundary to find its cause, which is harder than fixing a bug next to its failing test.
 
-Status as of late November 2026. The harness works end to end. Two free models have been run on 7 planted-bug tasks with one trial each. One fixed none and the other fixed one. The numbers are too small to say anything about cross-language difficulty.
+Status as of late November 2026. The harness works end to end. Two free models have been run on 7 planted-bug tasks. One fixed none and the other fixed one task, the same one in both of its two trials. The numbers are too small to say anything about cross-language difficulty.
 
 This is not affiliated with D. E. Shaw, and the firm has not reviewed it. The bugs are planted, not real historical regressions.
 
@@ -29,28 +29,31 @@ This is not affiliated with D. E. Shaw, and the firm has not reviewed it. The bu
 
 ## Results so far
 
-Both models ran on free tiers with one trial per task and a 30 step limit.
+Both models ran on free tiers with a 30 step limit. Qwen ran each task once and flash-lite ran each task twice.
 
-| model | category | runs | fixed | 95% interval | faulty line viewed |
+| task | bug location | category | Qwen runs fixed | flash-lite runs fixed | faulty line shown to flash-lite |
 |---|---|---|---|---|---|
-| Qwen3.8-27B (Groq) | cross | 4 | 0 | 0% to 49% | 2 of 4 |
-| Qwen3.8-27B (Groq) | java | 3 | 0 | 0% to 56% | 1 of 3 |
-| Gemini flash-lite (alias gemini-flash-lite-latest) | cross | 4 | 0 | 0% to 49% | 2 of 4 |
-| Gemini flash-lite (alias gemini-flash-lite-latest) | java | 3 | 1 | 6% to 79% | 2 of 3 |
+| mut_03bf2be_javatest | PythonUnpickle.java:1045 | java | 0 of 1 | 0 of 2 | both runs |
+| mut_0433135_javatest | PythonPickle.java:930 | java | 0 of 1 | 0 of 2 | neither |
+| mut_53bbaa6_javatest | PythonPickle.java:403 | java | 0 of 1 | 2 of 2 | both runs |
+| mut_0433135_pythontest | PythonPickle.java:930 | cross | 0 of 1 | 0 of 2 | neither |
+| mut_db08ed6_javatest | __init__.py:4321 | cross | 0 of 1 | 0 of 2 | both runs |
+| mut_ec6d0df_pythontest | PythonUnpickle.java:1506 | cross | 0 of 1 | 0 of 2 | neither |
+| mut_eecf2db_pythontest | PythonUnpickle.java:586 | cross | 0 of 1 | 0 of 2 | both runs |
 
-The last column counts runs where a `read_file` call showed the line that holds the planted bug. Views through shell commands are not counted, so it is a lower bound. The check is in `scripts/located.py`.
+Counted by task, flash-lite fixed 1 of 7 tasks and Qwen fixed none. The fixed task was a java task. Flash-lite fixed it in both trials, in 16 and 11 steps, and edited only the faulty file each time. It fixed none of the 4 cross tasks and none of the other 2 java tasks.
 
-Qwen fixed none of the 7 tasks and flash-lite fixed one. The one fix was a java task, done in 16 steps by editing only the faulty file. Across both models the faulty line was shown in 7 of 14 runs and only one of those runs ended in a fix.
+Both flash-lite trials gave the same outcome on every task, so the second trial added almost no new information. The unit of evidence is the 7 tasks and not the 14 runs. At task level the java group is 1 of 3 fixed (95% interval 6% to 79%) and the cross group is 0 of 4 (0% to 49%). The intervals overlap almost completely, so these results do not show any difference between cross-language and single-language bugs.
 
-A spot check of the last six steps of each unfixed flash-lite run showed three patterns. In 3 of the 6 runs the faulty line was shown and the agent made no edit. Several runs reread the same line ranges, which is likely a side effect of the trimmed context. One run lost steps because the model packed extra arguments into a file path and the tool answered that no such file existed. This is a spot check and not a full labelling of every transcript.
+The faulty line was shown to flash-lite on 4 of the 7 tasks and to Qwen on 3 of the 7. This counts `read_file` calls only, so views through shell commands are missed. On 3 of the 4 tasks where flash-lite was shown the line, it made no edit in either trial. A spot check of the last six steps of each unfixed flash-lite run in the first trial showed rereading of the same line ranges, which is likely a side effect of the trimmed context. The check is in `scripts/located.py`. It was not a full labelling of every transcript.
 
-These numbers show that the harness can score a fix and that two small free models fix very little here. They do not show any difference between cross-language and single-language bugs. The intervals overlap almost completely and there is only one fix. The Gemini model name is an alias that Google can repoint, so a rerun later may use a different model.
+These numbers show that the harness can score a fix and that two small free models fix very little here. The Gemini model name is an alias that Google can repoint, so a rerun later may use a different model.
 
 Raw rows are in `results/` and full transcripts are in `results/transcripts/`.
 
 ## Limitations
 
-- Only 7 tasks, one trial each and two small free models.
+- Only 7 tasks and two small free models. Repeated trials of one model gave the same outcome, so they are not independent evidence.
 - Bugs are planted by simple edits, not real historical fixes. Subtle flips such as `>` to `>=` may be unusually hard.
 - No python-only tasks came out of the planting step.
 - Giving the agent the failing test names makes tasks easier than a vague bug report.

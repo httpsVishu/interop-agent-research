@@ -11,3 +11,34 @@ all runs done
 == loop finished Sat Nov 28 15:40:02 UTC 2026
 all runs done
 == loop finished Sat Nov 28 15:48:43 UTC 2026
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/vishu/interop-agent-research/agent-interop-bench-groq/interop_bench/auto.py", line 393, in <module>
+    main()
+  File "/home/vishu/interop-agent-research/agent-interop-bench-groq/interop_bench/auto.py", line 389, in main
+    a.fn(a)
+  File "/home/vishu/interop-agent-research/agent-interop-bench-groq/interop_bench/auto.py", line 278, in cmd_runall
+    row = run_one(a.repo, t, a.model, trial, a.max_steps)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vishu/interop-agent-research/agent-interop-bench-groq/interop_bench/cli.py", line 53, in run_one
+    with Sandbox(repo, task) as sb:
+  File "/home/vishu/interop-agent-research/agent-interop-bench-groq/interop_bench/sandbox.py", line 50, in __enter__
+    raise RuntimeError("docker run failed " + r.stderr)
+RuntimeError: docker run failed 
+crashed with code 1
+all runs done
+== loop finished Sun Nov 29 15:02:54 UTC 2026
+all runs done
+== loop finished Sun Nov 29 15:04:11 UTC 2026
+all runs done
+== loop finished Sun Nov 29 15:04:25 UTC 2026
+mut_03bf2be_javatest trial 1 step_limit steps 30 bad calls 0
+mut_0433135_javatest trial 1 step_limit steps 30 bad calls 0
+mut_0433135_pythontest trial 1 step_limit steps 30 bad calls 0
+mut_53bbaa6_javatest trial 1 resolved steps 11 bad calls 0
+mut_db08ed6_javatest trial 1 step_limit steps 30 bad calls 0
+mut_ec6d0df_pythontest trial 1 step_limit steps 30 bad calls 0
+mut_eecf2db_pythontest trial 1 step_limit steps 30 bad calls 0
+all runs done
+== loop finished Sun Nov 29 15:51:06 UTC 2026

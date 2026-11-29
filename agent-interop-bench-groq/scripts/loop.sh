@@ -7,7 +7,7 @@ git -C ../pjrmi worktree prune
 mkdir -p .worktrees logs
 docker run --rm -v "$PWD/.worktrees:/w" interop-bench bash -c 'rm -rf /w/*'
 for i in $(seq 1 60); do
-  python -m interop_bench.auto runall --repo ../pjrmi --trials "${TRIALS:-1}"
+  python -m interop_bench.auto runall --repo ../pjrmi --trials "${TRIALS:-2}"
   rc=$?
   if [ $rc -eq 0 ]; then echo "== loop finished $(date)"; break
   elif [ $rc -eq 2 ]; then echo "stopped by the API, sleeping 40 minutes (round $i) $(date)"; sleep 2400

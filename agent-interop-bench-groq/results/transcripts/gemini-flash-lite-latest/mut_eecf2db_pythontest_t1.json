@@ -1,0 +1,283 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "cd python && PYTHONPATH=. python3 -m pytest tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer -x -q -p no:cacheprovider"
+      },
+      "output": "[exit 1]\n.PythonUnpickle$UnpickleableNumpyArray.setState(PythonUnpickle.java:588)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:1301)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed "
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "UnpickleableNumpyArray"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:222:            return new UnpickleableNumpyArray();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:542:    private static class UnpickleableNumpyArray\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:549:        public UnpickleableNumpyArray()"
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "start": 535,
+        "end": 600,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "[lines 535-600 of 1539]\n535\t    }\n536\t\n537\t    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n538\t\n539\t    /**\n540\t     * A version of the NumpyArray for unpickling.\n541\t     */\n542\t    private static class UnpickleableNumpyArray\n543\t        extends NumpyArray\n544\t        implements Instance\n545\t    {\n546\t        /**\n547\t         * Constructor\n548\t         */\n549\t        public UnpickleableNumpyArray()\n550\t        {\n551\t            super();\n552\t        }\n553\t\n554\t        /**\n555\t         * {@inheritDoc}\n556\t         */\n557\t        @Override\n558\t        public void setState(Object args)\n559\t            throws MalformedPickleException\n560\t        {\n561\t            List tuple = (List) args;\n562\t            if (tuple.size() == 5) {\n563\t                int version = ((Number) tuple.get(0)).intValue();\n564\t                if (version < 0 || version > 1) {\n565\t                    throw new MalformedPickleException(\n566\t                        \"Unsupported numpy array pickle version \" + version\n567\t                    );\n568\t                }\n569\t                tuple = tuple.subList(1, tuple.size());\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }"
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "pattern": "numpy",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:14:import numpy\npython/pjrmi/__init__.py:112:# The major version of the NumPy which we are running against. Some of NumPy's\npython/pjrmi/__init__.py:115:_NUMPY_MAJOR_VERSION = int(numpy.__version__.split('.')[0])\npython/pjrmi/__init__.py:1019:        efficiently. For example, copying a Java ``double[]`` into a Numpy\npython/pjrmi/__init__.py:2884:    def _format_float(self, value: Union[float,numpy.floating]) -> bytes:\npython/pjrmi/__init__.py:2892:    def _format_double(self, value: Union[float,numpy.floating]) -> bytes:\npython/pjrmi/__init__.py:2900:    def _format_int64(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2908:    def _format_int32(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2916:    def _format_int16(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2924:    def _format_int8(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2937:        # since, as of NumPy 2 (NEP 50), the 0xff is converted to the other\npython/pjrmi/__init__.py:2938:        # operand's dtype; masking a numpy.int8 with it then tries to build an\npython/pjrmi/__init__.py:2956:                      dtype: numpy.dtype) -> bytes:\npython/pjrmi/__init__.py:2962:        dtype = numpy.dtype(dtype)\npython/pjrmi/__init__.py:2964:        if not isinstance(value, (numpy.ndarray, list, tuple)):\npython/pjrmi/__init__.py:2967:        arr = numpy.asarray(value)\npython/pjrmi/__init__.py"
+    },
+    {
+      "step": 5,
+      "tool": "search",
+      "args": {
+        "pattern": "test_numpy_array_integer",
+        "path": "tests"
+      },
+      "output": "no such path"
+    },
+    {
+      "step": 6,
+      "tool": "search",
+      "args": {
+        "path": "python/tests",
+        "pattern": "test_numpy_array_integer"
+      },
+      "output": "python/tests/java_python_unpickle.py:94:    def test_numpy_array_integer(self):"
+    },
+    {
+      "step": 7,
+      "tool": "read_file",
+      "args": {
+        "start": 80,
+        "path": "python/tests/java_python_unpickle.py",
+        "end": 120
+      },
+      "output": "[lines 80-111 of 111]\n80\t            self.assertEqual(str(value), str(send_object_to_java(value)))\n81\t\n82\t\n83\t    def test_integer_too_wide_is_refused(self):\n84\t        \"\"\"\n85\t        Test that Java refuses an integer which will not fit in a long.\n86\t\n87\t        Python integers are unbounded, so this is reachable from any peer.\n88\t        \"\"\"\n89\t        with self.assertRaises(Exception) as context:\n90\t            send_object_to_java(2**80)\n91\t        self.assertIn(\"Unsupported LONG1 size\", str(context.exception))\n92\t\n93\t\n94\t    def test_numpy_array_integer(self):\n95\t        \"\"\"\n96\t        Test Java's unpickling of various numpy arrays of integers.\n97\t        \"\"\"\n98\t        pjrmi = get_pjrmi()\n99\t        NumpyArray = pjrmi.class_for_name(\"com.deshaw.python.NumpyArray\")\n100\t        for (start_ix, stop_ix) in [\n101\t                ( 0,  0),  # an empty array\n102\t                ( 0,  5),  # a short array\n103\t                ( 0, 129), # an array whose length is a BININT1, unsigned matters\n104\t                (-1, 257), # a longer array, including a negative value.\n105\t        ]:\n106\t            test_array = numpy.arange(start_ix, stop_ix)\n107\t            resulting_array = send_object_to_java(test_array)\n108\t            resulting_array = pjrmi.cast_to(resulting_array, NumpyArray)\n109\t            resulting_int_array = pjrmi.cast_to(resulting_array.toIntArray(),\n110\t                                                pjrmi._L_java_lang_int)\n111\t            self.assertEqual(test_array.t"
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "NumpyArray"
+      },
+      "output": "python/tests/java_python_unpickle.py:99:        NumpyArray = pjrmi.class_for_name(\"com.deshaw.python.NumpyArray\")\npython/tests/java_python_unpickle.py:108:            resulting_array = pjrmi.cast_to(resulting_array, NumpyArray)\npython/tests/pjrmi_tests.py:117:        'com.deshaw.python.NumpyArray',"
+    },
+    {
+      "step": 9,
+      "tool": "search",
+      "args": {
+        "pattern": "numpy",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:14:import numpy\npython/pjrmi/__init__.py:112:# The major version of the NumPy which we are running against. Some of NumPy's\npython/pjrmi/__init__.py:115:_NUMPY_MAJOR_VERSION = int(numpy.__version__.split('.')[0])\npython/pjrmi/__init__.py:1019:        efficiently. For example, copying a Java ``double[]`` into a Numpy\npython/pjrmi/__init__.py:2884:    def _format_float(self, value: Union[float,numpy.floating]) -> bytes:\npython/pjrmi/__init__.py:2892:    def _format_double(self, value: Union[float,numpy.floating]) -> bytes:\npython/pjrmi/__init__.py:2900:    def _format_int64(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2908:    def _format_int32(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2916:    def _format_int16(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2924:    def _format_int8(self, value: Union[int,numpy.integer]) -> bytes:\npython/pjrmi/__init__.py:2937:        # since, as of NumPy 2 (NEP 50), the 0xff is converted to the other\npython/pjrmi/__init__.py:2938:        # operand's dtype; masking a numpy.int8 with it then tries to build an\npython/pjrmi/__init__.py:2956:                      dtype: numpy.dtype) -> bytes:\npython/pjrmi/__init__.py:2962:        dtype = numpy.dtype(dtype)\npython/pjrmi/__init__.py:2964:        if not isinstance(value, (numpy.ndarray, list, tuple)):\npython/pjrmi/__init__.py:2967:        arr = numpy.asarray(value)\npython/pjrmi/__init__.py"
+    },
+    {
+      "step": 10,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "_format_numpy"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 11,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "numpy_array"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 12,
+      "tool": "search",
+      "args": {
+        "pattern": "ndarray",
+        "path": "python/pjrmi"
+      },
+      "output": "python/pjrmi/__init__.py:1020:        ``ndarray`` makes for vastly more efficient array access patterns on the\npython/pjrmi/__init__.py:2964:        if not isinstance(value, (numpy.ndarray, list, tuple)):\npython/pjrmi/__init__.py:3099:        if not isinstance(value, numpy.ndarray) or len(value.shape) != 1:\npython/pjrmi/__init__.py:3385:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int8':\npython/pjrmi/__init__.py:3391:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int16':\npython/pjrmi/__init__.py:3397:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int32':\npython/pjrmi/__init__.py:3403:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int64':\npython/pjrmi/__init__.py:3409:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'float32':\npython/pjrmi/__init__.py:3415:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'float64':\npython/pjrmi/__init__.py:3421:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'bool':\npython/pjrmi/__init__.py:3428:                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name.startswith('str'):\npython/pjrmi/__init__.py:3955:        "
+    },
+    {
+      "step": 13,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "start": 3370,
+        "end": 3450
+      },
+      "output": "[lines 3370-3449 of 8499]\n3370\t                elif isinstance(value, numpy.float64):\n3371\t                    return (self._ARGUMENT_VALUE +\n3372\t                            self._format_int32(self._type_id_Double) +\n3373\t                            self._format_double(strict_number(numpy.float64, value)))\n3374\t\n3375\t                elif allow_format_shmdata and self._can_format_shmdata(value, klass):\n3376\t                    # This is an one-dimensional numpy array that we know we can handle natively\n3377\t                    return self._format_shmdata(klass, value, strict_types)\n3378\t\n3379\t                elif isinstance(value, bytes):\n3380\t                    return (self._ARGUMENT_VALUE +\n3381\t                            self._format_int32(self._type_id_L_byte) +\n3382\t                            self._format_int32(len(value)) +\n3383\t                            value)\n3384\t\n3385\t                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int8':\n3386\t                    return (self._ARGUMENT_VALUE +\n3387\t                            self._format_int32(self._type_id_L_byte) +\n3388\t                            self._format_int32(len(value)) +\n3389\t                            memoryview(strict_array(numpy.int8, numpy.ascontiguousarray(value)).astype(\">i1\")).tobytes())\n3390\t\n3391\t                elif isinstance(value, numpy.ndarray) and len(value.shape) == 1 and value.dtype.name == 'int16':\n3392\t                    return (self._ARGU"
+    },
+    {
+      "step": 14,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "_can_format_shmdata"
+      },
+      "output": "python/pjrmi/__init__.py:3078:    def _can_format_shmdata(self, value: Any, klass: type) -> bool:\npython/pjrmi/__init__.py:3375:                elif allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3725:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3736:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3771:                    if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3781:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3791:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3801:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3811:                if allow_format_shmdata and self._can_format_shmdata(value, klass):"
+    },
+    {
+      "step": 15,
+      "tool": "read_file",
+      "args": {
+        "end": 3420,
+        "path": "python/pjrmi/__init__.py",
+        "start": 3340
+      },
+      "output": "[lines 3340-3419 of 8499]\n3340\t                elif isinstance(value, (bool, numpy.bool_)):\n3341\t                    return (self._ARGUMENT_VALUE +\n3342\t                            self._format_int32(self._type_id_Boolean) +\n3343\t                            self._format_boolean(True if value else False))\n3344\t\n3345\t                elif isinstance(value, numpy.int8):\n3346\t                    return (self._ARGUMENT_VALUE +\n3347\t                            self._format_int32(self._type_id_Byte) +\n3348\t                            self._format_int8(strict_number(numpy.int8, value)))\n3349\t\n3350\t                elif isinstance(value, numpy.int16):\n3351\t                    return (self._ARGUMENT_VALUE +\n3352\t                            self._format_int32(self._type_id_Short) +\n3353\t                            self._format_int16(strict_number(numpy.int16, value)))\n3354\t\n3355\t                elif isinstance(value, numpy.int32):\n3356\t                    return (self._ARGUMENT_VALUE +\n3357\t                            self._format_int32(self._type_id_Integer) +\n3358\t                            self._format_int32(strict_number(numpy.int32, value)))\n3359\t\n3360\t                elif isinstance(value, numpy.int64):\n3361\t                    return (self._ARGUMENT_VALUE +\n3362\t                            self._format_int32(self._type_id_Long) +\n3363\t                            self._format_int64(strict_number(numpy.int64, value)))\n3364\t\n3365\t                elif isinstance(value, numpy.float32):"
+    },
+    {
+      "step": 16,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "_can_format_shmdata"
+      },
+      "output": "python/pjrmi/__init__.py:3078:    def _can_format_shmdata(self, value: Any, klass: type) -> bool:\npython/pjrmi/__init__.py:3375:                elif allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3725:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3736:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3771:                    if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3781:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3791:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3801:                if allow_format_shmdata and self._can_format_shmdata(value, klass):\npython/pjrmi/__init__.py:3811:                if allow_format_shmdata and self._can_format_shmdata(value, klass):"
+    },
+    {
+      "step": 17,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "start": 3070,
+        "end": 3120
+      },
+      "output": "[lines 3070-3120 of 8499]\n3070\t            result += self._format_by_class(self._get_class(type_id),\n3071\t                                            arg,\n3072\t                                            strict_types=strict_types,\n3073\t                                            allow_format_shmdata=allow_format_shmdata)\n3074\t        # And give it all back\n3075\t        return result\n3076\t\n3077\t\n3078\t    def _can_format_shmdata(self, value: Any, klass: type) -> bool:\n3079\t        \"\"\"\n3080\t        Returns whether we can marshall the given value using SHM methods.\n3081\t        As of now, this means the process is on the same host, the value\n3082\t        is handled by the SHM marshalling code, and the feature is enabled.\n3083\t        \"\"\"\n3084\t        # Enabled?\n3085\t        if not (self._use_shmdata and self._transport.is_localhost()):\n3086\t            return False\n3087\t\n3088\t        # Has the extension?\n3089\t        try:\n3090\t            pjrmi.extension.write_array\n3091\t        except NameError:\n3092\t            return False\n3093\t\n3094\t        # This only works for 1D numpy arrays as of 20220906. More complex\n3095\t        # datatypes (e.g. multi-dimensional arrays or container objects) will\n3096\t        # each require bespoke code to be written to handle them. It's not\n3097\t        # _hard_ but it's not entirely trivial either. We can handle these on an\n3098\t        # as-needed basis.\n3099\t        if not isinstance(value, numpy.ndarray) or len(value.shape) != 1:\n3100\t           "
+    },
+    {
+      "step": 18,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "_format_numpy"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "format_numpy"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 20,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "pickle"
+      },
+      "output": "python/pjrmi/__init__.py:16:import pickle\npython/pjrmi/__init__.py:184:    _PICKLE_BYTES          = b'i' # Server to client\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:370:            self._PICKLE_BYTES     : self._handle_pickle_bytes,\npython/pjrmi/__init__.py:1040:        supported by the Java ``PythonPickle`` code and is therefore subject to\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1110:                value_format = self._VALUE_FORMAT_BESTEFFORT_PICKLE\npython/pjrmi/__init__.py:1112:                value_format = self._VALUE_FORMAT_RAW_P"
+    },
+    {
+      "step": 21,
+      "tool": "search",
+      "args": {
+        "pattern": "MalformedPickleException",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:174:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:183:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:218:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:247:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:254:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:309:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:314:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:340:                throw new MalformedPickleException(\"Can't handle \" + dtype);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:365:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:391:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:394:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:401:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:431:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:434:       "
+    },
+    {
+      "step": 22,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "unpickle"
+      },
+      "output": "python/pjrmi/__init__.py:2169:        # And actually do the unpickle\npython/build.gradle:427:    commandLine \"python3\", \"-m\", \"pytest\", \"tests/pjrmi_tests.py\", \"tests/java_python_unpickle.py\", \"-v\"\npython/tests/java_python_unpickle.py:9:    Pickle an object in Python and unpickle it in Java.\npython/tests/java_python_unpickle.py:11:    # Only pickle versions [0, 2] are supported in com.deshaw.python.PythonUnpickle\npython/tests/java_python_unpickle.py:14:        # PythonUnpickle uses byte[], and Java's byte is signed.\npython/tests/java_python_unpickle.py:22:    PythonUnpickle = pjrmi.class_for_name(\"com.deshaw.python.PythonUnpickle\")\npython/tests/java_python_unpickle.py:23:    return PythonUnpickle.loadPickle(pickle_as_list_of_bytes)\npython/tests/java_python_unpickle.py:26:class TestJavaPythonUnpickle(TestCase):\npython/tests/java_python_unpickle.py:28:    These units tests exercise the Java code in ``com.deshaw.python.PythonUnpickle``.\npython/tests/pjrmi_tests.py:118:        'com.deshaw.python.PythonUnpickle',"
+    },
+    {
+      "step": 23,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "array"
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:8: * @see <a href=\"http://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html\">Data type objects</a>\njava/src/main/java/com/deshaw/python/DType.java:70:    private static int[] EMPTY_INT_ARRAY = new int[0];\njava/src/main/java/com/deshaw/python/DType.java:72:    /** See numpy.ndarray. */ public final byte               alignment;\njava/src/main/java/com/deshaw/python/DType.java:73:    /** See numpy.ndarray. */ public final DType              base;\njava/src/main/java/com/deshaw/python/DType.java:74:    /** See numpy.ndarray. */ public final char               byteorder;\njava/src/main/java/com/deshaw/python/DType.java:75:    /** See numpy.ndarray. */ public final List<List<String>> descr;\njava/src/main/java/com/deshaw/python/DType.java:76:    /** See numpy.ndarray. */ public final long               flags;\njava/src/main/java/com/deshaw/python/DType.java:77:    /** See numpy.ndarray. */ public final Object             fields;\njava/src/main/java/com/deshaw/python/DType.java:78:    /** See numpy.ndarray. */ public final boolean            hasobject;\njava/src/main/java/com/deshaw/python/DType.java:79:    /** See numpy.ndarray. */ public final boolean            isalignedstruct;\njava/src/main/java/com/deshaw/python/DType.java:80:    /** See numpy.ndarray. */ public final byte               isbuiltin;\njava/src/main/java/com/deshaw/python/DType.java:81:    /** See numpy.ndarray. */ public final boolean            isnative;\njava/src/main/"
+    },
+    {
+      "step": 24,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "NumpyArray"
+      },
+      "output": "java/src/main/java/com/deshaw/python/Dict.java:215:     * Return the {@link NumpyArray} corresponding to the given key.\njava/src/main/java/com/deshaw/python/Dict.java:222:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:224:    public NumpyArray getArray(Object key)\njava/src/main/java/com/deshaw/python/Dict.java:226:        return (NumpyArray) get(key);\njava/src/main/java/com/deshaw/python/Dict.java:230:     * Return the {@link NumpyArray} corresponding to the given key and validate\njava/src/main/java/com/deshaw/python/Dict.java:233:     * <p>See also {@link NumpyArray#validateShape(String, int...)}.\njava/src/main/java/com/deshaw/python/Dict.java:241:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:243:    public NumpyArray getArray(Object key, int... expectedShape)\njava/src/main/java/com/deshaw/python/Dict.java:245:        NumpyArray array = getArray(key);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:222:            return new UnpickleableNumpyArray();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:280:         * Shape to pass to {@code NumpyArray} constructor.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:320:            // Use NumpyArray to do the actual parsing\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:323:            final NumpyArray dummyArray =\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:324:               "
+    },
+    {
+      "step": 25,
+      "tool": "read_file",
+      "args": {
+        "start": 180,
+        "end": 240,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "[lines 180-240 of 1539]\n180\t    private static interface Global\n181\t    {\n182\t        public Object call(Object c)\n183\t            throws MalformedPickleException;\n184\t    }\n185\t\n186\t    /**\n187\t     * Factory class for use by the pickle framework to reconstruct\n188\t     * proper numpy arrays.\n189\t     */\n190\t    private static class NumpyCoreMultiarrayReconstruct\n191\t        implements Global\n192\t    {\n193\t        /**\n194\t         * The name of the method.\n195\t         */\n196\t        private final String myMethod;\n197\t\n198\t        /**\n199\t         * CTOR\n200\t         *\n201\t         * @param method The module-qualified name without trailing parentheses,\n202\t         *               which this instance renders in {@link #toString} and\n203\t         *               in its diagnostics. Composed by\n204\t         *               {@link PythonUnpickle#registerGlobal} from the module\n205\t         *               and name the instance is registered under, so the two\n206\t         *               cannot disagree.\n207\t         */\n208\t        public NumpyCoreMultiarrayReconstruct(final String method)\n209\t        {\n210\t            myMethod = method + \"()\";\n211\t        }\n212\t\n213\t        /**\n214\t         * {@inheritDoc}\n215\t         */\n216\t        @Override\n217\t        public Object call(final Object c)\n218\t            throws MalformedPickleException\n219\t        {\n220\t            // args is a 3-tuple of arguments to pass to this constructor\n221\t            // function (type(self), (0,), self"
+    },
+    {
+      "step": 26,
+      "tool": "search",
+      "args": {
+        "path_filter": "*Unpickle*",
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "Numpy"
+      },
+      "output": "error, unknown argument(s) ['path_filter']. search takes ['pattern', 'path']"
+    },
+    {
+      "step": 27,
+      "tool": "search",
+      "args": {
+        "pattern": "Numpy",
+        "path": "java/src/main/java/com/deshaw/python"
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:6: * Encapsulation of a single-element numpy dtype object.\njava/src/main/java/com/deshaw/python/DType.java:8: * @see <a href=\"http://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html\">Data type objects</a>\njava/src/main/java/com/deshaw/python/DType.java:29:        /** See numpy. */ public final String   dtypename;\njava/src/main/java/com/deshaw/python/DType.java:30:        /** See numpy. */ public final byte     alignment;\njava/src/main/java/com/deshaw/python/DType.java:31:        /** See numpy. */ public final byte     num;\njava/src/main/java/com/deshaw/python/DType.java:53:         * @param num       The numpy number.\njava/src/main/java/com/deshaw/python/DType.java:72:    /** See numpy.ndarray. */ public final byte               alignment;\njava/src/main/java/com/deshaw/python/DType.java:73:    /** See numpy.ndarray. */ public final DType              base;\njava/src/main/java/com/deshaw/python/DType.java:74:    /** See numpy.ndarray. */ public final char               byteorder;\njava/src/main/java/com/deshaw/python/DType.java:75:    /** See numpy.ndarray. */ public final List<List<String>> descr;\njava/src/main/java/com/deshaw/python/DType.java:76:    /** See numpy.ndarray. */ public final long               flags;\njava/src/main/java/com/deshaw/python/DType.java:77:    /** See numpy.ndarray. */ public final Object             fields;\njava/src/main/java/com/deshaw/python/DType.java:78:    /** See numpy.ndarray. */ public final"
+    },
+    {
+      "step": 28,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "Bad array size"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:588:                            \"Bad array size, \" + size + \", in \" + render(tuple)"
+    },
+    {
+      "step": 29,
+      "tool": "read_file",
+      "args": {
+        "end": 610,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 540
+      },
+      "output": "[lines 540-610 of 1539]\n540\t     * A version of the NumpyArray for unpickling.\n541\t     */\n542\t    private static class UnpickleableNumpyArray\n543\t        extends NumpyArray\n544\t        implements Instance\n545\t    {\n546\t        /**\n547\t         * Constructor\n548\t         */\n549\t        public UnpickleableNumpyArray()\n550\t        {\n551\t            super();\n552\t        }\n553\t\n554\t        /**\n555\t         * {@inheritDoc}\n556\t         */\n557\t        @Override\n558\t        public void setState(Object args)\n559\t            throws MalformedPickleException\n560\t        {\n561\t            List tuple = (List) args;\n562\t            if (tuple.size() == 5) {\n563\t                int version = ((Number) tuple.get(0)).intValue();\n564\t                if (version < 0 || version > 1) {\n565\t                    throw new MalformedPickleException(\n566\t                        \"Unsupported numpy array pickle version \" + version\n567\t                    );\n568\t                }\n569\t                tuple = tuple.subList(1, tuple.size());\n570\t            }\n571\t\n572\t            if (tuple.size() != 4) {\n573\t                throw new MalformedPickleException(\n574\t                    \"Invalid arguments passed to ndarray.__setstate__: \" +\n575\t                    \"expecting 4-tuple (shape, dtype, isFortran, data), got \" +\n576\t                    render(tuple)\n577\t                );\n578\t            }\n579\t\n580\t            try {\n581\t                // Tuple arguments\n582\t                final List shape = (List) tu"
+    },
+    {
+      "step": 30,
+      "tool": "search",
+      "args": {
+        "pattern": "NumpyArray",
+        "path": "java/src/main/java/com/deshaw/python"
+      },
+      "output": "java/src/main/java/com/deshaw/python/Dict.java:215:     * Return the {@link NumpyArray} corresponding to the given key.\njava/src/main/java/com/deshaw/python/Dict.java:222:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:224:    public NumpyArray getArray(Object key)\njava/src/main/java/com/deshaw/python/Dict.java:226:        return (NumpyArray) get(key);\njava/src/main/java/com/deshaw/python/Dict.java:230:     * Return the {@link NumpyArray} corresponding to the given key and validate\njava/src/main/java/com/deshaw/python/Dict.java:233:     * <p>See also {@link NumpyArray#validateShape(String, int...)}.\njava/src/main/java/com/deshaw/python/Dict.java:241:     *                            {@link NumpyArray}.\njava/src/main/java/com/deshaw/python/Dict.java:243:    public NumpyArray getArray(Object key, int... expectedShape)\njava/src/main/java/com/deshaw/python/Dict.java:245:        NumpyArray array = getArray(key);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:222:            return new UnpickleableNumpyArray();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:280:         * Shape to pass to {@code NumpyArray} constructor.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:320:            // Use NumpyArray to do the actual parsing\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:323:            final NumpyArray dummyArray =\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:324:               "
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "           raw  = payload[idx : idx + raw_len]\n            idx += raw_len\n        else:\n            raw = None\n    \n        # Create the object (having this handle makes debugging easier)\n        ex = self._create_object(type_id, handle, raw)\n    \n        # And raise the exception with this object\n>       raise ex\nE       pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Bad array size, 0, in [[0], dtype('<i8'), false, \"\"]\nE       \tat com.deshaw.python.PythonUnpickle$UnpickleableNumpyArray.setState(PythonUnpickle.java:588)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:1301)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.09s\n"
+}
