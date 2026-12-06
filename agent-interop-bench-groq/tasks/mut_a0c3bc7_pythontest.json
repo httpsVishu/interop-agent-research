@@ -1,0 +1,17 @@
+{
+  "id": "mut_a0c3bc7_pythontest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "cross",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string (pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Expected 2 arguments to encode, but got 2:...)\n- tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_list_integer (pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Expected 2 arguments to encode, but got 2...)\n- tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer (pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Expected 2 arguments to encode, bu...)\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "cd python && PYTHONPATH=. python3 -m pytest tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_list_integer tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer -x -q -p no:cacheprovider",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:444 ; if (t.size() != 2) { -> if (t.size() != 3) { ; tests python",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonUnpickle.java b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\nindex a90a9ff..8591379 100644\n--- a/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n@@ -441,7 +441,7 @@ public class PythonUnpickle\n             }\n \n             final List t = (List) c;\n-            if (t.size() != 2) {\n+            if (t.size() != 3) {\n                 throw new MalformedPickleException(\n                     \"Expected 2 arguments to encode, but got \" +\n                     t.size() + \": \" + t\n",
+  "origin": "synthetic"
+}

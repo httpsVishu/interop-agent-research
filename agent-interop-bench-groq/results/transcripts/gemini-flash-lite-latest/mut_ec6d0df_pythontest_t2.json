@@ -1,0 +1,557 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "cd python && PYTHONPATH=. python3 -m pytest tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_list_integer tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_numpy_array_integer -x -q -p no:cacheprovider"
+      },
+      "output": "[exit 1]\neException: com.deshaw.python.MalformedPickleException: Global . is not supported\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:964)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed "
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "Global . is not supported"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 3,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "MalformedPickleException"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:174:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:183:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:218:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:247:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:254:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:309:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:314:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:340:                throw new MalformedPickleException(\"Can't handle \" + dtype);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:365:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:391:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:394:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:401:                throw new MalformedPickleException(\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:431:            throws MalformedPickleException\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:434:       "
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "pattern": "Global",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n70: *       {@link #registerGlobal(String, String, Global)} to add support for\n178:     * Callable global object recognized by the pickle framework.\n180:    private static interface Global\n191:        implements Global\n204:         *               {@link PythonUnpickle#registerGlobal} from the module\n240:        implements Global\n277:        implements Global\n295:         *               {@link PythonUnpickle#registerGlobal} from the module\n358:        implements Global\n384:        implements Global\n424:        implements Global\n495:        implements Global\n726:     * Global objects that are going to be recognized by the\n727:     * unpickler by their module and name. New global objects\n728:     * may be added by {@link #registerGlobal(String, String, Global)}.\n730:    private static final Map<String,Map<String,Global>> GLOBALS = new HashMap<>();\n738:        registerGlobal(np2Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n739:        registerGlobal(np2Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n740:        registerGlobal(np1Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n741:        registerGlobal(np1Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n742:        registerGlobal(\"numpy\",       \"ndarray\",      new NDArrayType());\n743:        registerGlobal(\"numpy\",       \"dtype\",        new DTypeFactory());\n744:        regist"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 980,
+        "start": 920
+      },
+      "output": "[lines 920-980 of 1539]\n920\t    }\n921\t\n922\t    /**\n923\t     * Unpickle an object from the stream.\n924\t     */\n925\t    @SuppressWarnings({ \"unchecked\" })\n926\t    public Object loadPickle()\n927\t        throws IOException,\n928\t               MalformedPickleException\n929\t    {\n930\t        while (true) {\n931\t            byte code = (byte)read();\n932\t            try {\n933\t                Operations op = Operations.valueOf(code);\n934\t                if (op == null) {\n935\t                    // Not every byte value is an opcode. Catch it here rather\n936\t                    // than letting the switch below dereference the null.\n937\t                    throw new MalformedPickleException(\n938\t                        \"Unknown opcode 0x\" + Integer.toHexString(code & 0xff)\n939\t                    );\n940\t                }\n941\t                switch (op) {\n942\t                case STOP:\n943\t                    if (myStack.size() != 1) {\n944\t                        if (myStack.isEmpty()) {\n945\t                            throw new MalformedPickleException(\n946\t                                \"No objects on the stack when STOP is encountered\"\n947\t                            );\n948\t                        }\n949\t                        else {\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            "
+    },
+    {
+      "step": 6,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "STACK_GLOBAL"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are"
+    },
+    {
+      "step": 7,
+      "tool": "search",
+      "args": {
+        "pattern": "Operations",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "30: * files. In particular, only operations necessary for decoding tuples, lists,\n933:                Operations op = Operations.valueOf(code);\n971:                // Memo and mark operations\n1360:                        \"Unsupported operation \" + Operations.valueOf(code)\n1367:                    Operations.valueOf(code),\n1373:                    \"Could not handle opcode \" + Operations.valueOf(code) +\n1381:                    Operations.valueOf(code),"
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "enum Operations"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 9,
+      "tool": "search",
+      "args": {
+        "pattern": "enum",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "222:            return new UnpickleableNumpyArray();\n542:    private static class UnpickleableNumpyArray\n549:        public UnpickleableNumpyArray()"
+    },
+    {
+      "step": 10,
+      "tool": "search",
+      "args": {
+        "pattern": "Operations",
+        "path": "java/src/main/java/com/deshaw/python"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:30: * files. In particular, only operations necessary for decoding tuples, lists,\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:933:                Operations op = Operations.valueOf(code);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:971:                // Memo and mark operations\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1360:                        \"Unsupported operation \" + Operations.valueOf(code)\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1367:                    Operations.valueOf(code),\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1373:                    \"Could not handle opcode \" + Operations.valueOf(code) +\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1381:                    Operations.valueOf(code),\njava/src/main/java/com/deshaw/python/Operations.java:7:public enum Operations\njava/src/main/java/com/deshaw/python/Operations.java:66:    private static final Operations[] BY_CODE = new Operations[256];\njava/src/main/java/com/deshaw/python/Operations.java:68:        for (Operations op : Operations.values()) {\njava/src/main/java/com/deshaw/python/Operations.java:69:            Operations.BY_CODE[((int)op.code) & 0xff] = op;\njava/src/main/java/com/deshaw/python/Operations.java:79:     * Get the {@link Operations} value for the given byte.\\\njava/src/main/java/com/deshaw/python/Operations.java:85:    public static Operations valueOf(byte c)\n"
+    },
+    {
+      "step": 11,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "start": 1,
+        "end": 100
+      },
+      "output": "[lines 1-80 of 99]\n1\tpackage com.deshaw.python;\n2\t\n3\t/**\n4\t * Pickle protocol opcodes. See the publicly availble Python pickle code for\n5\t * their definitions.\n6\t */\n7\tpublic enum Operations\n8\t{\n9\t    /** See Python. */ MARK           ((byte) '('),\n10\t    /** See Python. */ STOP           ((byte) '.'),\n11\t    /** See Python. */ POP            ((byte) '0'),\n12\t    /** See Python. */ POP_MARK       ((byte) '1'),\n13\t    /** See Python. */ DUP            ((byte) '2'),\n14\t    /** See Python. */ FLOAT          ((byte) 'F'),\n15\t    /** See Python. */ INT            ((byte) 'I'),\n16\t    /** See Python. */ BININT         ((byte) 'J'),\n17\t    /** See Python. */ BININT1        ((byte) 'K'),\n18\t    /** See Python. */ LONG           ((byte) 'L'),\n19\t    /** See Python. */ BININT2        ((byte) 'M'),\n20\t    /** See Python. */ NONE           ((byte) 'N'),\n21\t    /** See Python. */ PERSID         ((byte) 'P'),\n22\t    /** See Python. */ BINPERSID      ((byte) 'Q'),\n23\t    /** See Python. */ REDUCE         ((byte) 'R'),\n24\t    /** See Python. */ STRING         ((byte) 'S'),\n25\t    /** See Python. */ BINSTRING      ((byte) 'T'),\n26\t    /** See Python. */ SHORT_BINSTRING((byte) 'U'),\n27\t    /** See Python. */ UNICODE        ((byte) 'V'),\n28\t    /** See Python. */ BINUNICODE     ((byte) 'X'),\n29\t    /** See Python. */ APPEND         ((byte) 'a'),\n30\t    /** See Python. */ BUILD          ((byte) 'b'),\n31\t    /** See Python. */ GLOBAL         ((byte) 'c'),\n32\t    /** See Python. */ DICT           "
+    },
+    {
+      "step": 12,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "case"
+      },
+      "output": "328:            case BOOLEAN:\n329:            case INT8:\n330:            case INT16:\n331:            case INT32:\n332:            case INT64:\n335:            case FLOAT32:\n336:            case FLOAT64:\n699:            // void (or is user-defined) in which case args is (typeobj, 0, 1).\n942:                case STOP:\n958:                case GLOBAL:\n973:                case PUT: {\n987:                case BINPUT:\n991:                case LONG_BINPUT:\n995:                case GET: {\n1009:                case BINGET:\n1013:                case LONG_BINGET:\n1018:                case MARK:\n1024:                case INT:\n1028:                case LONG1: {\n1054:                case BININT:\n1058:                case BININT1:\n1062:                case BININT2:\n1068:                case EMPTY_DICT:\n1072:                case DICT: {\n1089:                case SETITEM: {\n1103:                case SETITEMS: {\n1135:                case TUPLE: {\n1145:                case EMPTY_TUPLE:\n1149:                case TUPLE1:\n1153:                case TUPLE2: {\n1160:                case TUPLE3: {\n1170:                case EMPTY_LIST:\n1174:                case LIST: {\n1184:                case APPEND: {\n1196:                case APPENDS: {\n1220:                case STRING:\n1224:                case BINSTRING:\n1228:                case BINBYTES8: {\n1245:                case SHORT_BINSTRING:\n1249:                case BINUNICODE: {\n[12 more matches hidden, narrow the pattern or path]"
+    },
+    {
+      "step": 13,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "STACK_GLOBAL"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are"
+    },
+    {
+      "step": 14,
+      "tool": "search",
+      "args": {
+        "pattern": "case STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 15,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/Operations.java"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 16,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "GLOBAL"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n70: *       {@link #registerGlobal(String, String, Global)} to add support for\n178:     * Callable global object recognized by the pickle framework.\n180:    private static interface Global\n191:        implements Global\n204:         *               {@link PythonUnpickle#registerGlobal} from the module\n240:        implements Global\n277:        implements Global\n295:         *               {@link PythonUnpickle#registerGlobal} from the module\n358:        implements Global\n384:        implements Global\n424:        implements Global\n495:        implements Global\n726:     * Global objects that are going to be recognized by the\n727:     * unpickler by their module and name. New global objects\n728:     * may be added by {@link #registerGlobal(String, String, Global)}.\n730:    private static final Map<String,Map<String,Global>> GLOBALS = new HashMap<>();\n738:        registerGlobal(np2Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n739:        registerGlobal(np2Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n740:        registerGlobal(np1Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n741:        registerGlobal(np1Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n742:        registerGlobal(\"numpy\",       \"ndarray\",      new NDArrayType());\n743:        registerGlobal(\"numpy\",       \"dtype\",        new DTypeFactory());\n744:        regist"
+    },
+    {
+      "step": 17,
+      "tool": "read_file",
+      "args": {
+        "start": 950,
+        "end": 980,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "[lines 950-980 of 1539]\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            );\n954\t                        }\n955\t                    }\n956\t                    return pop();\n957\t\n958\t                case GLOBAL:\n959\t                    String module = readline();\n960\t                    String name = readline();\n961\t                    Global f = GLOBALS.getOrDefault(module, Collections.emptyMap())\n962\t                                      .get(name);\n963\t                    if (f == null) {\n964\t                        throw new MalformedPickleException(\n965\t                            \"Global \" + module + \".\" + name + \" is not supported\"\n966\t                        );\n967\t                    }\n968\t                    myStack.add(f);\n969\t                    break;\n970\t\n971\t                // Memo and mark operations\n972\t\n973\t                case PUT: {\n974\t                    String repr = readline();\n975\t                    try {\n976\t                        myMemo.put(Integer.parseInt(repr), peek());\n977\t                    }\n978\t                    catch (NumberFormatException e) {\n979\t                        throw new MalformedPickleException(\n980\t                            \"Could not parse int \\\"\" + repr + \"\\\" for PUT\","
+    },
+    {
+      "step": 18,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are"
+    },
+    {
+      "step": 20,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/",
+        "pattern": "STACK_GLOBALS"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 21,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/",
+        "pattern": "STACK"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:767:     * Object stack.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:769:    private final ShrinkableList<Object> myStack = new ShrinkableList<>();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:943:                    if (myStack.size() != 1) {\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:944:                        if (myStack.isEmpty()) {\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:946:                                \"No objects on the stack when STOP is encountered\"\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:951:                                \"More than one object on the stack \" +\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:952:                                \"when STOP is encountered: \" + myStack.size()\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:968:                    myStack.add(f);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1019:                    myStack.add(MARK);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1025:                    myStack.add(Long.parseLong(readline()));\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1051:                    myStack.add(value);\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1055:                    mySta"
+    },
+    {
+      "step": 22,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "pattern": "STACK"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 23,
+      "tool": "search",
+      "args": {
+        "pattern": "byte",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "6:import java.io.ByteArrayInputStream;\n14:import java.nio.ByteBuffer;\n32: * supported, together with the single protocol 4 opcode {@code BINBYTES8},\n35: * {@link #BINBYTES8_PROTOCOL} for what that means for a stream which declares\n43: *       let through that check -- see {@link #BINBYTES8_PROTOCOL} for why --\n46: *       byte, so such a stream gets no further than its second opcode.\n48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n87:     * emitted a {@code BINBYTES8} -- the one opcode from a later protocol which\n89:     * {@code BINSTRING}, which is longer than a {@code byte[]} can hold, so\n101:     * {@code FRAME}, which CPython writes directly after the version byte, so\n109:    private static final int BINBYTES8_PROTOCOL = 4;\n112:     * The most bytes which a single string in a pickle may hold. The values are\n113:     * read into a {@code byte[]} wrapped in a {@link ByteBuffer}, and that\n116:    private static final long MAX_BYTES = Integer.MAX_VALUE - 8;\n237:     * numpy arrays from byte buffers.\n460:            // one byte and the value of the byte is the code point of the\n462:            // byte in the raw data, so we know it can fit in a byte and we\n465:            final byte[] bytes = new byte[s.length()];\n470:                        \"Invalid byte data passed to \" +\n475:                bytes[i] = (byte) codePoint;\n478:            return new BinString(ByteBuffer.wrap(bytes));\n494:    private static class BytesPlaceholder\n517:          "
+    },
+    {
+      "step": 24,
+      "tool": "search",
+      "args": {
+        "pattern": "GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n70: *       {@link #registerGlobal(String, String, Global)} to add support for\n178:     * Callable global object recognized by the pickle framework.\n180:    private static interface Global\n191:        implements Global\n204:         *               {@link PythonUnpickle#registerGlobal} from the module\n240:        implements Global\n277:        implements Global\n295:         *               {@link PythonUnpickle#registerGlobal} from the module\n358:        implements Global\n384:        implements Global\n424:        implements Global\n495:        implements Global\n726:     * Global objects that are going to be recognized by the\n727:     * unpickler by their module and name. New global objects\n728:     * may be added by {@link #registerGlobal(String, String, Global)}.\n730:    private static final Map<String,Map<String,Global>> GLOBALS = new HashMap<>();\n738:        registerGlobal(np2Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n739:        registerGlobal(np2Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n740:        registerGlobal(np1Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n741:        registerGlobal(np1Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n742:        registerGlobal(\"numpy\",       \"ndarray\",      new NDArrayType());\n743:        registerGlobal(\"numpy\",       \"dtype\",        new DTypeFactory());\n744:        regist"
+    },
+    {
+      "step": 25,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "pattern": "GLOBAL"
+      },
+      "output": "31:    /** See Python. */ GLOBAL         ((byte) 'c'),"
+    },
+    {
+      "step": 26,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/Operations.java"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 27,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are"
+    },
+    {
+      "step": 28,
+      "tool": "search",
+      "args": {
+        "pattern": "stack_global",
+        "path": "java/src/main/java/com/deshaw/python/"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are"
+    },
+    {
+      "step": 29,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 30,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "pattern": "STACK"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 31,
+      "tool": "read_file",
+      "args": {
+        "end": 70,
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "start": 1
+      },
+      "output": "[lines 1-70 of 99]\n1\tpackage com.deshaw.python;\n2\t\n3\t/**\n4\t * Pickle protocol opcodes. See the publicly availble Python pickle code for\n5\t * their definitions.\n6\t */\n7\tpublic enum Operations\n8\t{\n9\t    /** See Python. */ MARK           ((byte) '('),\n10\t    /** See Python. */ STOP           ((byte) '.'),\n11\t    /** See Python. */ POP            ((byte) '0'),\n12\t    /** See Python. */ POP_MARK       ((byte) '1'),\n13\t    /** See Python. */ DUP            ((byte) '2'),\n14\t    /** See Python. */ FLOAT          ((byte) 'F'),\n15\t    /** See Python. */ INT            ((byte) 'I'),\n16\t    /** See Python. */ BININT         ((byte) 'J'),\n17\t    /** See Python. */ BININT1        ((byte) 'K'),\n18\t    /** See Python. */ LONG           ((byte) 'L'),\n19\t    /** See Python. */ BININT2        ((byte) 'M'),\n20\t    /** See Python. */ NONE           ((byte) 'N'),\n21\t    /** See Python. */ PERSID         ((byte) 'P'),\n22\t    /** See Python. */ BINPERSID      ((byte) 'Q'),\n23\t    /** See Python. */ REDUCE         ((byte) 'R'),\n24\t    /** See Python. */ STRING         ((byte) 'S'),\n25\t    /** See Python. */ BINSTRING      ((byte) 'T'),\n26\t    /** See Python. */ SHORT_BINSTRING((byte) 'U'),\n27\t    /** See Python. */ UNICODE        ((byte) 'V'),\n28\t    /** See Python. */ BINUNICODE     ((byte) 'X'),\n29\t    /** See Python. */ APPEND         ((byte) 'a'),\n30\t    /** See Python. */ BUILD          ((byte) 'b'),\n31\t    /** See Python. */ GLOBAL         ((byte) 'c'),\n32\t    /** See Python. */ DICT           "
+    },
+    {
+      "step": 32,
+      "tool": "read_file",
+      "args": {
+        "end": 99,
+        "start": 60,
+        "path": "java/src/main/java/com/deshaw/python/Operations.java"
+      },
+      "output": "[lines 60-99 of 99]\n60\t    /** See Python. */ NEWTRUE        ((byte) 0x88),\n61\t    /** See Python. */ NEWFALSE       ((byte) 0x89),\n62\t    /** See Python. */ LONG1          ((byte) 0x8a),\n63\t    /** See Python. */ LONG4          ((byte) 0x8b),\n64\t    /** See Python. */ BINBYTES8      ((byte) 0x8e);\n65\t\n66\t    private static final Operations[] BY_CODE = new Operations[256];\n67\t    static {\n68\t        for (Operations op : Operations.values()) {\n69\t            Operations.BY_CODE[((int)op.code) & 0xff] = op;\n70\t        }\n71\t    }\n72\t\n73\t    /**\n74\t     * The identifier code for the operation.\n75\t     */\n76\t    public final byte code;\n77\t\n78\t    /**\n79\t     * Get the {@link Operations} value for the given byte.\\\n80\t     *\n81\t     * @param c  The operation's byte code.\n82\t     *\n83\t     * @return the enum value, or {@code null} if none was found.\n84\t     */\n85\t    public static Operations valueOf(byte c)\n86\t    {\n87\t        return BY_CODE[((int)c) & 0xff];\n88\t    }\n89\t\n90\t    /**\n91\t     * Constructor.\n92\t     *\n93\t     * @param c  The operation's byte code.\n94\t     */\n95\t    private Operations(final byte c)\n96\t    {\n97\t        code = c;\n98\t    }\n99\t}"
+    },
+    {
+      "step": 33,
+      "tool": "search",
+      "args": {
+        "pattern": "pickle",
+        "path": "python/pjrmi"
+      },
+      "output": "python/pjrmi/__init__.py:16:import pickle\npython/pjrmi/__init__.py:184:    _PICKLE_BYTES          = b'i' # Server to client\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:370:            self._PICKLE_BYTES     : self._handle_pickle_bytes,\npython/pjrmi/__init__.py:1040:        supported by the Java ``PythonPickle`` code and is therefore subject to\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1110:                value_format = self._VALUE_FORMAT_BESTEFFORT_PICKLE\npython/pjrmi/__init__.py:1112:                value_format = self._VALUE_FORMAT_RAW_P"
+    },
+    {
+      "step": 34,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "BINBYTES"
+      },
+      "output": "32: * supported, together with the single protocol 4 opcode {@code BINBYTES8},\n35: * {@link #BINBYTES8_PROTOCOL} for what that means for a stream which declares\n43: *       let through that check -- see {@link #BINBYTES8_PROTOCOL} for why --\n48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n87:     * emitted a {@code BINBYTES8} -- the one opcode from a later protocol which\n109:    private static final int BINBYTES8_PROTOCOL = 4;\n1228:                case BINBYTES8: {\n1320:                         version != BINBYTES8_PROTOCOL))"
+    },
+    {
+      "step": 35,
+      "tool": "read_file",
+      "args": {
+        "end": 150,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "start": 1
+      },
+      "output": "[lines 1-80 of 1539]\n1\tpackage com.deshaw.python;\n2\t\n3\timport com.deshaw.util.StringUtil;\n4\t\n5\timport java.io.BufferedInputStream;\n6\timport java.io.ByteArrayInputStream;\n7\timport java.io.EOFException;\n8\timport java.io.FileNotFoundException;\n9\timport java.io.IOException;\n10\timport java.io.InputStream;\n11\t\n12\timport java.math.BigInteger;\n13\t\n14\timport java.nio.ByteBuffer;\n15\timport java.nio.charset.StandardCharsets;\n16\t\n17\timport java.util.ArrayList;\n18\timport java.util.Arrays;\n19\timport java.util.Collection;\n20\timport java.util.Collections;\n21\timport java.util.HashMap;\n22\timport java.util.List;\n23\timport java.util.Map;\n24\timport java.util.function.Function;\n25\t\n26\t/**\n27\t * Unpickler for Python binary pickle files.\n28\t *\n29\t * <p>This unpickler will probably require more work to handle general pickle\n30\t * files. In particular, only operations necessary for decoding tuples, lists,\n31\t * dictionaries, and numeric numpy arrays encoded using protocol version 2 are\n32\t * supported, together with the single protocol 4 opcode {@code BINBYTES8},\n33\t * which {@link PythonPickle} needs in order to write a value too long for a\n34\t * 32-bit length. Nothing else from protocols 3 and 4 is implemented; see\n35\t * {@link #BINBYTES8_PROTOCOL} for what that means for a stream which declares\n36\t * one of them.\n37\t *\n38\t * <p>Things that won't work:\n39\t * <ul>\n40\t *   <li>Protocol 3 and 4 streams from CPython, though the two are turned away\n41\t *       at different points. A protocol 3 stream is "
+    },
+    {
+      "step": 36,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "GLOBAL"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 37,
+      "tool": "search",
+      "args": {
+        "pattern": "Global",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n70: *       {@link #registerGlobal(String, String, Global)} to add support for\n178:     * Callable global object recognized by the pickle framework.\n180:    private static interface Global\n191:        implements Global\n204:         *               {@link PythonUnpickle#registerGlobal} from the module\n240:        implements Global\n277:        implements Global\n295:         *               {@link PythonUnpickle#registerGlobal} from the module\n358:        implements Global\n384:        implements Global\n424:        implements Global\n495:        implements Global\n726:     * Global objects that are going to be recognized by the\n727:     * unpickler by their module and name. New global objects\n728:     * may be added by {@link #registerGlobal(String, String, Global)}.\n730:    private static final Map<String,Map<String,Global>> GLOBALS = new HashMap<>();\n738:        registerGlobal(np2Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n739:        registerGlobal(np2Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n740:        registerGlobal(np1Multiarray, \"_reconstruct\", NumpyCoreMultiarrayReconstruct::new);\n741:        registerGlobal(np1Multiarray, \"scalar\",       NumpyCoreMultiarrayScalar     ::new);\n742:        registerGlobal(\"numpy\",       \"ndarray\",      new NDArrayType());\n743:        registerGlobal(\"numpy\",       \"dtype\",        new DTypeFactory());\n744:        regist"
+    },
+    {
+      "step": 38,
+      "tool": "read_file",
+      "args": {
+        "start": 930,
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "end": 980
+      },
+      "output": "[lines 930-980 of 1539]\n930\t        while (true) {\n931\t            byte code = (byte)read();\n932\t            try {\n933\t                Operations op = Operations.valueOf(code);\n934\t                if (op == null) {\n935\t                    // Not every byte value is an opcode. Catch it here rather\n936\t                    // than letting the switch below dereference the null.\n937\t                    throw new MalformedPickleException(\n938\t                        \"Unknown opcode 0x\" + Integer.toHexString(code & 0xff)\n939\t                    );\n940\t                }\n941\t                switch (op) {\n942\t                case STOP:\n943\t                    if (myStack.size() != 1) {\n944\t                        if (myStack.isEmpty()) {\n945\t                            throw new MalformedPickleException(\n946\t                                \"No objects on the stack when STOP is encountered\"\n947\t                            );\n948\t                        }\n949\t                        else {\n950\t                            throw new MalformedPickleException(\n951\t                                \"More than one object on the stack \" +\n952\t                                \"when STOP is encountered: \" + myStack.size()\n953\t                            );\n954\t                        }\n955\t                    }\n956\t                    return pop();\n957\t\n958\t                case GLOBAL:\n959\t                    String module = readline();\n960\t                    String name = readline();\n961\t         "
+    },
+    {
+      "step": 39,
+      "tool": "search",
+      "args": {
+        "path_limit": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "STACK_GLOBAL"
+      },
+      "output": "error, unknown argument(s) ['path_limit']. search takes ['pattern', 'path']"
+    },
+    {
+      "step": 40,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 41,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK_GLOBAL",
+        "path": "java/src/main/java/com/deshaw/python/Operations.java"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 42,
+      "tool": "search",
+      "args": {
+        "pattern": "STACK",
+        "path": "java/src/main/java/com/deshaw/python/Operations.java"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 43,
+      "tool": "search",
+      "args": {
+        "pattern": "Operations.java",
+        "path": "java/src/main/java/com/deshaw/python/"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 44,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "Operations."
+      },
+      "output": "30: * files. In particular, only operations necessary for decoding tuples, lists,\n933:                Operations op = Operations.valueOf(code);\n1360:                        \"Unsupported operation \" + Operations.valueOf(code)\n1367:                    Operations.valueOf(code),\n1373:                    \"Could not handle opcode \" + Operations.valueOf(code) +\n1381:                    Operations.valueOf(code),"
+    },
+    {
+      "step": 45,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "end": 110,
+        "start": 1
+      },
+      "output": "[lines 1-80 of 99]\n1\tpackage com.deshaw.python;\n2\t\n3\t/**\n4\t * Pickle protocol opcodes. See the publicly availble Python pickle code for\n5\t * their definitions.\n6\t */\n7\tpublic enum Operations\n8\t{\n9\t    /** See Python. */ MARK           ((byte) '('),\n10\t    /** See Python. */ STOP           ((byte) '.'),\n11\t    /** See Python. */ POP            ((byte) '0'),\n12\t    /** See Python. */ POP_MARK       ((byte) '1'),\n13\t    /** See Python. */ DUP            ((byte) '2'),\n14\t    /** See Python. */ FLOAT          ((byte) 'F'),\n15\t    /** See Python. */ INT            ((byte) 'I'),\n16\t    /** See Python. */ BININT         ((byte) 'J'),\n17\t    /** See Python. */ BININT1        ((byte) 'K'),\n18\t    /** See Python. */ LONG           ((byte) 'L'),\n19\t    /** See Python. */ BININT2        ((byte) 'M'),\n20\t    /** See Python. */ NONE           ((byte) 'N'),\n21\t    /** See Python. */ PERSID         ((byte) 'P'),\n22\t    /** See Python. */ BINPERSID      ((byte) 'Q'),\n23\t    /** See Python. */ REDUCE         ((byte) 'R'),\n24\t    /** See Python. */ STRING         ((byte) 'S'),\n25\t    /** See Python. */ BINSTRING      ((byte) 'T'),\n26\t    /** See Python. */ SHORT_BINSTRING((byte) 'U'),\n27\t    /** See Python. */ UNICODE        ((byte) 'V'),\n28\t    /** See Python. */ BINUNICODE     ((byte) 'X'),\n29\t    /** See Python. */ APPEND         ((byte) 'a'),\n30\t    /** See Python. */ BUILD          ((byte) 'b'),\n31\t    /** See Python. */ GLOBAL         ((byte) 'c'),\n32\t    /** See Python. */ DICT           "
+    },
+    {
+      "step": 46,
+      "tool": "search",
+      "args": {
+        "pattern": "bytes",
+        "path": "java/src/main/java/com/deshaw/python/Operations.java"
+      },
+      "output": "64:    /** See Python. */ BINBYTES8      ((byte) 0x8e);"
+    },
+    {
+      "step": 47,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/Operations.java",
+        "start": 60,
+        "end": 99
+      },
+      "output": "[lines 60-99 of 99]\n60\t    /** See Python. */ NEWTRUE        ((byte) 0x88),\n61\t    /** See Python. */ NEWFALSE       ((byte) 0x89),\n62\t    /** See Python. */ LONG1          ((byte) 0x8a),\n63\t    /** See Python. */ LONG4          ((byte) 0x8b),\n64\t    /** See Python. */ BINBYTES8      ((byte) 0x8e);\n65\t\n66\t    private static final Operations[] BY_CODE = new Operations[256];\n67\t    static {\n68\t        for (Operations op : Operations.values()) {\n69\t            Operations.BY_CODE[((int)op.code) & 0xff] = op;\n70\t        }\n71\t    }\n72\t\n73\t    /**\n74\t     * The identifier code for the operation.\n75\t     */\n76\t    public final byte code;\n77\t\n78\t    /**\n79\t     * Get the {@link Operations} value for the given byte.\\\n80\t     *\n81\t     * @param c  The operation's byte code.\n82\t     *\n83\t     * @return the enum value, or {@code null} if none was found.\n84\t     */\n85\t    public static Operations valueOf(byte c)\n86\t    {\n87\t        return BY_CODE[((int)c) & 0xff];\n88\t    }\n89\t\n90\t    /**\n91\t     * Constructor.\n92\t     *\n93\t     * @param c  The operation's byte code.\n94\t     */\n95\t    private Operations(final byte c)\n96\t    {\n97\t        code = c;\n98\t    }\n99\t}"
+    },
+    {
+      "step": 48,
+      "tool": "search",
+      "args": {
+        "pattern": "BINBYTES",
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java"
+      },
+      "output": "32: * supported, together with the single protocol 4 opcode {@code BINBYTES8},\n35: * {@link #BINBYTES8_PROTOCOL} for what that means for a stream which declares\n43: *       let through that check -- see {@link #BINBYTES8_PROTOCOL} for why --\n48: *       {@code STACK_GLOBAL}, {@code BINBYTES} and {@code SHORT_BINBYTES} are\n87:     * emitted a {@code BINBYTES8} -- the one opcode from a later protocol which\n109:    private static final int BINBYTES8_PROTOCOL = 4;\n1228:                case BINBYTES8: {\n1320:                         version != BINBYTES8_PROTOCOL))"
+    },
+    {
+      "step": 49,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonUnpickle.java",
+        "pattern": "BINBYTES8"
+      },
+      "output": "32: * supported, together with the single protocol 4 opcode {@code BINBYTES8},\n35: * {@link #BINBYTES8_PROTOCOL} for what that means for a stream which declares\n43: *       let through that check -- see {@link #BINBYTES8_PROTOCOL} for why --\n87:     * emitted a {@code BINBYTES8} -- the one opcode from a later protocol which\n109:    private static final int BINBYTES8_PROTOCOL = 4;\n1228:                case BINBYTES8: {\n1320:                         version != BINBYTES8_PROTOCOL))"
+    },
+    {
+      "step": 50,
+      "tool": "search",
+      "args": {
+        "pattern": "binbytes",
+        "path": "python"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 51,
+      "tool": "search",
+      "args": {
+        "pattern": "pickle",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:16:import pickle\npython/pjrmi/__init__.py:184:    _PICKLE_BYTES          = b'i' # Server to client\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:370:            self._PICKLE_BYTES     : self._handle_pickle_bytes,\npython/pjrmi/__init__.py:1040:        supported by the Java ``PythonPickle`` code and is therefore subject to\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1110:                value_format = self._VALUE_FORMAT_BESTEFFORT_PICKLE\npython/pjrmi/__init__.py:1112:                value_format = self._VALUE_FORMAT_RAW_P"
+    },
+    {
+      "step": 52,
+      "tool": "search",
+      "args": {
+        "pattern": "test_byte_string",
+        "path": "tests"
+      },
+      "output": "no such path"
+    },
+    {
+      "step": 53,
+      "tool": "search",
+      "args": {
+        "pattern": "test_byte_string",
+        "path": "python/tests"
+      },
+      "output": "python/tests/java_python_unpickle.py:42:    def test_byte_string(self):"
+    },
+    {
+      "step": 54,
+      "tool": "read_file",
+      "args": {
+        "start": 1,
+        "end": 70,
+        "path": "python/tests/java_python_unpickle.py:42"
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 55,
+      "tool": "read_file",
+      "args": {
+        "end": 70,
+        "start": 1,
+        "path": "python/tests/java_python_unpickle.py"
+      },
+      "output": "[lines 1-70 of 111]\n1\timport numpy\n2\timport pickle\n3\t\n4\tfrom   tests.pjrmi_tests  import get_pjrmi\n5\tfrom   unittest           import TestCase\n6\t\n7\tdef send_object_to_java(obj):\n8\t    \"\"\"\n9\t    Pickle an object in Python and unpickle it in Java.\n10\t    \"\"\"\n11\t    # Only pickle versions [0, 2] are supported in com.deshaw.python.PythonUnpickle\n12\t    pickle_as_bytestring = pickle.dumps(obj, protocol=2)\n13\t    def unsigned_byte_to_signed_byte(x):\n14\t        # PythonUnpickle uses byte[], and Java's byte is signed.\n15\t        return (x + 128) % 256 - 128\n16\t    pickle_as_list_of_bytes = [\n17\t        unsigned_byte_to_signed_byte(x)\n18\t        for x in pickle_as_bytestring\n19\t    ]\n20\t\n21\t    pjrmi = get_pjrmi()\n22\t    PythonUnpickle = pjrmi.class_for_name(\"com.deshaw.python.PythonUnpickle\")\n23\t    return PythonUnpickle.loadPickle(pickle_as_list_of_bytes)\n24\t\n25\t\n26\tclass TestJavaPythonUnpickle(TestCase):\n27\t    \"\"\"\n28\t    These units tests exercise the Java code in ``com.deshaw.python.PythonUnpickle``.\n29\t    In principle they are more like unit tests for the Java code rather than the\n30\t    PJRmi module, but because we want to drive the tests from Python, it is more\n31\t    practical to add them under PJRmi's tests.\n32\t    \"\"\"\n33\t\n34\t    def test_unicode_string(self):\n35\t        \"\"\"\n36\t        Test Java's unpickling of a Unicode string.\n37\t        \"\"\"\n38\t        hello_world = send_object_to_java(u\"Hello World\")\n39\t        self.assertTrue(hello_world == \"Hello World\")\n40\t\n41\t\n42\t   "
+    },
+    {
+      "step": 56,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "protocol"
+      },
+      "output": "python/pjrmi/__init__.py:1725:            # multi-gigabyte payloads which the protocol now allows that is the\npython/pjrmi/__init__.py:8060:        # IPython's display protocol; delegates to __interactive_display__ so\npython/tests/java_python_unpickle.py:12:    pickle_as_bytestring = pickle.dumps(obj, protocol=2)\npython/tests/pjrmi_tests.py:1922:        # both the protocol method and the call a user actually writes.\npython/tests/pjrmi_tests.py:2154:    Test that a peer speaking a different protocol version is turned away."
+    },
+    {
+      "step": 57,
+      "tool": "search",
+      "args": {
+        "pattern": "pickle.dumps",
+        "path": "python/tests/java_python_unpickle.py"
+      },
+      "output": "12:    pickle_as_bytestring = pickle.dumps(obj, protocol=2)"
+    },
+    {
+      "step": 58,
+      "tool": "search",
+      "args": {
+        "pattern": "protocol",
+        "path": "python/tests/java_python_unpickle.py"
+      },
+      "output": "12:    pickle_as_bytestring = pickle.dumps(obj, protocol=2)"
+    },
+    {
+      "step": 59,
+      "tool": "search",
+      "args": {
+        "pattern": "dumps",
+        "path": "python/tests/java_python_unpickle.py"
+      },
+      "output": "12:    pickle_as_bytestring = pickle.dumps(obj, protocol=2)"
+    },
+    {
+      "step": 60,
+      "tool": "search",
+      "args": {
+        "pattern": "protocol",
+        "path": "python/tests"
+      },
+      "output": "python/tests/java_python_unpickle.py:12:    pickle_as_bytestring = pickle.dumps(obj, protocol=2)\npython/tests/pjrmi_tests.py:1922:        # both the protocol method and the call a user actually writes.\npython/tests/pjrmi_tests.py:2154:    Test that a peer speaking a different protocol version is turned away."
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "        (handle,  idx) = self._read_int64(payload, idx)\n        (raw_len, idx) = self._read_int32(payload, idx)\n        if raw_len >= 0:\n            raw  = payload[idx : idx + raw_len]\n            idx += raw_len\n        else:\n            raw = None\n    \n        # Create the object (having this handle makes debugging easier)\n        ex = self._create_object(type_id, handle, raw)\n    \n        # And raise the exception with this object\n>       raise ex\nE       pjrmi.com.deshaw.python.MalformedPickleException: com.deshaw.python.MalformedPickleException: Global . is not supported\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:964)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:814)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:815)\nE       \tat com.deshaw.python.PythonUnpickle.loadPickle(PythonUnpickle.java:792)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\nE       \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\nE       \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\nE       \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\nE       \tat com.deshaw.pjrmi.PJRmi$TypeDescription.callMethod(PJRmi.java:1565)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7720)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: com.deshaw.python.MalformedPickleException\n=========================== short test summary info ============================\nFAILED tests/java_python_unpickle.py::TestJavaPythonUnpickle::test_byte_string\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.29s\n"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mut_3d69d74_javatest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "java",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- com.deshaw.python.PickleTest.testBinBytes8OversizedLengthIsRejected (org.opentest4j.AssertionFailedError: Should have been rejected ==> Expected com.deshaw.python.MalformedPickleException to be thrown, but nothing was thrown.)\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "./gradlew --offline :java:test --tests com.deshaw.python.PickleTest.testBinBytes8OversizedLengthIsRejected",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:1234 ; if (length < 0 || length > MAX_BYTES) { -> if (length < 0 && length > MAX_BYTES) { ; tests java",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonUnpickle.java b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\nindex a90a9ff..1b9b6dc 100644\n--- a/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n@@ -1231,7 +1231,7 @@ public class PythonUnpickle\n                     // byte[] can, so say so plainly rather than letting the\n                     // cast silently mangle the length.\n                     final long length = readInt64();\n-                    if (length < 0 || length > MAX_BYTES) {\n+                    if (length < 0 && length > MAX_BYTES) {\n                         throw new MalformedPickleException(\n                             \"Pickle holds a string of \" + length + \" bytes, \" +\n                             \"which is more than the \" + MAX_BYTES + \" which \" +\n",
+  "origin": "synthetic"
+}

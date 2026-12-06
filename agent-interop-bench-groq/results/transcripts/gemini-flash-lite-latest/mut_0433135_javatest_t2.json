@@ -1,0 +1,563 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "./gradlew --offline :java:test --tests com.deshaw.python.PickleTest.testPicklerRecoversFromAFailedPickle --tests com.deshaw.pjrmi.PJRmiTest.testPythonInvokeByValue"
+      },
+      "output": "[exit 1]\nompileTestJava\n\n> Task :java:processTestResources NO-SOURCE\n> Task :java:testClasses\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :cpp:compileDebugCpp\n> Task :cpp:linkDebug\n> Task :java:jni:compileDebugCpp\n> Task :java:jni:linkDebug\n\n> Task :java:test\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    java.lang.ArrayIndexOutOfBoundsException at PJRmiTest.java:76\n\nPickleTest > testPicklerRecoversFromAFailedPickle() FAILED\n    org.opentest4j.AssertionFailedError at PickleTest.java:401\n        Caused by: java.lang.ArrayIndexOutOfBoundsException at PickleTest.java:403\n\n> Task :java:test FAILED\n[Incubating] Problems report is available at: file:///repo/build/reports/problems/problems-report.html\n18 actionable tasks: 7 executed, 11 up-to-date\nwarning: using incubating module(s): jdk.incubator.vector\n1 warning\nWARNING: Using incubator modules: jdk.incubator.vector\n\n2 tests completed, 2 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILE"
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "path": "java",
+        "pattern": "ArrayIndexOutOfBoundsException"
+      },
+      "output": "java/src/main/java/com/deshaw/util/ByteList.java:588:            // two, and an ArrayIndexOutOfBoundsException from here would say\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2022:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2038:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2039:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2095:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2113:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2114:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2143:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2144:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2251:                throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7620:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7630:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/hypercube/BooleanHypercube.java:1554:                    catch (ArrayIndexOutOfBoundsException |"
+    },
+    {
+      "step": 3,
+      "tool": "search",
+      "args": {
+        "pattern": "Pickle",
+        "path": "java"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:27: * Unpickler for Python binary pickle files.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:29: * <p>This unpickler will probably require more work to handle general pickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:33: * which {@link PythonPickle} needs in order to write a value too long for a\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:76:public class PythonUnpickle\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:79:     * The highest pickle protocol version which we fully read.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:86:     * <p>{@link PythonPickle} declares protocol 4 when, and only when, it has\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:105:     * {@link PythonPickle} writes; raising the ceiling further would extend it\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:112:     * The most bytes which a single string in a pickle may hold. The values are\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:174:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:178:     * Callable global object recognized by the pickle framework.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:183:            throws MalformedPickleException;\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:187:     * Factory class for use by the pickle framework to reconstruct\njava/src/main/java"
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "pattern": "testPicklerRecoversFromAFailedPickle",
+        "path": "java/src/test"
+      },
+      "output": "java/src/test/java/com/deshaw/python/PickleTest.java:392:    public void testPicklerRecoversFromAFailedPickle()"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/test/java/com/deshaw/python/PickleTest.java:380}Nbsp;",
+        "end": 420
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 6,
+      "tool": "read_file",
+      "args": {
+        "end": 420,
+        "path": "java/src/test/java/com/deshaw/python/PickleTest.java,start:380}Nbsp;"
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 7,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/test/java/com/deshaw/python/PickleTest.java",
+        "start": 380,
+        "end": 420
+      },
+      "output": "[lines 380-420 of 772]\n380\t\n381\t    /**\n382\t     * A pickle which fails part way through must leave the pickler fit to be\n383\t     * used again.\n384\t     *\n385\t     * <p>A pickle refers to a value it has already written by its position in\n386\t     * the memo, so every one of those positions has to have been written by\n387\t     * the same stream which refers to it. An object which a failed pickle\n388\t     * memoised is not in the next pickle's stream, and a back-reference to it\n389\t     * makes a pickle which is only found to be broken when it is read.\n390\t     */\n391\t    @Test\n392\t    public void testPicklerRecoversFromAFailedPickle()\n393\t        throws Exception\n394\t    {\n395\t        final PythonPickle pickle = new PythonPickle();\n396\t\n397\t        // A value which the failing pickle gets as far as writing, and so\n398\t        // memoises, before it meets something it cannot handle\n399\t        final List<String> shared = Arrays.asList(\"alpha\", \"beta\");\n400\t\n401\t        Assertions.assertThrows(\n402\t            UnsupportedOperationException.class,\n403\t            () -> pickle.toByteArray(Arrays.asList(shared, new Object())),\n404\t            \"A plain Object should not have been picklable\"\n405\t        );\n406\t\n407\t        // The next pickle has to stand alone, so it must write the value out\n408\t        // again rather than pointing at where the failed pickle put it\n409\t        Assertions.assertEquals(\n410\t            shared,\n411\t            PythonUnpickle.loadPickle(pickle.toByteAr"
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "path": "java",
+        "pattern": "class PythonPickle"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonPickle.java:29:public class PythonPickle"
+    },
+    {
+      "step": 9,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": ""
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:1:package com.deshaw.python;\njava/src/main/java/com/deshaw/python/DType.java:2:\njava/src/main/java/com/deshaw/python/DType.java:3:import java.util.List;\njava/src/main/java/com/deshaw/python/DType.java:4:\njava/src/main/java/com/deshaw/python/DType.java:5:/**\njava/src/main/java/com/deshaw/python/DType.java:6: * Encapsulation of a single-element numpy dtype object.\njava/src/main/java/com/deshaw/python/DType.java:7: *\njava/src/main/java/com/deshaw/python/DType.java:8: * @see <a href=\"http://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html\">Data type objects</a>\njava/src/main/java/com/deshaw/python/DType.java:9: */\njava/src/main/java/com/deshaw/python/DType.java:10:public class DType\njava/src/main/java/com/deshaw/python/DType.java:11:{\njava/src/main/java/com/deshaw/python/DType.java:12:    /**\njava/src/main/java/com/deshaw/python/DType.java:13:     * Element types we know about.\njava/src/main/java/com/deshaw/python/DType.java:14:     */\njava/src/main/java/com/deshaw/python/DType.java:15:    public enum Type\njava/src/main/java/com/deshaw/python/DType.java:16:    {\njava/src/main/java/com/deshaw/python/DType.java:17:        // The type numbers can be found by looking at the Python dtype.num. The\njava/src/main/java/com/deshaw/python/DType.java:18:        // Character as a bytes isn't quite right, but it's close enough for now.\njava/src/main/java/com/deshaw/python/DType.java:19:        /** A bool.    */ BOOLEAN(\"bool\",    boolean.cla"
+    },
+    {
+      "step": 10,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "class PythonPickle"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonPickle.java:29:public class PythonPickle"
+    },
+    {
+      "step": 11,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "pattern": ""
+      },
+      "output": "1:package com.deshaw.python;\n2:\n3:import com.deshaw.util.ByteList;\n4:\n5:import java.io.ByteArrayOutputStream;\n6:import java.io.IOException;\n7:import java.io.OutputStream;\n8:\n9:import java.nio.ByteBuffer;\n10:import java.nio.ByteOrder;\n11:import java.nio.charset.StandardCharsets;\n12:\n13:import java.util.Arrays;\n14:import java.util.Collection;\n15:import java.util.IdentityHashMap;\n16:import java.util.Iterator;\n17:import java.util.List;\n18:import java.util.Map;\n19:import java.util.Map.Entry;\n20:import java.util.RandomAccess;\n21:\n22:/**\n23: * Serialization of basic Java objects into a format compatible with Python's\n24: * pickle protocol. This should allow objects to be marshalled from Java into\n25: * Python.\n26: *\n27: * <p>This class is not thread-safe.\n28: */\n29:public class PythonPickle\n30:{\n31:    // Keep in sync with pickle.Pickler._BATCHSIZE. This is how many elements\n32:    // batch_list/dict() pumps out before doing APPENDS/SETITEMS. Nothing will\n33:    // break if this gets out of sync with pickle.py, but it's unclear that\n34:    // would help anything either.\n35:    private static final int  BATCHSIZE = 1000;\n36:    private static final byte MARK_V    = Operations.MARK.code;\n37:\n38:    /**\n39:     * The pickle protocol version which we open a stream with.\n40:     */\n[960 more matches hidden, narrow the pattern or path]"
+    },
+    {
+      "step": 12,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "memo"
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:52:         * @param alignment The memory alignment.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:47: *       {@code MEMOIZE}, {@code SHORT_BINUNICODE}, {@code BINUNICODE8},\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:772:     * Memo (objects indexed by integers).\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:774:    private final Map<Integer,Object> myMemo = new HashMap<>();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:971:                // Memo and mark operations\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:976:                        myMemo.put(Integer.parseInt(repr), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:988:                    myMemo.put(read(), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:992:                    myMemo.put(readInt32(), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:998:                        memoGet(Integer.parseInt(repr));\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1010:                    memoGet(read());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1015:                    memoGet(readInt32());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1412:     * Retrieve a memo object by its key.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1414:    private void memoGet(int key) throws MalformedPickleException\njava/src/main/java/com/desh"
+    },
+    {
+      "step": 13,
+      "tool": "read_file",
+      "args": {
+        "end": 700,
+        "start": 620,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java"
+      },
+      "output": "[lines 620-699 of 1000]\n620\t\n621\t        for (double d : o) {\n622\t            write(myEightByteBuffer.putDouble(0, d));\n623\t        }\n624\t\n625\t        addNumpyArrayEnding(DType.Type.FLOAT64, o);\n626\t    }\n627\t\n628\t    // ----------------------------------------------------------------------------\n629\t\n630\t    /**\n631\t     * Actually do the dump.\n632\t     */\n633\t    private void toPickle(Object o)\n634\t    {\n635\t        // Give back the space taken by an outsized pickle, rather than holding\n636\t        // on to it for the life of this instance. The replacement starts at a\n637\t        // sensible working size, rather than at zero, so that the next pickle\n638\t        // does not have to grow from DEFAULT_INITIAL_CAPACITY a step at a time.\n639\t        if (myBuffer.capacity() > MAX_RETAINED_CAPACITY) {\n640\t            myBuffer = new ByteList(INITIAL_BUFFER_CAPACITY);\n641\t        }\n642\t        else {\n643\t            myBuffer.clear();\n644\t        }\n645\t        myProtocol = DEFAULT_PROTOCOL;\n646\t\n647\t        // The memo is emptied at the end, and not up here with the rest of the\n648\t        // per-pickle state, so that a finished pickle stops holding a reference\n649\t        // to every object it saw. That makes emptying it conditional on getting\n650\t        // to the end, but that won't happen if save() throws for an object it\n651\t        // cannot pickle. If that occurs, then entries added by the current\n652\t        // pickle would still be in the memo for the next one. Those stale\n6"
+    },
+    {
+      "step": 14,
+      "tool": "search",
+      "args": {
+        "path": "java",
+        "pattern": "testPythonInvokeByValue"
+      },
+      "output": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:69:    public void testPythonInvokeByValue()"
+    },
+    {
+      "step": 15,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java",
+        "start": 50,
+        "end": 150
+      },
+      "output": "[lines 50-129 of 560]\n50\t\n51\t    /**\n52\t     * Test invoke().\n53\t     */\n54\t    @Test\n55\t    public void testPythonInvoke()\n56\t        throws Throwable\n57\t    {\n58\t        assertEquals(Byte.valueOf((byte)5), PYTHON.invoke(\"len\", \"hello\"));\n59\t    }\n60\t\n61\t    /**\n62\t     * Test invoke() with arguments sent by value.\n63\t     *\n64\t     * <p>A by-value argument is pickled and sent as data, rather than as a\n65\t     * handle back to the Java object, so this is what exercises the pickled\n66\t     * argument encoding.\n67\t     */\n68\t    @Test\n69\t    public void testPythonInvokeByValue()\n70\t        throws Throwable\n71\t    {\n72\t        // A collection is never sent via shared memory, so this always takes\n73\t        // the pickling path\n74\t        assertEquals(\n75\t            Byte.valueOf((byte)4),\n76\t            PYTHON.invoke(\"len\",\n77\t                          PythonMinion.byValue(Arrays.asList(1, 2, 3, 4)))\n78\t        );\n79\t\n80\t        // An array may go either way, depending on whether shared memory is\n81\t        // available, but should give the same answer regardless\n82\t        assertEquals(\n83\t            Byte.valueOf((byte)3),\n84\t            PYTHON.invoke(\"len\",\n85\t                          PythonMinion.byValue(new double[] { 1.5, -2.5, 3.25 }))\n86\t        );\n87\t\n88\t        // And the contents should survive the trip, not just the length\n89\t        assertEquals(\n90\t            Byte.valueOf((byte)60),\n91\t            PYTHON.invoke(\"sum\",\n92\t                          PythonMinion.by"
+    },
+    {
+      "step": 16,
+      "tool": "search",
+      "args": {
+        "path": "java",
+        "pattern": "byValue"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:369:            foo = PythonMinion.byValue(foo);\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:19:    public static final class ByValue\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:31:        protected ByValue(final Object reference)\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:52:            return \"ByValue{\" + myReference + \"}\";\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:67:    public static ByValue byValue(final Object reference)\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:69:        return new ByValue(reference);\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:142:     * <p>If an argument is wrapped by {@code byValue()} then the\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:168:     * If an argument is wrapped by {@code byValue()} then the {@link\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5714:            if (arg instanceof ByValue) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5716:                final Object reference = ((ByValue)arg).get();\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:69:    public void testPythonInvokeByValue()\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:77:                          PythonMinion.byValue(Arrays.asList(1, 2, 3, 4)))\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:85:                          PythonMinion.byValue(new double[] { 1.5, -2.5, 3.25 }))\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest."
+    },
+    {
+      "step": 17,
+      "tool": "search",
+      "args": {
+        "pattern": "ArrayIndexOutOfBoundsException",
+        "path": "java"
+      },
+      "output": "java/src/main/java/com/deshaw/util/ByteList.java:588:            // two, and an ArrayIndexOutOfBoundsException from here would say\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2022:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2038:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2039:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2095:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2113:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2114:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2143:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2144:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2251:                throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7620:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7630:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/hypercube/BooleanHypercube.java:1554:                    catch (ArrayIndexOutOfBoundsException |"
+    },
+    {
+      "step": 18,
+      "tool": "search",
+      "args": {
+        "pattern": "Index 4 out of bounds for length 4",
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi",
+        "pattern": "ArrayIndexOutOfBoundsException"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:2022:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2038:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2039:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2095:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2113:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2114:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2143:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2144:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2251:                throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7620:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7630:                    throw new ArrayIndexOutOfBoundsException("
+    },
+    {
+      "step": 20,
+      "tool": "read_file",
+      "args": {
+        "start": 2010,
+        "end": 2260,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 2010-2089 of 10599]\n2010\t         * multi-dimensional arrays the inner sub-arrays are aliased, matching\n2011\t         * Python's {@code list[:]} semantics for contained mutables).\n2012\t         *\n2013\t         * <p>Only positve unit-step slices are supported; other step values\n2014\t         * raise {@link UnsupportedOperationException}. {@code null} start and\n2015\t         * stop are treated as unbounded, negative indices are interpreted\n2016\t         * relative to the dimension length, and out-of-range values are\n2017\t         * clamped, all matching Python's {@code slice.indices(len)}.\n2018\t         */\n2019\t        @Override\n2020\t        @GenericReturnType\n2021\t        public Object __getitem__(final Object[] key)\n2022\t            throws ArrayIndexOutOfBoundsException,\n2023\t                   IllegalArgumentException,\n2024\t                   NullPointerException\n2025\t        {\n2026\t            // Validate the key before we use it\n2027\t            assertKeyCorrectness(key);\n2028\t\n2029\t            // Keep walking down and attempt to give back whatever we find for\n2030\t            // the key\n2031\t            Object value = myArray;\n2032\t            for (Object k : key) {\n2033\t                if (k instanceof Number) {\n2034\t                    final int index = ((Number)k).intValue();\n2035\t                    try {\n2036\t                        value = Array.get(value, index);\n2037\t                    }\n2038\t                    catch (ArrayIndexOutOfBoundsException e) {\n2"
+    },
+    {
+      "step": 21,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi",
+        "pattern": "ArrayIndexOutOfBoundsException"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:2022:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2038:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2039:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2095:            throws ArrayIndexOutOfBoundsException,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2113:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2114:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2143:                    catch (ArrayIndexOutOfBoundsException e) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2144:                        throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2251:                throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7620:                    throw new ArrayIndexOutOfBoundsException(\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7630:                    throw new ArrayIndexOutOfBoundsException("
+    },
+    {
+      "step": 22,
+      "tool": "search",
+      "args": {
+        "pattern": "UnsupportedOperationException",
+        "path": "java/src/main/java/com/deshaw/python"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:367:            throw new UnsupportedOperationException(\"NDArrayType is not callable\");\njava/src/main/java/com/deshaw/python/NumpyArray.java:264:     * throw an {@link UnsupportedOperationException}.\njava/src/main/java/com/deshaw/python/NumpyArray.java:271:        throws UnsupportedOperationException\njava/src/main/java/com/deshaw/python/NumpyArray.java:274:            throw new UnsupportedOperationException(\"Can't cast to null DType\");\njava/src/main/java/com/deshaw/python/NumpyArray.java:290:            throw new UnsupportedOperationException(\"Can't cast to \" + dtype);\njava/src/main/java/com/deshaw/python/NumpyArray.java:561:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:584:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:608:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:631:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:654:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:676:                throw new UnsupportedOperationException(\njava/src/main/java/com/deshaw/python/NumpyArray.java:859:     * @throws UnsupportedOperationException if it can't be cast to the given type.\njava/src/main/java/com/deshaw/python/Numpy"
+    },
+    {
+      "step": 23,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java:730}Nbsp;",
+        "end": 780
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 24,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "end": 780,
+        "start": 720
+      },
+      "output": "[lines 720-780 of 1000]\n720\t            saveNumpyByteArray((byte[]) o);\n721\t        }\n722\t        else if (o instanceof short[]) {\n723\t            saveNumpyShortArray((short[]) o);\n724\t        }\n725\t        else if (o instanceof int[]) {\n726\t            saveNumpyIntArray((int[]) o);\n727\t        }\n728\t        else if (o instanceof long[]) {\n729\t            saveNumpyLongArray((long[]) o);\n730\t        }\n731\t        else if (o instanceof float[]) {\n732\t            saveNumpyFloatArray((float[]) o);\n733\t        }\n734\t        else if (o instanceof double[]) {\n735\t            saveNumpyDoubleArray((double[]) o);\n736\t        }\n737\t        else if (o instanceof List) {\n738\t            saveList((List<Object>) o);\n739\t        }\n740\t        else if (o instanceof Map) {\n741\t            saveDict((Map<Object,Object>) o);\n742\t        }\n743\t        else if (o instanceof Collection) {\n744\t            saveCollection((Collection<Object>) o);\n745\t        }\n746\t        else if (o.getClass().isArray()) {\n747\t            saveList(Arrays.asList((Object[]) o));\n748\t        }\n749\t        else if (o instanceof DType) {\n750\t            saveDType((DType) o);\n751\t        }\n752\t        else {\n753\t            try {\n754\t                saveObject(o);\n755\t            }\n756\t            catch (UnsupportedOperationException e) {\n757\t                // Last so that we handle all specific iterable types correctly,\n758\t                // including in saveObject()'s handling\n759\t                if (o instanceof Iterabl"
+    },
+    {
+      "step": 25,
+      "tool": "search",
+      "args": {
+        "path": "java",
+        "pattern": "testPicklerRecoversFromAFailedPickle"
+      },
+      "output": "java/src/test/java/com/deshaw/python/PickleTest.java:392:    public void testPicklerRecoversFromAFailedPickle()"
+    },
+    {
+      "step": 26,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/test/java/com/deshaw/python/PickleTest.java",
+        "start": 390,
+        "end": 430
+      },
+      "output": "[lines 390-430 of 772]\n390\t     */\n391\t    @Test\n392\t    public void testPicklerRecoversFromAFailedPickle()\n393\t        throws Exception\n394\t    {\n395\t        final PythonPickle pickle = new PythonPickle();\n396\t\n397\t        // A value which the failing pickle gets as far as writing, and so\n398\t        // memoises, before it meets something it cannot handle\n399\t        final List<String> shared = Arrays.asList(\"alpha\", \"beta\");\n400\t\n401\t        Assertions.assertThrows(\n402\t            UnsupportedOperationException.class,\n403\t            () -> pickle.toByteArray(Arrays.asList(shared, new Object())),\n404\t            \"A plain Object should not have been picklable\"\n405\t        );\n406\t\n407\t        // The next pickle has to stand alone, so it must write the value out\n408\t        // again rather than pointing at where the failed pickle put it\n409\t        Assertions.assertEquals(\n410\t            shared,\n411\t            PythonUnpickle.loadPickle(pickle.toByteArray(shared)),\n412\t            \"the pickle taken after a failed one\"\n413\t        );\n414\t\n415\t        // And the pickler is otherwise none the worse for it\n416\t        Assertions.assertEquals(\n417\t            \"hello\",\n418\t            PythonUnpickle.loadPickle(pickle.toByteArray(\"hello\")),\n419\t            \"a later pickle\"\n420\t        );\n421\t    }\n422\t\n423\t    /**\n424\t     * A pickle large enough to make the pickler hand its buffer back, followed\n425\t     * by an ordinary one.\n426\t     *\n427\t     * <p>{@code toPickle()} either emptie"
+    },
+    {
+      "step": 27,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "pattern": "memo"
+      },
+      "output": "144:    private final IdentityHashMap<Object,Integer> myMemo = new IdentityHashMap<>();\n273:                            myMemo.get(o));\n283:        final int n = myMemo.size() + 1;\n284:        myMemo.put(o, n);\n647:        // The memo is emptied at the end, and not up here with the rest of the\n652:        // pickle would still be in the memo for the next one. Those stale\n672:            myMemo.clear();\n686:        else if (myMemo.containsKey(o)) {"
+    },
+    {
+      "step": 28,
+      "tool": "read_file",
+      "args": {
+        "start": 640,
+        "end": 710,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java"
+      },
+      "output": "[lines 640-710 of 1000]\n640\t            myBuffer = new ByteList(INITIAL_BUFFER_CAPACITY);\n641\t        }\n642\t        else {\n643\t            myBuffer.clear();\n644\t        }\n645\t        myProtocol = DEFAULT_PROTOCOL;\n646\t\n647\t        // The memo is emptied at the end, and not up here with the rest of the\n648\t        // per-pickle state, so that a finished pickle stops holding a reference\n649\t        // to every object it saw. That makes emptying it conditional on getting\n650\t        // to the end, but that won't happen if save() throws for an object it\n651\t        // cannot pickle. If that occurs, then entries added by the current\n652\t        // pickle would still be in the memo for the next one. Those stale\n653\t        // entries will cause the next invocation to produce a pickle which only\n654\t        // fails when someone comes to read it.\n655\t        try {\n656\t            write(Operations.PROTO);\n657\t            write(DEFAULT_PROTOCOL);\n658\t            save(o);\n659\t            write(Operations.STOP);\n660\t\n661\t            // We can only know which protocol version the pickle needs once it\n662\t            // has been written, since that depends on the opcodes which the\n663\t            // data turned out to require. Anything which needed a later one\n664\t            // than we opened with will have raised it, so go back and correct\n665\t            // the header. We keep declaring the oldest version we can so that\n666\t            // readers which only handle the older protocol ca"
+    },
+    {
+      "step": 29,
+      "tool": "search",
+      "args": {
+        "pattern": "myMemo",
+        "path": "java/src/main/java/com/deshaw/python"
+      },
+      "output": "java/src/main/java/com/deshaw/python/PythonUnpickle.java:774:    private final Map<Integer,Object> myMemo = new HashMap<>();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:976:                        myMemo.put(Integer.parseInt(repr), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:988:                    myMemo.put(read(), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:992:                    myMemo.put(readInt32(), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1416:        if (!myMemo.containsKey(key)) {\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1421:        myStack.add(myMemo.get(key));\njava/src/main/java/com/deshaw/python/PythonPickle.java:144:    private final IdentityHashMap<Object,Integer> myMemo = new IdentityHashMap<>();\njava/src/main/java/com/deshaw/python/PythonPickle.java:273:                            myMemo.get(o));\njava/src/main/java/com/deshaw/python/PythonPickle.java:283:        final int n = myMemo.size() + 1;\njava/src/main/java/com/deshaw/python/PythonPickle.java:284:        myMemo.put(o, n);\njava/src/main/java/com/deshaw/python/PythonPickle.java:672:            myMemo.clear();\njava/src/main/java/com/deshaw/python/PythonPickle.java:686:        else if (myMemo.containsKey(o)) {"
+    },
+    {
+      "step": 30,
+      "tool": "search",
+      "args": {
+        "pattern": "memo",
+        "path": "java/src/main/java/com/deshaw/python"
+      },
+      "output": "java/src/main/java/com/deshaw/python/DType.java:52:         * @param alignment The memory alignment.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:47: *       {@code MEMOIZE}, {@code SHORT_BINUNICODE}, {@code BINUNICODE8},\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:772:     * Memo (objects indexed by integers).\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:774:    private final Map<Integer,Object> myMemo = new HashMap<>();\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:971:                // Memo and mark operations\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:976:                        myMemo.put(Integer.parseInt(repr), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:988:                    myMemo.put(read(), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:992:                    myMemo.put(readInt32(), peek());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:998:                        memoGet(Integer.parseInt(repr));\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1010:                    memoGet(read());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1015:                    memoGet(readInt32());\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1412:     * Retrieve a memo object by its key.\njava/src/main/java/com/deshaw/python/PythonUnpickle.java:1414:    private void memoGet(int key) throws MalformedPickleException\njava/src/main/java/com/desh"
+    },
+    {
+      "step": 31,
+      "tool": "read_file",
+      "args": {
+        "start": 260,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "end": 290
+      },
+      "output": "[lines 260-290 of 1000]\n260\t        );\n261\t    }\n262\t\n263\t    // ----------------------------------------------------------------------------\n264\t    // Methods which subclasses might need to extend funnctionality\n265\t\n266\t    /**\n267\t     * Get back the reference to a previously saved object.\n268\t     */\n269\t    protected final void get(Object o)\n270\t    {\n271\t        writeOpcodeForValue(Operations.BINGET,\n272\t                            Operations.LONG_BINGET,\n273\t                            myMemo.get(o));\n274\t    }\n275\t\n276\t    /**\n277\t     * Save a reference to an object.\n278\t     */\n279\t    protected final void put(Object o)\n280\t    {\n281\t        // 1-indexed; see comment about positve vs. non-negative in Python's\n282\t        // C pickle code\n283\t        final int n = myMemo.size() + 1;\n284\t        myMemo.put(o, n);\n285\t        writeOpcodeForValue(Operations.BINPUT,\n286\t                            Operations.LONG_BINPUT,\n287\t                            n);\n288\t    }\n289\t\n290\t    /**"
+    },
+    {
+      "step": 32,
+      "tool": "read_file",
+      "args": {
+        "start": 640,
+        "end": 660,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java"
+      },
+      "output": "[lines 640-660 of 1000]\n640\t            myBuffer = new ByteList(INITIAL_BUFFER_CAPACITY);\n641\t        }\n642\t        else {\n643\t            myBuffer.clear();\n644\t        }\n645\t        myProtocol = DEFAULT_PROTOCOL;\n646\t\n647\t        // The memo is emptied at the end, and not up here with the rest of the\n648\t        // per-pickle state, so that a finished pickle stops holding a reference\n649\t        // to every object it saw. That makes emptying it conditional on getting\n650\t        // to the end, but that won't happen if save() throws for an object it\n651\t        // cannot pickle. If that occurs, then entries added by the current\n652\t        // pickle would still be in the memo for the next one. Those stale\n653\t        // entries will cause the next invocation to produce a pickle which only\n654\t        // fails when someone comes to read it.\n655\t        try {\n656\t            write(Operations.PROTO);\n657\t            write(DEFAULT_PROTOCOL);\n658\t            save(o);\n659\t            write(Operations.STOP);\n660\t"
+    },
+    {
+      "step": 33,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "pattern": "toByteArray"
+      },
+      "output": "177:     * <p>Unlike {@link #toByteArray(Object)} this has no size limit, since\n232:    public byte[] toByteArray(Object o)"
+    },
+    {
+      "step": 34,
+      "tool": "read_file",
+      "args": {
+        "end": 245,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "start": 220
+      },
+      "output": "[lines 220-245 of 1000]\n220\t     *         it stays valid after later calls on this instance; use\n221\t     *         {@link #toByteList(Object)} if you would rather not pay for the\n222\t     *         copy and can respect that method's lifetime rule.\n223\t     *\n224\t     * @throws UnsupportedOperationException if the object could not be\n225\t     *                                       pickled, or if the pickle was\n226\t     *                                       larger than a {@code byte[]} can\n227\t     *                                       hold; use\n228\t     *                                       {@link #toByteList(Object)} or\n229\t     *                                       {@link #toStream(Object,OutputStream)}\n230\t     *                                       for one that big.\n231\t     */\n232\t    public byte[] toByteArray(Object o)\n233\t        throws UnsupportedOperationException\n234\t    {\n235\t        toPickle(o);\n236\t\n237\t        // This method hands back an array which outlives the next pickle, so\n238\t        // it must not be one myBuffer still holds. toArray() gives back its\n239\t        // own sub-array when the pickle fills it exactly, and a fresh copy\n240\t        // otherwise; only the first case still owes us one. Copying in both\n241\t        // would mean two passes over a large pickle to no end.\n242\t        final byte[] array = myBuffer.toArray();\n243\t        return (array.length > 0 && array.length == myBuffer.capacity())\n244\t               ? array.clone()\n245\t  "
+    },
+    {
+      "step": 35,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "pattern": "toPickle"
+      },
+      "output": "149:     * opcode; see {@link #toPickle(Object)}.\n192:        toPickle(o);\n210:        toPickle(o);\n235:        toPickle(o);\n633:    private void toPickle(Object o)"
+    },
+    {
+      "step": 36,
+      "tool": "read_file",
+      "args": {
+        "start": 625,
+        "end": 640,
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java"
+      },
+      "output": "[lines 625-640 of 1000]\n625\t        addNumpyArrayEnding(DType.Type.FLOAT64, o);\n626\t    }\n627\t\n628\t    // ----------------------------------------------------------------------------\n629\t\n630\t    /**\n631\t     * Actually do the dump.\n632\t     */\n633\t    private void toPickle(Object o)\n634\t    {\n635\t        // Give back the space taken by an outsized pickle, rather than holding\n636\t        // on to it for the life of this instance. The replacement starts at a\n637\t        // sensible working size, rather than at zero, so that the next pickle\n638\t        // does not have to grow from DEFAULT_INITIAL_CAPACITY a step at a time.\n639\t        if (myBuffer.capacity() > MAX_RETAINED_CAPACITY) {\n640\t            myBuffer = new ByteList(INITIAL_BUFFER_CAPACITY);"
+    },
+    {
+      "step": 37,
+      "tool": "search",
+      "args": {
+        "pattern": "clear",
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java"
+      },
+      "output": "33:    // break if this gets out of sync with pickle.py, but it's unclear that\n376:        myByteList.clear();\n643:            myBuffer.clear();\n672:            myMemo.clear();"
+    },
+    {
+      "step": 38,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "pattern": "myMemo.clear"
+      },
+      "output": "672:            myMemo.clear();"
+    },
+    {
+      "step": 39,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python/PythonPickle.java",
+        "start": 650,
+        "end": 685
+      },
+      "output": "[lines 650-685 of 1000]\n650\t        // to the end, but that won't happen if save() throws for an object it\n651\t        // cannot pickle. If that occurs, then entries added by the current\n652\t        // pickle would still be in the memo for the next one. Those stale\n653\t        // entries will cause the next invocation to produce a pickle which only\n654\t        // fails when someone comes to read it.\n655\t        try {\n656\t            write(Operations.PROTO);\n657\t            write(DEFAULT_PROTOCOL);\n658\t            save(o);\n659\t            write(Operations.STOP);\n660\t\n661\t            // We can only know which protocol version the pickle needs once it\n662\t            // has been written, since that depends on the opcodes which the\n663\t            // data turned out to require. Anything which needed a later one\n664\t            // than we opened with will have raised it, so go back and correct\n665\t            // the header. We keep declaring the oldest version we can so that\n666\t            // readers which only handle the older protocol carry on working.\n667\t            if (myProtocol != DEFAULT_PROTOCOL) {\n668\t                myBuffer.set(PROTOCOL_OFFSET, myProtocol);\n669\t            }\n670\t        }\n671\t        finally {\n672\t            myMemo.clear();\n673\t        }\n674\t    }\n675\t\n676\t    /**\n677\t     * Pickle an arbitrary object.\n678\t     */\n679\t    @SuppressWarnings(\"unchecked\")\n680\t    private void save(Object o)\n681\t        throws UnsupportedOperationException\n682\t    {\n683\t"
+    },
+    {
+      "step": 40,
+      "tool": "search",
+      "args": {
+        "pattern": "log",
+        "path": "git"
+      },
+      "output": "no such path"
+    },
+    {
+      "step": 41,
+      "tool": "bash",
+      "args": {
+        "command": "git log -n 5"
+      },
+      "output": "[exit 128]\nfatal: not a git repository: /home/vishu/interop-agent-research/.git/modules/pjrmi/worktrees/mut_0433135_javatest_b9fe19\n"
+    },
+    {
+      "step": 42,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi",
+        "pattern": "length"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/KwargUtil.java:124:        final int[] result = new int[array.length];\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:125:        for (int i=0; i < array.length; i++) {\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:170:            final long[] result = new long[array.length];\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:171:            for (int i=0; i < array.length; i++) {\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:178:            final long[]  result = new long[array.length];\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:179:            for (int i=0; i < array.length; i++) {\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:186:            final long[] result = new long[array.length];\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:187:            for (int i=0; i < array.length; i++) {\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:197:            final long[]   result = new long[array.length];\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:198:            for (int i=0; i < array.length; i++) {\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:212:            final long[]  result = new long[array.length];\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:213:            for (int i=0; i < array.length; i++) {\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:259:                final long[] array = new long[objs.length];\njava/src/main/java/com/deshaw/pjrmi/KwargUtil.java:260:                for (i"
+    },
+    {
+      "step": 43,
+      "tool": "search",
+      "args": {
+        "pattern": "[4]",
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "180:                myLockers = new ColouredList<>(4);\n623:              &#64;GenericReturnType\n948:        IS_ARRAY               (1 <<  4),\n2592:        UNUSED_04    ((short)(1 << 4)),\n3112:        private TypeDescription[] myIdToDescription = new TypeDescription[1024];\n3430:        public final ByteList         bytes   = new ByteList(1024);\n5290:            // The 64k value is the usual MTU and should be way bigger than\n5838:            final byte[] buffer  = new byte[64 * 1024];\n5861:                    // fields one at a time winds up making 4 calls to\n5882:                                      ((((long)header[ 2]) & 0xff) << 48) |\n5883:                                      ((((long)header[ 3]) & 0xff) << 40) |\n5884:                                      ((((long)header[ 4]) & 0xff) << 32) |\n5885:                                      ((((long)header[ 5]) & 0xff) << 24) |\n5889:                    reqId          = (((( (int)header[ 9]) & 0xff) << 24) |\n5894:                                       ((((long)header[14]) & 0xffL) << 48) |\n5895:                                       ((((long)header[15]) & 0xffL) << 40) |\n5897:                                       ((((long)header[17]) & 0xffL) << 24) |\n6324:                // And the thread ID and request number is the next 12 (8 and 4)\n6705:         * {@code int64}. A length sent at any other width must not be read\n7337:         *  int64  : Handle\n7347:            // Need at least 4 bytes at the start of the message, for the str"
+    },
+    {
+      "step": 44,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "invoke"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 45,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi",
+        "pattern": "Invoke"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:333:        System.out.println(\"Calling eval and invoke...\");\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:347:                result = python.invoke(\"len\", Integer.class, arg);\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:357:        System.out.println(\"Stress testing invoke()...\");\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:363:                python.invoke(\"len\", Integer.class, foo);\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:372:                python.invoke(\"len\", Integer.class, foo);\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:23: * see a NoSuchMethodException until you attempt to call {@code invoke()}.\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:37:     * Invoke a method on the object.\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:39:     * @param methodName  The name of the method to invoke.\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:46:    public PythonObject invoke(final String    methodName,\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:50:        return invoke(PythonObject.class, methodName, null, args);\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:54:     * Invoke a method on the object.\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:56:     * @param methodName  The name of the method to invoke.\njava/src/main/java/com/deshaw/pjrmi/PythonObject.java:64:    public PythonO"
+    },
+    {
+      "step": 46,
+      "tool": "read_file",
+      "args": {
+        "end": 150,
+        "path": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java",
+        "start": 100
+      },
+      "output": "[lines 100-150 of 560]\n100\t     * downgrading it to the uncompressed format. Both of its bounds sit at\n101\t     * sizes which no test can actually allocate, so they are checked directly\n102\t     * rather than by round-tripping data.\n103\t     */\n104\t    @Test\n105\t    public void testIsCompressible()\n106\t        throws Throwable\n107\t    {\n108\t        // The everyday cases\n109\t        assertTrue(PJRmi.isCompressible(0));\n110\t        assertTrue(PJRmi.isCompressible(1));\n111\t        assertTrue(PJRmi.isCompressible(1024 * 1024));\n112\t\n113\t        // Anything which won't fit in a byte[] can't be handed to Snappy at\n114\t        // all\n115\t        assertFalse(PJRmi.isCompressible((long)Integer.MAX_VALUE));\n116\t        assertFalse(PJRmi.isCompressible((long)Integer.MAX_VALUE + 1));\n117\t        assertFalse(PJRmi.isCompressible(1L << 40));\n118\t\n119\t        // And neither can anything whose compressed form might not fit, which\n120\t        // bites well below the byte[] limit since Snappy's output can be\n121\t        // larger than its input. Find wherever that boundary falls rather than\n122\t        // hard-coding Snappy's sizing formula, then check both sides of it.\n123\t        long good = 1024;\n124\t        long bad  = Integer.MAX_VALUE;\n125\t        while (good + 1 < bad) {\n126\t            final long mid = good + (bad - good) / 2;\n127\t            if (PJRmi.isCompressible(mid)) {\n128\t                good = mid;\n129\t            }\n130\t            else {\n131\t                bad = mid;\n132\t    "
+    },
+    {
+      "step": 47,
+      "tool": "search",
+      "args": {
+        "path": "java/src/test/java/com/deshaw/pjrmi",
+        "pattern": "testPythonInvokeByValue"
+      },
+      "output": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:69:    public void testPythonInvokeByValue()"
+    },
+    {
+      "step": 48,
+      "tool": "read_file",
+      "args": {
+        "start": 60,
+        "path": "java/src/test/java/com/deshaw/pjrmi/PJRmiTest.java",
+        "end": 95
+      },
+      "output": "[lines 60-95 of 560]\n60\t\n61\t    /**\n62\t     * Test invoke() with arguments sent by value.\n63\t     *\n64\t     * <p>A by-value argument is pickled and sent as data, rather than as a\n65\t     * handle back to the Java object, so this is what exercises the pickled\n66\t     * argument encoding.\n67\t     */\n68\t    @Test\n69\t    public void testPythonInvokeByValue()\n70\t        throws Throwable\n71\t    {\n72\t        // A collection is never sent via shared memory, so this always takes\n73\t        // the pickling path\n74\t        assertEquals(\n75\t            Byte.valueOf((byte)4),\n76\t            PYTHON.invoke(\"len\",\n77\t                          PythonMinion.byValue(Arrays.asList(1, 2, 3, 4)))\n78\t        );\n79\t\n80\t        // An array may go either way, depending on whether shared memory is\n81\t        // available, but should give the same answer regardless\n82\t        assertEquals(\n83\t            Byte.valueOf((byte)3),\n84\t            PYTHON.invoke(\"len\",\n85\t                          PythonMinion.byValue(new double[] { 1.5, -2.5, 3.25 }))\n86\t        );\n87\t\n88\t        // And the contents should survive the trip, not just the length\n89\t        assertEquals(\n90\t            Byte.valueOf((byte)60),\n91\t            PYTHON.invoke(\"sum\",\n92\t                          PythonMinion.byValue(Arrays.asList(10, 20, 30)))\n93\t        );\n94\t    }\n95\t"
+    },
+    {
+      "step": 49,
+      "tool": "search",
+      "args": {
+        "path": "java",
+        "pattern": "byValue"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:369:            foo = PythonMinion.byValue(foo);\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:19:    public static final class ByValue\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:31:        protected ByValue(final Object reference)\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:52:            return \"ByValue{\" + myReference + \"}\";\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:67:    public static ByValue byValue(final Object reference)\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:69:        return new ByValue(reference);\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:142:     * <p>If an argument is wrapped by {@code byValue()} then the\njava/src/main/java/com/deshaw/pjrmi/PythonMinion.java:168:     * If an argument is wrapped by {@code byValue()} then the {@link\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5714:            if (arg instanceof ByValue) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5716:                final Object reference = ((ByValue)arg).get();\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:69:    public void testPythonInvokeByValue()\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:77:                          PythonMinion.byValue(Arrays.asList(1, 2, 3, 4)))\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest.java:85:                          PythonMinion.byValue(new double[] { 1.5, -2.5, 3.25 }))\njava/src/test/java/com/deshaw/pjrmi/PJRmiTest."
+    },
+    {
+      "step": 50,
+      "tool": "read_file",
+      "args": {
+        "start": 5700,
+        "end": 5750,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 5700-5750 of 10599]\n5700\t                        CALLBACK_REQUEST_ID,\n5701\t                        bados.bytes);\n5702\t\n5703\t            // Now wait for the result\n5704\t            return awaitCallbackResponse(result);\n5705\t        }\n5706\t\n5707\t        /**\n5708\t         * Write out a function argument. This might be by reference or by\n5709\t         * value.\n5710\t         */\n5711\t        private void writeArgument(final DataOutputStream out, final Object arg)\n5712\t            throws IOException\n5713\t        {\n5714\t            if (arg instanceof ByValue) {\n5715\t                // Sending by value\n5716\t                final Object reference = ((ByValue)arg).get();\n5717\t                if (reference == null) {\n5718\t                    // Can't send the value of NULL, fall back to a NULL reference\n5719\t                    out.writeByte(PythonValueFormat.REFERENCE.id);\n5720\t                    writeObject(out,\n5721\t                                null,\n5722\t                                myTypeMapping.getDescription(Object.class));\n5723\t                }\n5724\t                else {\n5725\t                    // We'd prefer to send it via SHMDATA methods, if we can:\n5726\t                    // Right now, this means we're using a transport where both\n5727\t                    // sides know they are on the same host and the feature is\n5728\t                    // enabled.\n5729\t\n5730\t                    // Here's where we can store the native array info\n5731\t                    // i"
+    },
+    {
+      "step": 51,
+      "tool": "read_file",
+      "args": {
+        "start": 5751,
+        "end": 5820,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 5751-5820 of 10599]\n5751\t                            else if (reference instanceof int[]) {\n5752\t                                arrayInfo = JniPJRmi.writeArray((int    [])reference);\n5753\t                            }\n5754\t                            else if (reference instanceof long[]) {\n5755\t                                arrayInfo = JniPJRmi.writeArray((long   [])reference);\n5756\t                            }\n5757\t                            else if (reference instanceof float[]) {\n5758\t                                arrayInfo = JniPJRmi.writeArray((float  [])reference);\n5759\t                            }\n5760\t                            else if (reference instanceof double[]) {\n5761\t                                arrayInfo = JniPJRmi.writeArray((double [])reference);\n5762\t                            }\n5763\t                        }\n5764\t                        catch (Throwable e) {\n5765\t                            // Nothing, we'll proceed with the previous Pickle\n5766\t                            // format\n5767\t                            LOG.log(Level.FINE, \"writeArray() failed unexpectedly\", e);\n5768\t                        }\n5769\t                    }\n5770\t\n5771\t                    // Did we use the native method successfully? If so, we'll\n5772\t                    // send the info from that process.\n5773\t                    if (arrayInfo != null) {\n5774\t                        out.writeByte(PythonValueFormat.SHMDATA.id);\n5775\t                        writeUT"
+    },
+    {
+      "step": 52,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "get()"
+      },
+      "output": "java/src/main/java/com/deshaw/python/BinString.java:146:        return ourThreadLocalStringBuilder.get().append(this).toString();"
+    },
+    {
+      "step": 53,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/python",
+        "pattern": "ourPythonPickle"
+      },
+      "output": "no matches"
+    },
+    {
+      "step": 54,
+      "tool": "search",
+      "args": {
+        "pattern": "ourPythonPickle",
+        "path": "java/src/main/java/com/deshaw/pjrmi"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:5787:                            ourPythonPickle.get().toByteList(reference);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6472:                    : ourPythonPickle.get();\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:9693:    private static final ThreadLocal<PythonPickle> ourPythonPickle ="
+    },
+    {
+      "step": 55,
+      "tool": "read_file",
+      "args": {
+        "end": 9710,
+        "start": 9685,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 9685-9710 of 10599]\n9685\t     * empty.\n9686\t     */\n9687\t    private static final ThreadLocal<ByteListDataOutputStream> ourByteOutBuffer =\n9688\t        new ThreadLocalByteListDataOutputStream();\n9689\t\n9690\t    /**\n9691\t     * Our per-thread PythonPicklers, for converting values to pickle format.\n9692\t     */\n9693\t    private static final ThreadLocal<PythonPickle> ourPythonPickle =\n9694\t        ThreadLocal.withInitial(PJRmiPythonPickle::new);\n9695\t\n9696\t    // Force the classes which read tuning properties to initialise, so that a\n9697\t    // value which is set but cannot be honoured stops the process here.\n9698\t    static {\n9699\t        PJRmiProperties.getMaxRetainedBufferBytes();\n9700\t        PythonPickle   .getMaxRetainedCapacity();\n9701\t    }\n9702\t\n9703\t    // ---------------------------------------------------------------------- //\n9704\t\n9705\t    /**\n9706\t     * Where connections come in.\n9707\t     */\n9708\t    private final Transport.Provider myTransportProvider;\n9709\t\n9710\t    /**"
+    },
+    {
+      "step": 56,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi",
+        "pattern": "PJRmiPythonPickle"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:786:    private static class PJRmiPythonPickle\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3940:         * Our extended version of the {@link PJRmiPythonPickle} class, which\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3944:            extends PJRmiPythonPickle\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:9694:        ThreadLocal.withInitial(PJRmiPythonPickle::new);"
+    },
+    {
+      "step": 57,
+      "tool": "read_file",
+      "args": {
+        "end": 830,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "start": 780
+      },
+      "output": "[lines 780-830 of 10599]\n780\t    }\n781\t\n782\t    /**\n783\t     * Our extended version of the {@link PythonPickle} class, which\n784\t     * understands PJRmi-specific classes (like Hypercubes).\n785\t     */\n786\t    private static class PJRmiPythonPickle\n787\t        extends PythonPickle\n788\t    {\n789\t        /**\n790\t         * {@inheritDoc}\n791\t         */\n792\t        @Override\n793\t        @SuppressWarnings(\"unchecked\")\n794\t        protected void saveObject(final Object obj)\n795\t            throws UnsupportedOperationException\n796\t        {\n797\t            // Primitive hypercubes can be rendered directly as ndarrays\n798\t            if (obj instanceof BooleanHypercube ||\n799\t                obj instanceof DoubleHypercube  ||\n800\t                obj instanceof FloatHypercube   ||\n801\t                obj instanceof IntegerHypercube ||\n802\t                obj instanceof LongHypercube)\n803\t            {\n804\t                // We want to render a primitive hypercube as an ndarray but\n805\t                // of the right shape. We do this by sending the flattened\n806\t                // version and then reshaping it.\n807\t                final Hypercube<?> cube = (Hypercube<?>)obj;\n808\t\n809\t                // We are going to call the reshape() function with a flattened\n810\t                // version of the cube and its shape\n811\t                saveGlobal(\"numpy\", \"reshape\");\n812\t\n813\t                // Get the flattened version of the cube, as an array, and\n814\t                // push it on"
+    },
+    {
+      "step": 58,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 890,
+        "start": 831
+      },
+      "output": "[lines 831-890 of 10599]\n831\t                    throw new IllegalStateException(\n832\t                        \"Got an unexpected cube type \" + obj.getClass()\n833\t                    );\n834\t                }\n835\t\n836\t                // Now push the shape onto the stack as the next argument. We\n837\t                // save this as a tuple, not a list, though reshape() will\n838\t                // accept both. Using a tuple is more \"conventional\".\n839\t                saveCollection(cube.getBoxedShape());\n840\t\n841\t                // Turn the array and the shape into (a tuple of) arguments and\n842\t                // call the function\n843\t                write(Operations.TUPLE2);\n844\t                write(Operations.REDUCE);\n845\t            }\n846\t            else {\n847\t                super.saveObject(obj);\n848\t            }\n849\t        }\n850\t    }\n851\t\n852\t    /**\n853\t     * The wire format to use when sending objects to python.\n854\t     *\n855\t     * <p>On a reply this says what was actually sent, which is not always what\n856\t     * was asked for. Data too large to compress goes out under the format which\n857\t     * {@link #uncompressed()} gives back, in place of the SNAPPY form which was\n858\t     * requested; the client keys off the format byte it receives rather than\n859\t     * the one it asked for.\n860\t     */\n861\t    private enum PythonValueFormat\n862\t    {\n863\t        REFERENCE               ((byte) 'A'),\n864\t        RAW_PICKLE              ((byte) 'B'),\n865\t        SNAPPY_PICK"
+    },
+    {
+      "step": 59,
+      "tool": "search",
+      "args": {
+        "pattern": "PythonValueFormat",
+        "path": "java/src/main/java/com/deshaw/pjrmi"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:861:    private enum PythonValueFormat\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:875:        private static final PythonValueFormat[] VALUES =\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:876:            new PythonValueFormat[0xff];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:878:            for (PythonValueFormat rf : PythonValueFormat.values()) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:897:        public PythonValueFormat uncompressed()\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:917:         * Get the PythonValueFormat instance for a given ID.\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:919:        public static PythonValueFormat byId(final byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:921:            PythonValueFormat result = VALUES[Byte.toUnsignedInt(id)];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:924:                    \"Bad PythonValueFormat value: '\" + (char)id + \"' \" + (int)id\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:933:        private PythonValueFormat(byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5448:            bados.dataOut.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5719:                    out.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5774:                        out.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5798:        "
+    },
+    {
+      "step": 60,
+      "tool": "search",
+      "args": {
+        "pattern": "BESTEFFORT",
+        "path": "java/src/main/java/com/deshaw/pjrmi"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:868:        BESTEFFORT_PICKLE       ((byte) 'F'),\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:869:        BESTEFFORT_SNAPPY_PICKLE((byte) 'G'),\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:901:            case BESTEFFORT_SNAPPY_PICKLE: return BESTEFFORT_PICKLE;\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3943:        private class BestEffortPythonPickle\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5222:        private final ThreadLocal<PythonPickle> myBestEffortPythonPickle;\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5302:            myBestEffortPythonPickle =\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5303:                ThreadLocal.withInitial(BestEffortPythonPickle::new);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6462:            case BESTEFFORT_PICKLE:\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6463:            case BESTEFFORT_SNAPPY_PICKLE: {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6467:                final boolean bestEffort =\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6468:                    (valueFormat == PythonValueFormat.BESTEFFORT_PICKLE ||\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6469:                     valueFormat == PythonValueFormat.BESTEFFORT_SNAPPY_PICKLE);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6470:                final PythonPickle pickle = bestEffort\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6471:                    ? myBestEffortPythonPickle.get("
+    }
+  ],
+  "diff": "",
+  "test_output_tail": "To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :java:compileJava UP-TO-DATE\n> Task :java:processResources NO-SOURCE\n> Task :java:classes UP-TO-DATE\n> Task :java:generatePomFileForPjrmiPublication\n> Task :java:jar UP-TO-DATE\n> Task :cpp:compileDebugCpp UP-TO-DATE\n> Task :cpp:linkDebug UP-TO-DATE\n> Task :java:compileTestJava UP-TO-DATE\n> Task :java:processTestResources NO-SOURCE\n> Task :java:testClasses UP-TO-DATE\n> Task :cpp:compileReleaseCpp UP-TO-DATE\n> Task :cpp:linkRelease UP-TO-DATE\n> Task :cpp:stripSymbolsRelease UP-TO-DATE\n> Task :java:jni:compileReleaseCpp UP-TO-DATE\n> Task :java:jni:linkRelease UP-TO-DATE\n> Task :java:jni:stripSymbolsRelease UP-TO-DATE\n> Task :python:copyArtifacts UP-TO-DATE\n> Task :python:genConfigFile UP-TO-DATE\n> Task :python:buildExt UP-TO-DATE\n> Task :java:jni:compileDebugCpp UP-TO-DATE\n> Task :java:jni:linkDebug UP-TO-DATE\n\n> Task :java:test\n\nPJRmiTest > testPythonInvokeByValue() FAILED\n    java.lang.ArrayIndexOutOfBoundsException at PJRmiTest.java:76\n\nPickleTest > testPicklerRecoversFromAFailedPickle() FAILED\n    org.opentest4j.AssertionFailedError at PickleTest.java:401\n        Caused by: java.lang.ArrayIndexOutOfBoundsException at PickleTest.java:403\n\n> Task :java:test FAILED\n18 actionable tasks: 2 executed, 16 up-to-date\nWARNING: Using incubator modules: jdk.incubator.vector\n\n2 tests completed, 2 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':java:test'.\n> There were failing tests. See the report at: file:///repo/java/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILED in 12s\n"
+}

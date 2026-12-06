@@ -25,10 +25,10 @@ def _size(messages):
     return sum(len(json.dumps(m)) for m in messages)
 
 
-def _trim(messages, keep=3):
+def _trim(messages, keep=config.KEEP_OUTPUTS):
     """Stub out old tool outputs. Keep fewer if the context is still too big."""
     idx = [i for i, m in enumerate(messages) if m.get("role") == "tool"]
-    for k in (keep, 1):
+    for k in [x for x in (keep, keep // 2, 3, 1) if 1 <= x <= keep]:
         for i in idx[:max(0, len(idx) - k)]:
             messages[i]["content"] = "[old output trimmed]"
         if _size(messages) < config.MAX_CONTEXT_CHARS:

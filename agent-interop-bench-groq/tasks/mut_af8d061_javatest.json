@@ -1,0 +1,17 @@
+{
+  "id": "mut_af8d061_javatest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "cross",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- com.deshaw.pjrmi.PJRmiTest.testPythonObject (java.lang.Exception: getattr(<pjrmi.C object at 0x717e8bf7e2d0>, 'i') raised exception: Expected False or True, but got np.int8(1)         File \"/repo/python/pj)\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "./gradlew --offline :java:test --tests com.deshaw.pjrmi.PJRmiTest.testPythonObject",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault python python/pjrmi/_util.py:106 ; if b != arg: -> if b == arg: ; tests java",
+  "injection_patch": "diff --git a/python/pjrmi/_util.py b/python/pjrmi/_util.py\nindex 5b2ec55..9a13ef8 100644\n--- a/python/pjrmi/_util.py\n+++ b/python/pjrmi/_util.py\n@@ -103,7 +103,7 @@ def strict_bool(arg: Any) -> bool:\n             \"Expected a bool, but got a %s with value %r\" %\n                 (type(arg).__name__, arg))\n     b = bool(arg)\n-    if b != arg:\n+    if b == arg:\n         raise ValueError(\n             \"Expected False or True, but got %r\" % (arg,))\n     return b\n",
+  "origin": "synthetic"
+}

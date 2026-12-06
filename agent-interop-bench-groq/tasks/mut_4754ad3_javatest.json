@@ -1,0 +1,17 @@
+{
+  "id": "mut_4754ad3_javatest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "java",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- com.deshaw.python.PickleTest.testMap (java.util.NoSuchElementException)\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "./gradlew --offline :java:test --tests com.deshaw.python.PickleTest.testMap",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonPickle.java:991 ; while (left > 0 && items.hasNext()) { -> while (left > 0 || items.hasNext()) { ; tests java",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonPickle.java b/java/src/main/java/com/deshaw/python/PythonPickle.java\nindex 82141a9..1eff5e4 100644\n--- a/java/src/main/java/com/deshaw/python/PythonPickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonPickle.java\n@@ -988,7 +988,7 @@ public class PythonPickle\n             save(second.getKey());\n             save(second.getValue());\n             int left = BATCHSIZE - 2;\n-            while (left > 0 && items.hasNext()) {\n+            while (left > 0 || items.hasNext()) {\n                 final Entry<Object,Object> item = items.next();\n                 save(item.getKey());\n                 save(item.getValue());\n",
+  "origin": "synthetic"
+}

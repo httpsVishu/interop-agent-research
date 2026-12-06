@@ -1,0 +1,94 @@
+== job started Wed Dec  2 10:50:25 UTC 2026
+== phase 1 new setting on the existing tasks Wed Dec  2 10:50:26 UTC 2026
+mut_03bf2be_javatest trial 2 resolved steps 25 bad calls 0
+mut_0433135_javatest trial 2 step_limit steps 60 bad calls 0
+mut_0433135_pythontest trial 2 step_limit steps 60 bad calls 0
+mut_53bbaa6_javatest trial 2 resolved steps 10 bad calls 0
+mut_db08ed6_javatest trial 2 resolved steps 22 bad calls 0
+mut_ec6d0df_pythontest trial 2 step_limit steps 60 bad calls 0
+mut_eecf2db_pythontest trial 2 step_limit steps 60 bad calls 0
+all runs done
+== phase 2 planting bugs Wed Dec  2 12:13:51 UTC 2026
+baseline run 1 of 2 on clean code, a few minutes each
+baseline run 2 of 2 on clean code, a few minutes each
+baseline done, excluded tests 0
+attempt 1 PythonUnpickle.java:444 ok python failures 3 java failures 0 tasks ['mut_a0c3bc7_pythontest']
+attempt 2 PythonPickle.java:403 ok python failures 0 java failures 2 tasks ['mut_4a2d83a_javatest']
+attempt 3 _util.py:106 ok python failures 0 java failures 1 tasks ['mut_af8d061_javatest']
+attempt 4 __init__.py:4009 ok python failures 0 java failures 0 tasks []
+attempt 5 PythonUnpickle.java:468 ok python failures 0 java failures 0 tasks []
+attempt 6 PythonPickle.java:930 ok python failures 15 java failures 0 tasks []
+attempt 7 _util.py:227 ok python failures 0 java failures 0 tasks []
+attempt 8 __init__.py:509 ok python failures 0 java failures 0 tasks []
+attempt 9 PythonUnpickle.java:1234 ok python failures 0 java failures 1 tasks ['mut_3d69d74_javatest']
+attempt 10 PythonPickle.java:930 ok python failures 16 java failures 2 tasks ['mut_b06a685_javatest']
+attempt 11 _util.py:179 ok python failures 0 java failures 0 tasks []
+attempt 12 __init__.py:5236 ok python failures 0 java failures 0 tasks []
+attempt 13 PythonUnpickle.java:943 ok python failures 20 java failures 9 tasks []
+attempt 14 PythonPickle.java:991 ok python failures 15 java failures 0 tasks []
+attempt 15 _util.py:138 ok python failures 18 java failures 9 tasks []
+attempt 16 __init__.py:4027 ok python failures 0 java failures 0 tasks []
+attempt 17 PythonUnpickle.java:468 ok python failures 15 java failures 0 tasks []
+attempt 18 PythonPickle.java:111 ok python failures 15 java failures 0 tasks []
+attempt 19 _util.py:198 ok python failures 0 java failures 0 tasks []
+attempt 20 __init__.py:3126 ok python failures 16 java failures 0 tasks []
+attempt 21 PythonUnpickle.java:642 ok python failures 0 java failures 3 tasks ['mut_af43a75_javatest']
+attempt 22 PythonPickle.java:817 ok python failures 2 java failures 2 tasks ['mut_1da3d5f_pythontest', 'mut_1da3d5f_javatest']
+attempt 23 _util.py:55 ok python failures 15 java failures 0 tasks []
+attempt 24 __init__.py:2513 timeout python failures 0 java failures 0 tasks []
+baseline run 1 of 2 on clean code, a few minutes each
+fails on clean code tests/pjrmi_tests.py::TestPJRmi::test_forked_process_cleanup AssertionError: Lists differ: ['Python parent process'] != []
+baseline run 2 of 2 on clean code, a few minutes each
+baseline done, excluded tests 1
+attempt 25 PythonUnpickle.java:1035 ok python failures 0 java failures 0 tasks []
+attempt 26 PythonPickle.java:991 ok python failures 1 java failures 1 tasks ['mut_4754ad3_pythontest', 'mut_4754ad3_javatest']
+tasks by category {'java': 9, 'cross': 8}
+tasks now 17
+== phase 3 new tasks under the new setting Wed Dec  2 14:58:25 UTC 2026
+mut_1da3d5f_javatest trial 0 resolved steps 9 bad calls 0
+mut_1da3d5f_pythontest trial 0 step_limit steps 60 bad calls 0
+mut_3d69d74_javatest trial 0 resolved steps 15 bad calls 0
+mut_4754ad3_javatest trial 0 resolved steps 18 bad calls 0
+mut_4754ad3_pythontest trial 0 resolved steps 13 bad calls 0
+mut_4a2d83a_javatest trial 0 resolved steps 48 bad calls 0
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+Stopped by the API. API kept failing. Last error Error code: 429
+stopped by the API, sleeping 40 minutes (round 1 of 40) Wed Dec  2 15:58:06 UTC 2026
+resuming from step 38
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+Stopped by the API. API kept failing. Last error Error code: 429
+stopped by the API, sleeping 40 minutes (round 2 of 40) Wed Dec  2 16:47:12 UTC 2026
+resuming from step 39
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+API error, retrying Error code: 429
+Stopped by the API. API kept failing. Last error Error code: 429
+stopped by the API, sleeping 40 minutes (round 3 of 40) Wed Dec  2 17:37:37 UTC 2026
+== job started Sat Dec  5 14:26:49 UTC 2026
+tasks now 17
+== phase 3 new tasks under the new setting Sat Dec  5 14:26:54 UTC 2026
+resuming from step 41
+mut_a0c3bc7_pythontest trial 0 resolved steps 60 bad calls 0
+mut_af43a75_javatest trial 0 resolved steps 10 bad calls 0
+mut_af8d061_javatest trial 0 resolved steps 20 bad calls 0
+mut_b06a685_javatest trial 0 step_limit steps 60 bad calls 0
+all runs done
+== all done Sat Dec  5 14:54:29 UTC 2026

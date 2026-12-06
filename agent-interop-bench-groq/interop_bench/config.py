@@ -23,6 +23,7 @@ SECONDS_BETWEEN_CALLS = float(os.getenv("BENCH_CALL_GAP", "13"))
 TEMPERATURE = 0.3
 TPM_BUDGET = int(os.getenv("BENCH_TPM_BUDGET", "6500"))
 MAX_CONTEXT_CHARS = int(os.getenv("BENCH_MAX_CONTEXT_CHARS", "13000"))
+KEEP_OUTPUTS = int(os.getenv("BENCH_KEEP_OUTPUTS", "3"))
 
 CMD_TIMEOUT = 480
 TEST_TIMEOUT = 1200    # seconds for build plus tests during scoring

@@ -74,7 +74,7 @@ def run_one(repo, task, model, trial, max_steps):
                                  "test_output_tail": test_out}, indent=2))
     return {"task": task.id, "category": task.category, "model": model,
             "trial": trial, "status": status, "resolved": passed,
-            "steps": meta["steps"], "bad_calls": meta["bad_calls"], "stop_reason": meta["stop_reason"],
+            "steps": meta["steps"], "bad_calls": meta["bad_calls"], "max_steps": max_steps, "keep_outputs": config.KEEP_OUTPUTS, "stop_reason": meta["stop_reason"],
             "patch_lines": n_lines, "files_changed": files,
             "tokens_in": meta["tokens_in"], "tokens_out": meta["tokens_out"],
             "secs": round(time.time() - t0),

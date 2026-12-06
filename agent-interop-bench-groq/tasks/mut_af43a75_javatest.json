@@ -1,0 +1,17 @@
+{
+  "id": "mut_af43a75_javatest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "java",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- com.deshaw.python.PickleTest.testFrombufferRejectsBadArguments (org.opentest4j.AssertionFailedError: Should have been rejected ==> Unexpected exception type thrown ==> expected: <com.deshaw.python.MalformedPickleException> b)\n- com.deshaw.python.PickleTest.testPicklerRecoversFromAnOutsizedValue (com.deshaw.python.MalformedPickleException: Invalid arguments passed to numpy.frombuffer: expecting 2-tuple (data, dtype), got [????????????????????????????????)\n- com.deshaw.python.PickleTest.testArrays (com.deshaw.python.MalformedPickleException: Invalid arguments passed to numpy.frombuffer: expecting 2-tuple (data, dtype), got [\uff80ig?\uff80\uff96\uff98?, <i4])\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "./gradlew --offline :java:test --tests com.deshaw.python.PickleTest.testFrombufferRejectsBadArguments --tests com.deshaw.python.PickleTest.testPicklerRecoversFromAnOutsizedValue --tests com.deshaw.python.PickleTest.testArrays",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonUnpickle.java:642 ; if (tuple.size() != 2) { -> if (tuple.size() == 2) { ; tests java",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonUnpickle.java b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\nindex a90a9ff..cb04e0e 100644\n--- a/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonUnpickle.java\n@@ -639,7 +639,7 @@ public class PythonUnpickle\n         public NumpyFrombufferArray(List tuple)\n             throws MalformedPickleException\n         {\n-            if (tuple.size() != 2) {\n+            if (tuple.size() == 2) {\n                 throw new MalformedPickleException(\n                     \"Invalid arguments passed to numpy.frombuffer: \" +\n                     \"expecting 2-tuple (data, dtype), got \" + tuple\n",
+  "origin": "synthetic"
+}

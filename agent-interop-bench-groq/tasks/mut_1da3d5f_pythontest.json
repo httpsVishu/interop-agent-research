@@ -1,0 +1,17 @@
+{
+  "id": "mut_1da3d5f_pythontest",
+  "base_commit": "04b525861a775f2934975673ccb8d59f85c0eb60",
+  "fix_commit": "",
+  "category": "cross",
+  "issue": "Since a recent change the project's test suite fails. The failing tests are\n- tests/pjrmi_tests.py::TestPJRmi::test_cubemath (pjrmi.java.lang.IllegalArgumentException: java.lang.IllegalArgumentException: Unhandled return format SHMDATA)\n- tests/pjrmi_tests.py::TestPJRmi::test_hypercube_array_copy_kwarg (pjrmi.java.lang.IllegalArgumentException: java.lang.IllegalArgumentException: Unhandled return format SHMDATA)\nFind the defect in the source code and fix it. Do not change tests.",
+  "test_files": [],
+  "test_patch": "",
+  "gold_patch": "",
+  "test_cmd": "cd python && PYTHONPATH=. python3 -m pytest tests/pjrmi_tests.py::TestPJRmi::test_cubemath tests/pjrmi_tests.py::TestPJRmi::test_hypercube_array_copy_kwarg -x -q -p no:cacheprovider",
+  "setup_cmd": "./gradlew --offline -q :python:buildExt",
+  "run_hint": "Rebuild with ./gradlew --offline -q :python:buildExt. Java sources are under java/src/main and Python sources under python/pjrmi. Python tests run from the python folder with PYTHONPATH=. python3 -m pytest. Java tests run with ./gradlew --offline :java:test --tests CLASS.METHOD.",
+  "validated": true,
+  "notes": "fault java java/src/main/java/com/deshaw/python/PythonPickle.java:817 ; if (type == null) { -> if (type != null) { ; tests python",
+  "injection_patch": "diff --git a/java/src/main/java/com/deshaw/python/PythonPickle.java b/java/src/main/java/com/deshaw/python/PythonPickle.java\nindex 82141a9..0dcefd2 100644\n--- a/java/src/main/java/com/deshaw/python/PythonPickle.java\n+++ b/java/src/main/java/com/deshaw/python/PythonPickle.java\n@@ -814,7 +814,7 @@ public class PythonPickle\n      */\n     private String dtypeDescr(final DType.Type type)\n     {\n-        if (type == null) {\n+        if (type != null) {\n             throw new NullPointerException(\"Null dtype\");\n         }\n \n",
+  "origin": "synthetic"
+}

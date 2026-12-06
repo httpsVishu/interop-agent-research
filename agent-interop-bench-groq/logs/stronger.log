@@ -1,0 +1,32 @@
+== job started Tue Dec  1 14:19:48 UTC 2026
+== phase 1 stronger model on the tasks that exist Tue Dec  1 14:19:50 UTC 2026
+model list status 200
+candidates ['gemini-3.8-flash', 'gemini-3.7-flash']
+gemini-3.8-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+gemini-3.7-flash FAILED step 1 no answer within 45 seconds (ReadTimeout)
+no stronger model answered (round 1), waiting 30 minutes Tue Dec  1 14:21:46 UTC 2026
+model list status 200
+candidates ['gemini-3.8-flash', 'gemini-3.7-flash']
+gemini-3.8-flash FAILED step 1 no answer within 45 seconds (ReadTimeout)
+gemini-3.7-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+no stronger model answered (round 2), waiting 30 minutes Tue Dec  1 14:53:32 UTC 2026
+model list status 200
+candidates ['gemini-3.8-flash', 'gemini-3.7-flash']
+gemini-3.8-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+gemini-3.7-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+no stronger model answered (round 3), waiting 30 minutes Tue Dec  1 15:24:30 UTC 2026
+model list status 200
+candidates ['gemini-3.8-flash', 'gemini-3.7-flash']
+gemini-3.8-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+gemini-3.7-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+no stronger model answered (round 4), waiting 30 minutes Tue Dec  1 15:55:24 UTC 2026
+model list status 200
+candidates ['gemini-3.8-flash', 'gemini-3.7-flash']
+gemini-3.8-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+gemini-3.7-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+no stronger model answered (round 5), waiting 30 minutes Tue Dec  1 16:26:21 UTC 2026
+model list status 200
+candidates ['gemini-3.8-flash', 'gemini-3.7-flash']
+gemini-3.8-flash FAILED step 1 status 503 [{   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } ]
+gemini-3.7-flash FAILED step 1 status 429 [{   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, mod
+no stronger model answered (round 6), waiting 30 minutes Tue Dec  1 16:57:06 UTC 2026

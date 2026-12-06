@@ -1,0 +1,572 @@
+{
+  "transcript": [
+    {
+      "step": 1,
+      "tool": "bash",
+      "args": {
+        "command": "cd python && PYTHONPATH=. python3 -m pytest tests/pjrmi_tests.py::TestPJRmi::test_cubemath tests/pjrmi_tests.py::TestPJRmi::test_hypercube_array_copy_kwarg -x -q -p no:cacheprovider"
+      },
+      "output": "[exit 1]\n  # This is the result of calling a method on an object\n        #  int32  : Type ID\n        #  int32  : Handle\n        #  int32  : Raw data len\n        #  byte[] : Any raw data\n        (type_id, idx) = self._read_int32(payload, 0)\n        (handle,  idx) = self._read_int64(payload, idx)\n        (raw_len, idx) = self._read_int32(payload, idx)\n        if raw_len >= 0:\n            raw  = payload[idx : idx + raw_len]\n            idx += raw_len\n        else:\n            raw = None\n    \n        # Create the object (having this handle makes debugging easier)\n        ex = self._create_object(type_id, handle, raw)\n    \n        # And raise the exception with this object\n>       raise ex\nE       pjrmi.java.lang.IllegalArgumentException: java.lang.IllegalArgumentException: Unhandled return format SHMDATA\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.renderObject(PJRmi.java:6511)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7843)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: java.lang.IllegalArgumentException\n=========================== short test summary info ============================\nFAILED tests/pjrmi_tests.py::TestPJRmi::test_cubemath - pjrmi.java.lang.Illeg...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed "
+    },
+    {
+      "step": 2,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "SHMDATA"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:44:    private final boolean myUseShmdata;\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:257:        myUseShmdata     = useShmArgPassing;\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:272:                                                 myUseShmdata);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:728:        SHMDATA_BYTES        ((byte) 'r', false), // Server to client\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:867:        SHMDATA                 ((byte) 'E'),\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2815:            SHMDATA   ((byte) 'S'), // Value is written in a shared file\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5725:                    // We'd prefer to send it via SHMDATA methods, if we can:\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5735:                    if (myUseShmdata && myTransport.isLocalhost()) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5774:                        out.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6541:            bados.dataOut.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6550:                         MessageType.SHMDATA_BYTES,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7123:            case SHMDATA: {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7145:                    LOG.finest(\"SHMDATA filename: \" + filename);\njava/src/main/java/"
+    },
+    {
+      "step": 3,
+      "tool": "search",
+      "args": {
+        "pattern": "SHMDATA",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:193:    _SHMDATA_BYTES         = b'r' # Server to client\npython/pjrmi/__init__.py:204:    _ARGUMENT_SHMDATA   = b'S'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:355:        self._use_shmdata        = use_shm_arg_passing\npython/pjrmi/__init__.py:356:        self._shmdata_files      = list()\npython/pjrmi/__init__.py:357:        self._shmdata_tidylists  = list()\npython/pjrmi/__init__.py:374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\npython/pjrmi/__init__.py:722:        if self._transport.is_localhost() and self._use_shmdata:\npython/pjrmi/__init__.py:723:            class ShmdataCleaner(Thread):\npython/pjrmi/__init__.py:735:                        # conditions with _shmdata_files to rattle out.\npython/pjrmi/__init__.py:748:                        # We'll replace self._shmdata_tidylists with this when\npython/pjrmi/__init__.py:752:                        # Check the files in each list in _shmdata_tidylists\npython/pjrmi/__init__.py:753:                        for tidylist in self._shmdata_tidylists:\npython/pjrmi/__init__.py:793:                        self._shmdata_tidylists = new_tidylists\npython/pjrmi/__init__.py:796:                        if len(self._shmdata_files) > 0:\npython/pjrmi/__init__.py:799:                            s"
+    },
+    {
+      "step": 4,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "_VALUE_FORMAT_SHMDATA"
+      },
+      "output": "python/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:1124:            value_format = self._VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:2185:        assert value_format == self._VALUE_FORMAT_SHMDATA, \\\npython/pjrmi/__init__.py:4321:        elif arg_type == self._VALUE_FORMAT_SHMDATA:"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "python/pjrmi/__init__.py",
+        "end": 4350,
+        "start": 4300
+      },
+      "output": "[lines 4300-4350 of 8499]\n4300\t        elif arg_type == self._VALUE_FORMAT_RAW_PICKLE:\n4301\t            # An int64 length, since a pickle can be bigger than 2GB. The Java\n4302\t            # side sends this format, rather than the compressed one, for data\n4303\t            # which is too large to compress. A view rather than a copy, since\n4304\t            # this is the branch which carries the multi-gigabyte payloads and\n4305\t            # pickle.loads() takes a buffer directly.\n4306\t            (data, idx) = self._read_byte_list_view(bytes_, idx)\n4307\t            arg = pickle.loads(data, encoding=\"bytes\")\n4308\t\n4309\t        elif arg_type == self._VALUE_FORMAT_SNAPPY_PICKLE:\n4310\t            (data, idx) = self._read_byte_list_view(bytes_, idx)\n4311\t            arg = pickle.loads(snappy.decompress(data), encoding=\"bytes\")\n4312\t\n4313\t        elif arg_type == self._VALUE_FORMAT_PYTHON_REFERENCE:\n4314\t            (object_id, idx) = self._read_int32(bytes_, idx)\n4315\t            arg = self._get_callback_object(object_id)\n4316\t            if arg is None:\n4317\t                raise ValueError(\n4318\t                    \"No callback object found for ID %d\" % object_id\n4319\t                )\n4320\t\n4321\t        elif arg_type == self._VALUE_FORMAT_SHMDATA:\n4322\t            (filename,  idx) = self._read_utf16(bytes_, idx)\n4323\t            (num_elems, idx) = self._read_int32(bytes_, idx)\n4324\t            (arr_type,  idx) = self._read_char (bytes_, idx)\n4325\t\n4326\t            # Read the data\n"
+    },
+    {
+      "step": 6,
+      "tool": "search",
+      "args": {
+        "pattern": "_VALUE_FORMAT_",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_P"
+    },
+    {
+      "step": 7,
+      "tool": "search",
+      "args": {
+        "pattern": "_VALUE_FORMAT_BESTEFFORT_PICKLE",
+        "path": "python/pjrmi"
+      },
+      "output": "python/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:1110:                value_format = self._VALUE_FORMAT_BESTEFFORT_PICKLE"
+    },
+    {
+      "step": 8,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "VALUE_FORMAT"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:242:    _ACCEPTED_VALUE_FORMATS = frozenset((\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__in"
+    },
+    {
+      "step": 9,
+      "tool": "read_file",
+      "args": {
+        "start": 2150,
+        "end": 2195,
+        "path": "python/pjrmi/__init__.py"
+      },
+      "output": "[lines 2150-2195 of 8499]\n2150\t    def _handle_pickle_bytes(self, msg_type: bytes, payload: bytes) -> Any:\n2151\t        # Read in the array of bytes. This takes a view rather than a copy,\n2152\t        # since the block here is the whole payload and may be many gigabytes;\n2153\t        # both snappy.decompress() and pickle.loads() take a buffer directly, so\n2154\t        # nothing downstream needs it materialised.\n2155\t        value = self._read_byte_list_view(payload, 0)[0]\n2156\t\n2157\t        # Get the value encoding format, and the data. For the format we use a\n2158\t        # slice of length 1, instead of indexing with [0], because direct\n2159\t        # indexing returns an int not a bytes object; it is materialised so that\n2160\t        # the comparison below is against a bytes, as the constants are.\n2161\t        value_format = bytes(value[0:1])\n2162\t        data         = value[1: ]\n2163\t\n2164\t        # See if we need to decompress it\n2165\t        if value_format in (self._VALUE_FORMAT_SNAPPY_PICKLE,\n2166\t                            self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE):\n2167\t            data = snappy.decompress(data)\n2168\t\n2169\t        # And actually do the unpickle\n2170\t        return pickle.loads(data, encoding='bytes')\n2171\t\n2172\t\n2173\t    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:\n2174\t        # We are receiving the components of a JniPJRmi$ArrayHandle\n2175\t        # which we will use to read an array, in the following format:\n2176\t   "
+    },
+    {
+      "step": 10,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "SHMDATA_BYTES"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:728:        SHMDATA_BYTES        ((byte) 'r', false), // Server to client\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6550:                         MessageType.SHMDATA_BYTES,"
+    },
+    {
+      "step": 11,
+      "tool": "search",
+      "args": {
+        "pattern": "_handle_shmdata_bytes",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\npython/pjrmi/__init__.py:2173:    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:"
+    },
+    {
+      "step": 12,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "_read_byte"
+      },
+      "output": "python/pjrmi/__init__.py:2155:        value = self._read_byte_list_view(payload, 0)[0]\npython/pjrmi/__init__.py:2184:        (value_format, idx) = self._read_byte(payload, 0)\npython/pjrmi/__init__.py:4099:    def _read_byte(self, bytes_: bytes, index: int) -> tuple[bytes,int]:\npython/pjrmi/__init__.py:4142:        length is read, so both go through here; see ``_read_byte_array`` and\npython/pjrmi/__init__.py:4143:        ``_read_byte_list`` for the two.\npython/pjrmi/__init__.py:4203:    def _read_byte_list(self, bytes_: bytes, index: int) -> tuple[bytes,int]:\npython/pjrmi/__init__.py:4220:    def _read_byte_list_view(self,\npython/pjrmi/__init__.py:4224:        As ``_read_byte_list``, but giving back a view rather than a copy.\npython/pjrmi/__init__.py:4244:    def _read_byte_array(self, bytes_: bytes, index: int) -> tuple[bytes,int]:\npython/pjrmi/__init__.py:4272:        (byte_array, index) = self._read_byte_array(bytes_, index)\npython/pjrmi/__init__.py:4288:        (arg_type, idx) = self._read_byte(bytes_, idx)\npython/pjrmi/__init__.py:4306:            (data, idx) = self._read_byte_list_view(bytes_, idx)\npython/pjrmi/__init__.py:4310:            (data, idx) = self._read_byte_list_view(bytes_, idx)\npython/tests/pjrmi_tests.py:272:        v2, i = get_pjrmi()._read_byte_array(get_pjrmi()._format_int32(len(v1)) +\npython/tests/pjrmi_tests.py:2358:        (data, index) = self._READER._read_byte_list(buf, 0)\npython/tests/pjrmi_tests.py:2365:        (data, index) = self._READER._read_"
+    },
+    {
+      "step": 13,
+      "tool": "read_file",
+      "args": {
+        "start": 4090,
+        "path": "python/pjrmi/__init__.py",
+        "end": 4120
+      },
+      "output": "[lines 4090-4120 of 8499]\n4090\t        \"\"\"\n4091\t        Read an 8 bit int from raw bytes.\n4092\t\n4093\t        :return: The value, the new offset into the byte buffer.\n4094\t        \"\"\"\n4095\t\n4096\t        return (_STRUCT_INT8.unpack_from(bytes_, index)[0], index+1)\n4097\t\n4098\t\n4099\t    def _read_byte(self, bytes_: bytes, index: int) -> tuple[bytes,int]:\n4100\t        \"\"\"\n4101\t         Read a byte from raw bytes.\n4102\t\n4103\t         :return: The value, the new offset into the byte buffer.\n4104\t         \"\"\"\n4105\t\n4106\t        return (bytes_[index:index+1], index+1)\n4107\t\n4108\t\n4109\t    def _read_char(self, bytes_: bytes, index: int) -> tuple[str,int]:\n4110\t        \"\"\"\n4111\t        Read a 16 bit Java char from raw bytes, encoded as UTF-16 (high byte\n4112\t        first).\n4113\t\n4114\t        :return: The value, the new offset into the byte buffer.\n4115\t        \"\"\"\n4116\t\n4117\t        # These are sent as specified by DataOutput#writeChar() which dictates\n4118\t        # that the high-byte is written first (i.e. big endian).\n4119\t        return (bytes_[index:index+2].decode(\"utf_16_be\"), index+2)\n4120\t"
+    },
+    {
+      "step": 14,
+      "tool": "search",
+      "args": {
+        "pattern": "writeChar",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:5777:                        out.writeChar(arrayInfo.type);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6546:            bados.dataOut.writeChar(type);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6661:                    dataOut.writeChar((Character)object);"
+    },
+    {
+      "step": 15,
+      "tool": "search",
+      "args": {
+        "pattern": "_handle_pickle_bytes",
+        "path": "python"
+      },
+      "output": "python/pjrmi/__init__.py:370:            self._PICKLE_BYTES     : self._handle_pickle_bytes,\npython/pjrmi/__init__.py:2150:    def _handle_pickle_bytes(self, msg_type: bytes, payload: bytes) -> Any:\npython/pjrmi/__init__.py:6272:def _handle_pickle_bytes_create_object(pjrmi_id: int,\npython/pjrmi/__init__.py:6276:    Special helper method for ``_handle_pickle_bytes()`` which can fetch the"
+    },
+    {
+      "step": 16,
+      "tool": "search",
+      "args": {
+        "pattern": "MessageType.SHMDATA_BYTES",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:6550:                         MessageType.SHMDATA_BYTES,"
+    },
+    {
+      "step": 17,
+      "tool": "read_file",
+      "args": {
+        "end": 6565,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:6525}PluginResult = read_file(end=6565, path=\"java/src/main/java/com/deshaw/pjrmi/PJRmi.java\", start=6525)"
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 18,
+      "tool": "read_file",
+      "args": {
+        "start": 6525,
+        "end": 6565,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 6525-6565 of 10599]\n6525\t         * @param numElems Number of elements we expect to read.\n6526\t         * @param type     Type of the array represented as a char, that\n6527\t         *                 {@link JniPJRmi} understands.\n6528\t         */\n6529\t        private void writeShmObject(final long                      threadId,\n6530\t                                    final int                       reqId,\n6531\t                                    final ByteListDataOutputStream buf,\n6532\t                                    final String                    filename,\n6533\t                                    final int                       numElems,\n6534\t                                    final char                      type)\n6535\t            throws Throwable\n6536\t        {\n6537\t            // What we'll be sending back\n6538\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6539\t\n6540\t            // Let 'em know we're sending an ArrayHandle\n6541\t            bados.dataOut.writeByte(PythonValueFormat.SHMDATA.id);\n6542\t\n6543\t            // Write each input object to the output stream\n6544\t            writeUTF16(bados.dataOut, filename);\n6545\t            bados.dataOut.writeInt (numElems);\n6546\t            bados.dataOut.writeChar(type);\n6547\t\n6548\t            // And push it out over the wire\n6549\t            buildMessage(buf.dataOut,\n6550\t                         MessageType.SHMDATA_BYTES,\n6551\t                         threadId,\n6552\t                   "
+    },
+    {
+      "step": 19,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "PythonValueFormat"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:861:    private enum PythonValueFormat\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:875:        private static final PythonValueFormat[] VALUES =\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:876:            new PythonValueFormat[0xff];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:878:            for (PythonValueFormat rf : PythonValueFormat.values()) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:897:        public PythonValueFormat uncompressed()\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:917:         * Get the PythonValueFormat instance for a given ID.\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:919:        public static PythonValueFormat byId(final byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:921:            PythonValueFormat result = VALUES[Byte.toUnsignedInt(id)];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:924:                    \"Bad PythonValueFormat value: '\" + (char)id + \"' \" + (int)id\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:933:        private PythonValueFormat(byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5448:            bados.dataOut.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5719:                    out.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5774:                        out.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5798:        "
+    },
+    {
+      "step": 20,
+      "tool": "read_file",
+      "args": {
+        "start": 860,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 895
+      },
+      "output": "[lines 860-895 of 10599]\n860\t     */\n861\t    private enum PythonValueFormat\n862\t    {\n863\t        REFERENCE               ((byte) 'A'),\n864\t        RAW_PICKLE              ((byte) 'B'),\n865\t        SNAPPY_PICKLE           ((byte) 'C'),\n866\t        PYTHON_REFERENCE        ((byte) 'D'),\n867\t        SHMDATA                 ((byte) 'E'),\n868\t        BESTEFFORT_PICKLE       ((byte) 'F'),\n869\t        BESTEFFORT_SNAPPY_PICKLE((byte) 'G'),\n870\t        ;\n871\t\n872\t        /**\n873\t         * All the possible types, keyed by ID.\n874\t         */\n875\t        private static final PythonValueFormat[] VALUES =\n876\t            new PythonValueFormat[0xff];\n877\t        static {\n878\t            for (PythonValueFormat rf : PythonValueFormat.values()) {\n879\t                VALUES[Byte.toUnsignedInt(rf.id)] = rf;\n880\t            }\n881\t        }\n882\t\n883\t        /**\n884\t         * The unique identifier of this return format.\n885\t         */\n886\t        public final byte id;\n887\t\n888\t        /**\n889\t         * The format which describes the same data sent without compression.\n890\t         *\n891\t         * <p>This is the downgrade which applies when a value turns out to be\n892\t         * too large to compress. Formats which do not ask for compression are\n893\t         * their own answer, so this is safe to call on any of them.\n894\t         *\n895\t         * @return the uncompressed equivalent of this format."
+    },
+    {
+      "step": 21,
+      "tool": "search",
+      "args": {
+        "path": "python",
+        "pattern": "_VALUE_FORMAT_"
+      },
+      "output": "python/pjrmi/__init__.py:210:    _VALUE_FORMAT_REFERENCE                = b'A'\npython/pjrmi/__init__.py:211:    _VALUE_FORMAT_RAW_PICKLE               = b'B'\npython/pjrmi/__init__.py:212:    _VALUE_FORMAT_SNAPPY_PICKLE            = b'C'\npython/pjrmi/__init__.py:213:    _VALUE_FORMAT_PYTHON_REFERENCE         = b'D'\npython/pjrmi/__init__.py:214:    _VALUE_FORMAT_SHMDATA                  = b'E'\npython/pjrmi/__init__.py:215:    _VALUE_FORMAT_BESTEFFORT_PICKLE        = b'F'\npython/pjrmi/__init__.py:216:    _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE = b'G'\npython/pjrmi/__init__.py:218:    VALUE_FORMAT_PICKLE            = _VALUE_FORMAT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:219:    VALUE_FORMAT_BESTEFFORT_PICKLE = _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:220:    VALUE_FORMAT_SHMDATA           = _VALUE_FORMAT_SHMDATA\npython/pjrmi/__init__.py:243:        _VALUE_FORMAT_REFERENCE,\npython/pjrmi/__init__.py:244:        _VALUE_FORMAT_RAW_PICKLE,\npython/pjrmi/__init__.py:245:        _VALUE_FORMAT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:246:        _VALUE_FORMAT_PYTHON_REFERENCE,\npython/pjrmi/__init__.py:247:        _VALUE_FORMAT_SHMDATA,\npython/pjrmi/__init__.py:248:        _VALUE_FORMAT_BESTEFFORT_PICKLE,\npython/pjrmi/__init__.py:249:        _VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE,\npython/pjrmi/__init__.py:1105:                value_format = self._VALUE_FORMAT_BESTEFFORT_SNAPPY_PICKLE\npython/pjrmi/__init__.py:1107:                value_format = self._VALUE_FORMAT_SNAPPY_P"
+    },
+    {
+      "step": 22,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "_handle_shmdata"
+      },
+      "output": "python/pjrmi/__init__.py:374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\npython/pjrmi/__init__.py:2173:    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:"
+    },
+    {
+      "step": 23,
+      "tool": "search",
+      "args": {
+        "path": "python/pjrmi",
+        "pattern": "_SHMDATA_BYTES"
+      },
+      "output": "python/pjrmi/__init__.py:193:    _SHMDATA_BYTES         = b'r' # Server to client\npython/pjrmi/__init__.py:374:            self._SHMDATA_BYTES    : self._handle_shmdata_bytes,\npython/pjrmi/__init__.py:2173:    def _handle_shmdata_bytes(self, msg_type: bytes, payload: bytes) -> Any:"
+    },
+    {
+      "step": 24,
+      "tool": "search",
+      "args": {
+        "pattern": "SHMDATA_BYTES",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:728:        SHMDATA_BYTES        ((byte) 'r', false), // Server to client\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6550:                         MessageType.SHMDATA_BYTES,"
+    },
+    {
+      "step": 25,
+      "tool": "search",
+      "args": {
+        "pattern": "MessageType",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:687:    private enum MessageType\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:734:        private static final MessageType[] VALUES = new MessageType[0xff];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:736:            for (MessageType mt : MessageType.values()) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:759:         * Get the MessageType instance for a given ID.\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:761:        public static MessageType byId(final byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:763:            MessageType result = VALUES[Byte.toUnsignedInt(id)];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:766:                    \"Bad MessageType value: '\" + (char)id + \"' \" + (int)id\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:775:        private MessageType(byte id, final boolean shouldLockFor)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3505:            private volatile MessageType      myMessageType = MessageType.NONE;\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3547:            public void handle(final MessageType      type,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3555:                myMessageType = type;\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3619:                               \"handling \" + myMessageType + \", \" +\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:3625:                final Instrumentor instr = myInstrumentors[myMessageType.ordinal()];\njava/src/main/java/com/"
+    },
+    {
+      "step": 26,
+      "tool": "search",
+      "args": {
+        "pattern": "writeShmObject",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:6529:        private void writeShmObject(final long                      threadId,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:8486:                writeShmObject(threadId, reqId, buf, arrayInfo.filename,"
+    },
+    {
+      "step": 27,
+      "tool": "read_file",
+      "args": {
+        "start": 8380,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 8505
+      },
+      "output": "[lines 8380-8459 of 10599]\n8380\t            // Attempt to do the replacement\n8381\t            instr.redefineClasses(new ClassDefinition(klass, bytecode));\n8382\t            final Class<?> newKlass = Class.forName(klass.getName());\n8383\t            final TypeDescription newDesc =\n8384\t                myTypeMapping.replaceDescription(typeId, newKlass);\n8385\t\n8386\t            // And give back the new description\n8387\t            writeTypeDesc(newDesc, threadId, reqId, buf);\n8388\t        }\n8389\t\n8390\t        /**\n8391\t         * Handle a GET_VALUE_OF message.\n8392\t         *\n8393\t         * This is of the form:\n8394\t         *  int64 : Object handle\n8395\t         *  byte  : PythonValueFormat\n8396\t         *\n8397\t         * Gives back:\n8398\t         *  int64  : Number of bytes which follow\n8399\t         *  byte   : PythonValueFormat, which may not be the one which was\n8400\t         *           asked for; data which is too large to compress is sent\n8401\t         *           uncompressed and says so here\n8402\t         *  byte[] : The pickled form of the object, or each component of a\n8403\t         *           {@link JniPJRmi$ArrayHandle}, depending on the\n8404\t         *           {@link PythonValueFormat}.\n8405\t         */\n8406\t        private void handleGetValueOf(final long                      threadId,\n8407\t                                      final int                       reqId,\n8408\t                                      final ByteList                  payload,\n8409\t         "
+    },
+    {
+      "step": 28,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "INVOKE_AND_GET_OBJECT"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:708:        INVOKE_AND_GET_OBJECT((byte) 'S', false), // Client to server\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5618:                        MessageType.INVOKE_AND_GET_OBJECT,"
+    },
+    {
+      "step": 29,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "PYTHON_INVOKE"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:722:        PYTHON_INVOKE        ((byte) 'l', false), // Server to client\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5525:                        MessageType.PYTHON_INVOKE,"
+    },
+    {
+      "step": 30,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "renderObject"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:6408:        private void renderObject(final long                      threadId,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7843:                renderObject(threadId, reqId, buf, valueFormat, result, returnType);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:8440:                renderObject(threadId, reqId, buf, valueFormat, object, null);"
+    },
+    {
+      "step": 31,
+      "tool": "read_file",
+      "args": {
+        "end": 6560,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "start": 6400
+      },
+      "output": "[lines 6400-6479 of 10599]\n6400\t         * Convert an object to a payload byte stream, following the given\n6401\t         * return format.\n6402\t         *\n6403\t         * @param objectType Type that the client should use when interpreting\n6404\t         *                   the object. May be {@code null} when\n6405\t         *                   {@code valueFormat} is not\n6406\t         *                   {@link PythonValueFormat#REFERENCE}\n6407\t         */\n6408\t        private void renderObject(final long                      threadId,\n6409\t                                  final int                       reqId,\n6410\t                                  final ByteListDataOutputStream buf,\n6411\t                                  final PythonValueFormat         valueFormat,\n6412\t                                  final Object                    object,\n6413\t                                  final TypeDescription           objectType)\n6414\t            throws Throwable\n6415\t        {\n6416\t            // What we'll be sending back\n6417\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?\n6423\t                if (object instanceof PythonObjectImpl) {\n6424\t                    // A wrapped Python object\n6425\t                    bados.dataOut.writeInt(((PythonObjectImpl)object).getId());\n6426\t         "
+    },
+    {
+      "step": 32,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:6460",
+        "start": 6458,
+        "end": 6560
+      },
+      "output": "no such file"
+    },
+    {
+      "step": 33,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 6565,
+        "start": 6455
+      },
+      "output": "[lines 6455-6534 of 10599]\n6455\t                                 reqId,\n6456\t                                 bados.bytes);\n6457\t                }\n6458\t                return;\n6459\t\n6460\t            case RAW_PICKLE:\n6461\t            case SNAPPY_PICKLE:\n6462\t            case BESTEFFORT_PICKLE:\n6463\t            case BESTEFFORT_SNAPPY_PICKLE: {\n6464\t                // Figure out which PythonPickle instance to use; a\n6465\t                // best-effort pickler is a different instance, not just a\n6466\t                // different format.\n6467\t                final boolean bestEffort =\n6468\t                    (valueFormat == PythonValueFormat.BESTEFFORT_PICKLE ||\n6469\t                     valueFormat == PythonValueFormat.BESTEFFORT_SNAPPY_PICKLE);\n6470\t                final PythonPickle pickle = bestEffort\n6471\t                    ? myBestEffortPythonPickle.get()\n6472\t                    : ourPythonPickle.get();\n6473\t\n6474\t                // Pickle it and compress that if it was asked for and we\n6475\t                // can manage it. Compressing needs the data as a byte[], which\n6476\t                // limits how much of it there can be, so anything larger goes\n6477\t                // out uncompressed under the format which says so; the client\n6478\t                // keys off the format byte it gets, not the one it asked for.\n6479\t                final ByteList bytes = pickle.toByteList(object);\n6480\t                final byte[]   compressed =\n6481\t                    (valueFormat"
+    },
+    {
+      "step": 34,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "SHMDATA"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:44:    private final boolean myUseShmdata;\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:257:        myUseShmdata     = useShmArgPassing;\njava/src/main/java/com/deshaw/pjrmi/PythonMinionProvider.java:272:                                                 myUseShmdata);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:728:        SHMDATA_BYTES        ((byte) 'r', false), // Server to client\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:867:        SHMDATA                 ((byte) 'E'),\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:2815:            SHMDATA   ((byte) 'S'), // Value is written in a shared file\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5725:                    // We'd prefer to send it via SHMDATA methods, if we can:\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5735:                    if (myUseShmdata && myTransport.isLocalhost()) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5774:                        out.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6541:            bados.dataOut.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:6550:                         MessageType.SHMDATA_BYTES,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7123:            case SHMDATA: {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:7145:                    LOG.finest(\"SHMDATA filename: \" + filename);\njava/src/main/java/"
+    },
+    {
+      "step": 35,
+      "tool": "search",
+      "args": {
+        "pattern": "PythonValueFormat",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:861:    private enum PythonValueFormat\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:875:        private static final PythonValueFormat[] VALUES =\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:876:            new PythonValueFormat[0xff];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:878:            for (PythonValueFormat rf : PythonValueFormat.values()) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:897:        public PythonValueFormat uncompressed()\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:917:         * Get the PythonValueFormat instance for a given ID.\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:919:        public static PythonValueFormat byId(final byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:921:            PythonValueFormat result = VALUES[Byte.toUnsignedInt(id)];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:924:                    \"Bad PythonValueFormat value: '\" + (char)id + \"' \" + (int)id\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:933:        private PythonValueFormat(byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5448:            bados.dataOut.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5719:                    out.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5774:                        out.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5798:        "
+    },
+    {
+      "step": 36,
+      "tool": "read_file",
+      "args": {
+        "end": 925,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "start": 860
+      },
+      "output": "[lines 860-925 of 10599]\n860\t     */\n861\t    private enum PythonValueFormat\n862\t    {\n863\t        REFERENCE               ((byte) 'A'),\n864\t        RAW_PICKLE              ((byte) 'B'),\n865\t        SNAPPY_PICKLE           ((byte) 'C'),\n866\t        PYTHON_REFERENCE        ((byte) 'D'),\n867\t        SHMDATA                 ((byte) 'E'),\n868\t        BESTEFFORT_PICKLE       ((byte) 'F'),\n869\t        BESTEFFORT_SNAPPY_PICKLE((byte) 'G'),\n870\t        ;\n871\t\n872\t        /**\n873\t         * All the possible types, keyed by ID.\n874\t         */\n875\t        private static final PythonValueFormat[] VALUES =\n876\t            new PythonValueFormat[0xff];\n877\t        static {\n878\t            for (PythonValueFormat rf : PythonValueFormat.values()) {\n879\t                VALUES[Byte.toUnsignedInt(rf.id)] = rf;\n880\t            }\n881\t        }\n882\t\n883\t        /**\n884\t         * The unique identifier of this return format.\n885\t         */\n886\t        public final byte id;\n887\t\n888\t        /**\n889\t         * The format which describes the same data sent without compression.\n890\t         *\n891\t         * <p>This is the downgrade which applies when a value turns out to be\n892\t         * too large to compress. Formats which do not ask for compression are\n893\t         * their own answer, so this is safe to call on any of them.\n894\t         *\n895\t         * @return the uncompressed equivalent of this format.\n896\t         */\n897\t        public PythonValueFormat uncompressed()\n898\t        {\n899\t           "
+    },
+    {
+      "step": 37,
+      "tool": "read_file",
+      "args": {
+        "start": 8433,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 8460
+      },
+      "output": "[lines 8433-8460 of 10599]\n8433\t            // Send result based on return type\n8434\t            if (valueFormat == PythonValueFormat.RAW_PICKLE        ||\n8435\t                valueFormat == PythonValueFormat.SNAPPY_PICKLE     ||\n8436\t                valueFormat == PythonValueFormat.BESTEFFORT_PICKLE ||\n8437\t                valueFormat == PythonValueFormat.BESTEFFORT_SNAPPY_PICKLE)\n8438\t            {\n8439\t                // Convert the result to a payload byte stream\n8440\t                renderObject(threadId, reqId, buf, valueFormat, object, null);\n8441\t            }\n8442\t            else if (valueFormat == PythonValueFormat.SHMDATA) {\n8443\t                // This won't work if JniPJRmi isn't working; the client asking\n8444\t                // for the SHM value may not know this is the case\n8445\t                if (!JniPJRmi.isAvailable()) {\n8446\t                    throw new UnsupportedOperationException(\n8447\t                        \"Unable to write shared-memory data \" +\n8448\t                        \"since JNI is not available\"\n8449\t                    );\n8450\t                }\n8451\t\n8452\t                // Here's where we'll store the information from the write\n8453\t                final JniPJRmi.ArrayHandle arrayInfo;\n8454\t\n8455\t                // Determine the type of the array and write it natively\n8456\t                if (object instanceof boolean[]) {\n8457\t                    arrayInfo = JniPJRmi.writeArray((boolean[])object);\n8458\t                }\n8459\t            "
+    },
+    {
+      "step": 38,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 6422,
+        "start": 6418
+      },
+      "output": "[lines 6418-6422 of 10599]\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?"
+    },
+    {
+      "step": 39,
+      "tool": "read_file",
+      "args": {
+        "start": 6510,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 6516
+      },
+      "output": "[lines 6510-6516 of 10599]\n6510\t            default:\n6511\t                throw new IllegalArgumentException(\n6512\t                    \"Unhandled return format \" + valueFormat\n6513\t                );\n6514\t            }\n6515\t        }\n6516\t"
+    },
+    {
+      "step": 40,
+      "tool": "search",
+      "args": {
+        "pattern": "writeShmObject",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:6529:        private void writeShmObject(final long                      threadId,\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:8486:                writeShmObject(threadId, reqId, buf, arrayInfo.filename,"
+    },
+    {
+      "step": 41,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 6565,
+        "start": 6528
+      },
+      "output": "[lines 6528-6565 of 10599]\n6528\t         */\n6529\t        private void writeShmObject(final long                      threadId,\n6530\t                                    final int                       reqId,\n6531\t                                    final ByteListDataOutputStream buf,\n6532\t                                    final String                    filename,\n6533\t                                    final int                       numElems,\n6534\t                                    final char                      type)\n6535\t            throws Throwable\n6536\t        {\n6537\t            // What we'll be sending back\n6538\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6539\t\n6540\t            // Let 'em know we're sending an ArrayHandle\n6541\t            bados.dataOut.writeByte(PythonValueFormat.SHMDATA.id);\n6542\t\n6543\t            // Write each input object to the output stream\n6544\t            writeUTF16(bados.dataOut, filename);\n6545\t            bados.dataOut.writeInt (numElems);\n6546\t            bados.dataOut.writeChar(type);\n6547\t\n6548\t            // And push it out over the wire\n6549\t            buildMessage(buf.dataOut,\n6550\t                         MessageType.SHMDATA_BYTES,\n6551\t                         threadId,\n6552\t                         reqId,\n6553\t                         bados.bytes);\n6554\t        }\n6555\t\n6556\t        /**\n6557\t         * Write an Object to an output stream along with its type information,\n6558\t         * according to t"
+    },
+    {
+      "step": 42,
+      "tool": "read_file",
+      "args": {
+        "end": 6425,
+        "start": 6400,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 6400-6425 of 10599]\n6400\t         * Convert an object to a payload byte stream, following the given\n6401\t         * return format.\n6402\t         *\n6403\t         * @param objectType Type that the client should use when interpreting\n6404\t         *                   the object. May be {@code null} when\n6405\t         *                   {@code valueFormat} is not\n6406\t         *                   {@link PythonValueFormat#REFERENCE}\n6407\t         */\n6408\t        private void renderObject(final long                      threadId,\n6409\t                                  final int                       reqId,\n6410\t                                  final ByteListDataOutputStream buf,\n6411\t                                  final PythonValueFormat         valueFormat,\n6412\t                                  final Object                    object,\n6413\t                                  final TypeDescription           objectType)\n6414\t            throws Throwable\n6415\t        {\n6416\t            // What we'll be sending back\n6417\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?\n6423\t                if (object instanceof PythonObjectImpl) {\n6424\t                    // A wrapped Python object\n6425\t                    bados.dataOut.writeInt(((PythonObjectImpl)object).getId());"
+    },
+    {
+      "step": 43,
+      "tool": "edit_file",
+      "args": {
+        "old": "",
+        "new": "            case SHMDATA: {\n                // A shared-memory data handle\n                if (!(object instanceof JniPJRmi.ArrayHandle)) {\n                    throw new IllegalArgumentException(\n                        \"Expected an ArrayHandle for SHMDATA, got \" +\n                        (object !=...",
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "old text appears 408181 times, include more surrounding lines"
+    },
+    {
+      "step": 44,
+      "tool": "read_file",
+      "args": {
+        "start": 6460,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 6475
+      },
+      "output": "[lines 6460-6475 of 10599]\n6460\t            case RAW_PICKLE:\n6461\t            case SNAPPY_PICKLE:\n6462\t            case BESTEFFORT_PICKLE:\n6463\t            case BESTEFFORT_SNAPPY_PICKLE: {\n6464\t                // Figure out which PythonPickle instance to use; a\n6465\t                // best-effort pickler is a different instance, not just a\n6466\t                // different format.\n6467\t                final boolean bestEffort =\n6468\t                    (valueFormat == PythonValueFormat.BESTEFFORT_PICKLE ||\n6469\t                     valueFormat == PythonValueFormat.BESTEFFORT_SNAPPY_PICKLE);\n6470\t                final PythonPickle pickle = bestEffort\n6471\t                    ? myBestEffortPythonPickle.get()\n6472\t                    : ourPythonPickle.get();\n6473\t\n6474\t                // Pickle it and compress that if it was asked for and we\n6475\t                // can manage it. Compressing needs the data as a byte[], which"
+    },
+    {
+      "step": 45,
+      "tool": "read_file",
+      "args": {
+        "start": 6415,
+        "end": 6425,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 6415-6425 of 10599]\n6415\t        {\n6416\t            // What we'll be sending back\n6417\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?\n6423\t                if (object instanceof PythonObjectImpl) {\n6424\t                    // A wrapped Python object\n6425\t                    bados.dataOut.writeInt(((PythonObjectImpl)object).getId());"
+    },
+    {
+      "step": 46,
+      "tool": "edit_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "old": "            switch (valueFormat) {\n            case REFERENCE:\n            case PYTHON_REFERENCE:\n                // What do we have to give back?\n                if (object instanceof PythonObjectImpl) {\n                    // A wrapped Python object\n                    bados.dataOut.writeInt(((Pyt...",
+        "new": "            switch (valueFormat) {\n            case REFERENCE:\n            case PYTHON_REFERENCE:\n                // What do we have to give back?\n                if (object instanceof PythonObjectImpl) {\n                    // A wrapped Python object\n                    bados.dataOut.writeInt(((Pyt..."
+      },
+      "output": "old text not found, check the exact text and whitespace"
+    },
+    {
+      "step": 47,
+      "tool": "read_file",
+      "args": {
+        "end": 6435,
+        "start": 6418,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 6418-6435 of 10599]\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?\n6423\t                if (object instanceof PythonObjectImpl) {\n6424\t                    // A wrapped Python object\n6425\t                    bados.dataOut.writeInt(((PythonObjectImpl)object).getId());\n6426\t                    buildMessage(buf.dataOut,\n6427\t                                 MessageType.PYTHON_REFERENCE,\n6428\t                                 threadId,\n6429\t                                 reqId,\n6430\t                                 bados.bytes);\n6431\t                }\n6432\t                else if (object instanceof PythonProxyHandler) {\n6433\t                    // A Python object proxying for a Java one\n6434\t                    bados.dataOut.writeInt(((PythonProxyHandler)object).getId());\n6435\t                    buildMessage(buf.dataOut,"
+    },
+    {
+      "step": 48,
+      "tool": "read_file",
+      "args": {
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "start": 6415,
+        "end": 6460
+      },
+      "output": "[lines 6415-6460 of 10599]\n6415\t        {\n6416\t            // What we'll be sending back\n6417\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?\n6423\t                if (object instanceof PythonObjectImpl) {\n6424\t                    // A wrapped Python object\n6425\t                    bados.dataOut.writeInt(((PythonObjectImpl)object).getId());\n6426\t                    buildMessage(buf.dataOut,\n6427\t                                 MessageType.PYTHON_REFERENCE,\n6428\t                                 threadId,\n6429\t                                 reqId,\n6430\t                                 bados.bytes);\n6431\t                }\n6432\t                else if (object instanceof PythonProxyHandler) {\n6433\t                    // A Python object proxying for a Java one\n6434\t                    bados.dataOut.writeInt(((PythonProxyHandler)object).getId());\n6435\t                    buildMessage(buf.dataOut,\n6436\t                                 MessageType.PYTHON_REFERENCE,\n6437\t                                 threadId,\n6438\t                                 reqId,\n6439\t                                 bados.bytes);\n6440\t                }\n6441\t                else if (valueFormat == PythonValueFormat.PYTHON_REFERENCE) {\n6442\t                    // We can't turn this into a Python object referenc"
+    },
+    {
+      "step": 49,
+      "tool": "search",
+      "args": {
+        "path": "java/src/main",
+        "pattern": "case SHMDATA:"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:7123:            case SHMDATA: {"
+    },
+    {
+      "step": 50,
+      "tool": "read_file",
+      "args": {
+        "start": 7110,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 7150
+      },
+      "output": "[lines 7110-7150 of 10599]\n7110\t\n7111\t            case REFERENCE: {\n7112\t                // Simply grab the handle and add the associated object, it\n7113\t                // may be null which is okay\n7114\t                final long handle = bytes.getLong(offset);\n7115\t                offset += Long.BYTES;\n7116\t\n7117\t                if (LOG.isLoggable(Level.FINEST)) {\n7118\t                    LOG.finest(\"Grabbed handle \" + handle);\n7119\t                }\n7120\t                result = myHandleMapping.getObject(handle);\n7121\t            }   break;\n7122\t\n7123\t            case SHMDATA: {\n7124\t                // The object of interest was written natively, and we have to\n7125\t                // read it. We use the incoming object, which is a deconstructed\n7126\t                // {@link JniPJRmi$ArrayHandle}, to read it.\n7127\t\n7128\t                // This won't work if JniPJRmi isn't working\n7129\t                if (!JniPJRmi.isAvailable()) {\n7130\t                    throw new UnsupportedOperationException(\n7131\t                        \"Unable to read shared-memory data \" +\n7132\t                        \"since JNI is not available\"\n7133\t                    );\n7134\t                }\n7135\t\n7136\t                // First, we read the filename as a String\n7137\t                final int countString = readLength(bytes, offset, \"filename length\");\n7138\t                offset += Integer.BYTES;\n7139\t                final byte[] bufferString = getByteArray(countString);\n7140\t                byte"
+    },
+    {
+      "step": 51,
+      "tool": "search",
+      "args": {
+        "pattern": "PythonValueFormat",
+        "path": "java/src/main"
+      },
+      "output": "You already made this exact call 3 times with the same result. Do something different."
+    },
+    {
+      "step": 52,
+      "tool": "search",
+      "args": {
+        "pattern": "valueFormat",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:861:    private enum PythonValueFormat\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:875:        private static final PythonValueFormat[] VALUES =\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:876:            new PythonValueFormat[0xff];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:878:            for (PythonValueFormat rf : PythonValueFormat.values()) {\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:897:        public PythonValueFormat uncompressed()\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:917:         * Get the PythonValueFormat instance for a given ID.\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:919:        public static PythonValueFormat byId(final byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:921:            PythonValueFormat result = VALUES[Byte.toUnsignedInt(id)];\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:924:                    \"Bad PythonValueFormat value: '\" + (char)id + \"' \" + (int)id\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:933:        private PythonValueFormat(byte id)\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5448:            bados.dataOut.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5719:                    out.writeByte(PythonValueFormat.REFERENCE.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5774:                        out.writeByte(PythonValueFormat.SHMDATA.id);\njava/src/main/java/com/deshaw/pjrmi/PJRmi.java:5798:        "
+    },
+    {
+      "step": 53,
+      "tool": "read_file",
+      "args": {
+        "start": 6400,
+        "end": 6525,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 6400-6479 of 10599]\n6400\t         * Convert an object to a payload byte stream, following the given\n6401\t         * return format.\n6402\t         *\n6403\t         * @param objectType Type that the client should use when interpreting\n6404\t         *                   the object. May be {@code null} when\n6405\t         *                   {@code valueFormat} is not\n6406\t         *                   {@link PythonValueFormat#REFERENCE}\n6407\t         */\n6408\t        private void renderObject(final long                      threadId,\n6409\t                                  final int                       reqId,\n6410\t                                  final ByteListDataOutputStream buf,\n6411\t                                  final PythonValueFormat         valueFormat,\n6412\t                                  final Object                    object,\n6413\t                                  final TypeDescription           objectType)\n6414\t            throws Throwable\n6415\t        {\n6416\t            // What we'll be sending back\n6417\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?\n6423\t                if (object instanceof PythonObjectImpl) {\n6424\t                    // A wrapped Python object\n6425\t                    bados.dataOut.writeInt(((PythonObjectImpl)object).getId());\n6426\t         "
+    },
+    {
+      "step": 54,
+      "tool": "read_file",
+      "args": {
+        "start": 6480,
+        "end": 6560,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 6480-6559 of 10599]\n6480\t                final byte[]   compressed =\n6481\t                    (valueFormat.isCompressed() && isCompressible(bytes.size()))\n6482\t                        ? Snappy.compress(bytes.toArray())\n6483\t                        : null;\n6484\t\n6485\t                // Stuff this into our buffer. Note that the length goes first\n6486\t                // here, and the format after it; writeObject() sends the same\n6487\t                // two fields the other way around. Each matches the reader on\n6488\t                // the Python side which parses it.\n6489\t                // Number of bytes sent = data size + valueFormat byte.\n6490\t                if (compressed != null) {\n6491\t                    bados.dataOut.writeLong(compressed.length + 1);\n6492\t                    bados.dataOut.writeByte(valueFormat.id);\n6493\t                    bados.dataOut.write    (compressed, 0, compressed.length);\n6494\t                }\n6495\t                else {\n6496\t                    bados.dataOut.writeLong(bytes.size() + 1);\n6497\t                    bados.dataOut.writeByte(valueFormat.uncompressed().id);\n6498\t                    bytes.writeTo(bados.dataOut);\n6499\t                }\n6500\t\n6501\t                // And package it up\n6502\t                buildMessage(buf.dataOut,\n6503\t                             MessageType.PICKLE_BYTES,\n6504\t                             threadId,\n6505\t                             reqId,\n6506\t                             bados.bytes);\n6507\t    "
+    },
+    {
+      "step": 55,
+      "tool": "edit_file",
+      "args": {
+        "new": "            case RAW_PICKLE:\n            case SNAPPY_PICKLE:\n            case BESTEFFORT_PICKLE:\n            case BESTEFFORT_SNAPPY_PICKLE: {",
+        "old": "            case RAW_PICKLE:\n            case SNAPPY_PICKLE:\n            case BESTEFFORT_PICKLE:\n            case BESTEFFORT_SNAPPY_PICKLE:\n            case SHMDATA: {",
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "old text not found, check the exact text and whitespace"
+    },
+    {
+      "step": 56,
+      "tool": "read_file",
+      "args": {
+        "end": 6515,
+        "start": 6455,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "[lines 6455-6515 of 10599]\n6455\t                                 reqId,\n6456\t                                 bados.bytes);\n6457\t                }\n6458\t                return;\n6459\t\n6460\t            case RAW_PICKLE:\n6461\t            case SNAPPY_PICKLE:\n6462\t            case BESTEFFORT_PICKLE:\n6463\t            case BESTEFFORT_SNAPPY_PICKLE: {\n6464\t                // Figure out which PythonPickle instance to use; a\n6465\t                // best-effort pickler is a different instance, not just a\n6466\t                // different format.\n6467\t                final boolean bestEffort =\n6468\t                    (valueFormat == PythonValueFormat.BESTEFFORT_PICKLE ||\n6469\t                     valueFormat == PythonValueFormat.BESTEFFORT_SNAPPY_PICKLE);\n6470\t                final PythonPickle pickle = bestEffort\n6471\t                    ? myBestEffortPythonPickle.get()\n6472\t                    : ourPythonPickle.get();\n6473\t\n6474\t                // Pickle it and compress that if it was asked for and we\n6475\t                // can manage it. Compressing needs the data as a byte[], which\n6476\t                // limits how much of it there can be, so anything larger goes\n6477\t                // out uncompressed under the format which says so; the client\n6478\t                // keys off the format byte it gets, not the one it asked for.\n6479\t                final ByteList bytes = pickle.toByteList(object);\n6480\t                final byte[]   compressed =\n6481\t                    (valueFormat"
+    },
+    {
+      "step": 57,
+      "tool": "search",
+      "args": {
+        "pattern": "case SHMDATA:",
+        "path": "java/src/main"
+      },
+      "output": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java:7123:            case SHMDATA: {"
+    },
+    {
+      "step": 58,
+      "tool": "read_file",
+      "args": {
+        "start": 6410,
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java",
+        "end": 6425
+      },
+      "output": "[lines 6410-6425 of 10599]\n6410\t                                  final ByteListDataOutputStream buf,\n6411\t                                  final PythonValueFormat         valueFormat,\n6412\t                                  final Object                    object,\n6413\t                                  final TypeDescription           objectType)\n6414\t            throws Throwable\n6415\t        {\n6416\t            // What we'll be sending back\n6417\t            final ByteListDataOutputStream bados = ourByteOutBuffer.get();\n6418\t\n6419\t            switch (valueFormat) {\n6420\t            case REFERENCE:\n6421\t            case PYTHON_REFERENCE:\n6422\t                // What do we have to give back?\n6423\t                if (object instanceof PythonObjectImpl) {\n6424\t                    // A wrapped Python object\n6425\t                    bados.dataOut.writeInt(((PythonObjectImpl)object).getId());"
+    },
+    {
+      "step": 59,
+      "tool": "edit_file",
+      "args": {
+        "old": "            switch (valueFormat) {\n            case REFERENCE:\n            case PYTHON_REFERENCE:\n                // What do we have to give back?\n                if (object instanceof PythonObjectImpl) {\n                    // A wrapped Python object\n                    bados.dataOut.writeInt(((Pyt...",
+        "new": "            switch (valueFormat) {\n            case REFERENCE:\n            case PYTHON_REFERENCE:\n                // What do we have to give back?\n                if (object instanceof PythonObjectImpl) {\n                    // A wrapped Python object\n                    bados.dataOut.writeInt(((Pyt...",
+        "path": "java/src/main/java/com/deshaw/pjrmi/PJRmi.java"
+      },
+      "output": "ok"
+    },
+    {
+      "step": 60,
+      "tool": "bash",
+      "args": {
+        "command": "./gradlew --offline -q :python:buildExt && cd python && PYTHONPATH=. python3 -m pytest tests/pjrmi_tests.py::TestPJRmi::test_cubemath tests/pjrmi_tests.py::TestPJRmi::test_hypercube_array_copy_kwarg -x -q -p no:cacheprovider"
+      },
+      "output": "[exit 1]\n ID\n        #  int32  : Handle\n        #  int32  : Raw data len\n        #  byte[] : Any raw data\n        (type_id, idx) = self._read_int32(payload, 0)\n        (handle,  idx) = self._read_int64(payload, idx)\n        (raw_len, idx) = self._read_int32(payload, idx)\n        if raw_len >= 0:\n            raw  = payload[idx : idx + raw_len]\n            idx += raw_len\n        else:\n            raw = None\n    \n        # Create the object (having this handle makes debugging easier)\n        ex = self._create_object(type_id, handle, raw)\n    \n        # And raise the exception with this object\n>       raise ex\nE       pjrmi.java.lang.IllegalArgumentException: java.lang.IllegalArgumentException: Expected an ArrayHandle for SHMDATA, got [D\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.renderObject(PJRmi.java:6465)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7860)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: java.lang.IllegalArgumentException\n=========================== short test summary info ============================\nFAILED tests/pjrmi_tests.py::TestPJRmi::test_cubemath - pjrmi.java.lang.Illeg...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.06s\nwarning: using incubating module(s): jdk.incubator.vector\n1"
+    }
+  ],
+  "diff": "diff --git a/java/src/main/java/com/deshaw/pjrmi/PJRmi.java b/java/src/main/java/com/deshaw/pjrmi/PJRmi.java\nindex b54d2e5..1427723 100644\n--- a/java/src/main/java/com/deshaw/pjrmi/PJRmi.java\n+++ b/java/src/main/java/com/deshaw/pjrmi/PJRmi.java\n@@ -6457,6 +6457,23 @@ public abstract class PJRmi\n                 }\n                 return;\n \n+            case SHMDATA: {\n+                // A shared-memory data handle\n+                if (!(object instanceof JniPJRmi.ArrayHandle)) {\n+                    throw new IllegalArgumentException(\n+                        \"Expected an ArrayHandle for SHMDATA, got \" +\n+                        (object != null ? object.getClass().getName() : \"null\")\n+                    );\n+                }\n+                final JniPJRmi.ArrayHandle arrayInfo =\n+                    (JniPJRmi.ArrayHandle)object;\n+                writeShmObject(threadId, reqId, buf,\n+                               arrayInfo.filename,\n+                               arrayInfo.numElems,\n+                               arrayInfo.type);\n+            }\n+            return;\n+\n             case RAW_PICKLE:\n             case SNAPPY_PICKLE:\n             case BESTEFFORT_PICKLE:\n",
+  "test_output_tail": "self._read_result(req_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\npjrmi/__init__.py:1866: in _read_result\n    return handler(msg_type, payload)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.pjrmi_tests.MyPJRmi object at 0x7f8d55962fc0>, msg_type = b'd'\npayload = b'\\x00\\x00\\x00~,\\x18+\\x88\\x00\\x00\\x00\\x10\\xff\\xff\\xff\\xff'\n\n    def _handle_exception(self, msg_type: bytes, payload: bytes) -> None:\n        # This is the result of calling a method on an object\n        #  int32  : Type ID\n        #  int32  : Handle\n        #  int32  : Raw data len\n        #  byte[] : Any raw data\n        (type_id, idx) = self._read_int32(payload, 0)\n        (handle,  idx) = self._read_int64(payload, idx)\n        (raw_len, idx) = self._read_int32(payload, idx)\n        if raw_len >= 0:\n            raw  = payload[idx : idx + raw_len]\n            idx += raw_len\n        else:\n            raw = None\n    \n        # Create the object (having this handle makes debugging easier)\n        ex = self._create_object(type_id, handle, raw)\n    \n        # And raise the exception with this object\n>       raise ex\nE       pjrmi.java.lang.IllegalArgumentException: java.lang.IllegalArgumentException: Expected an ArrayHandle for SHMDATA, got [D\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.renderObject(PJRmi.java:6465)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.handleMethodCall(PJRmi.java:7860)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection.receive(PJRmi.java:6233)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.work(PJRmi.java:3652)\nE       \tat com.deshaw.pjrmi.PJRmi$Connection$Worker.run(PJRmi.java:3577)\n\npjrmi/__init__.py:2135: java.lang.IllegalArgumentException\n=========================== short test summary info ============================\nFAILED tests/pjrmi_tests.py::TestPJRmi::test_cubemath - pjrmi.java.lang.Illeg...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.90s\n"
+}
