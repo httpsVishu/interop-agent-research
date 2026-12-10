@@ -86,7 +86,21 @@ The Fisher p for this split is about 0.11.
 
 **Paired bugs.** Three bugs ran through both a Python test and a Java test under the second setting. One was fixed both ways, one only through the Java test and one neither way. The Python entry never did better than the Java entry.
 
-**Where failures cluster.** Flash-lite left 6 tasks unfixed under the second setting. Every one is either a Python-test task or has its bug at `PythonPickle.java:930`. Three tasks have a bug on that line, from two different planted edits, and none was fixed, and Qwen also failed the two of them it ran. The transcripts of these runs have not been read, so the reason is unknown.
+**Why the unfixed runs failed.** The six unfixed runs under the second setting were read by hand, and all 17 runs under that setting were compared on simple counts. Four of the six never had the faulty line on screen. Three of those followed the symptom into the wrong place. One searched for `ArrayIndexOutOfBoundsException` 18 times and read only `PJRmi.java`. One made a speculative 28 line edit to `PJRmi.java` while the bug was in `PythonPickle.java`, and its build then failed. One chased the `STACK_GLOBAL` opcode when the bug was in a line reading loop. The fourth opened the right file and read other regions. Two runs did have the faulty line on screen and did not recognise it, one five times and one once at step 44. Five of the six unfixed runs made no edit at all. Ten of the 11 fixed runs made a single edit and one made two, which suggests that once the agent found the line the fix itself was easy. Locating the bug was the hard part.
+
+Nine of the 11 fixes finished within 25 steps. The other two finished at steps 48 and 60, so a larger budget could rescue a few unfixed runs, but five of the six unfixed runs had made no edit by step 60. Java stack frames reached the agent in every Python-test task, with 4 to 13 frames in the first command output. Two unfixed Python-test tasks had 12 and 13 frames, the same as the two fixed ones, so missing stack frames do not explain why Python-test tasks fared worse. Reads with a malformed path, such as one ending in `}Nbsp;`, happened in 10 of the 17 runs, including 6 of the 11 fixed runs, so they waste steps but do not separate fixed from unfixed runs.
+
+| | fixed, 11 runs | unfixed, 6 runs |
+|---|---|---|
+| median steps | 18 | 60 |
+| searches, median (average) | 4 (10.7) | 38.5 (39.0) |
+| file reads, average | 7.3 | 18.3 |
+| edits, average | 1.1 | 0.7, five runs made none |
+| test runs, average | 2.5 | 1.2 |
+| runs that ran tests at least twice | 10 of 11 | 1 of 6 |
+| runs with a malformed read path | 6 of 11 | 4 of 6 |
+
+These differences are partly circular. Runs that did not find the bug kept searching until the step limit, and runs that made an edit re-ran the test to check it, so the table mostly describes what happens after an early success or failure and does not show what causes it. This is one person's reading of the transcripts and counts from them, not a systematic labelling.
 
 **Effort.** Fixed runs took about 5 minutes, 23 steps and 110,000 tokens on average. Unfixed runs always used all 60 steps and took about 16 minutes and 392,000 tokens. Cross tasks averaged 44 steps and 272,000 tokens against 28 steps and 154,000 for java tasks. Minutes cover the whole run including the sandbox and scoring builds, so they do not measure model thinking time. A run counts as fixed if its final edit passes, even if it used all its steps, so the fix recorded at 60 steps may have been in place earlier.
 
@@ -109,7 +123,7 @@ The Fisher p for this split is about 0.11.
 - Qwen ran only under the first setting. Stronger Gemini models were overloaded or unavailable on the free tier on every attempt, so no stronger model was run.
 - The runs happened over several days and used a model alias that Google can repoint. Qwen ran in November, flash-lite under the first setting on November 28 and 29 and under the second setting from December 2 to 5.
 - Minutes include sandbox and scoring builds. Qwen's minutes also include token pacing for the Groq free tier.
-- The failing transcripts have not been fully labelled. The entry language and line 930 observations are exploratory.
+- Six unfixed runs under the second setting were read and labelled informally by one person, and all 17 runs were compared on simple counts. Fixed runs were not read in detail. The failure patterns, the entry language gap and the line 930 cluster are exploratory.
 - The test environment is memory constrained. Several tests fail on clean code in one long container run and are excluded from every task.
 - Free tier providers may use prompts to improve their products. This is fine here because PJRmi is open source.
 
@@ -119,7 +133,7 @@ The Fisher p for this split is about 0.11.
 - Repeat the second setting to measure its noise and rerun later to check for model alias drift.
 - Run a stronger model under the second setting when availability and quota allow.
 - Add more bugs, balanced across files and directions, including Python-only tasks, Python bugs found from Java tests and bugs mined from real PJRmi history.
-- Read the unfixed transcripts and label why each failed, starting with the Python-test tasks and the bugs at `PythonPickle.java:930`.
+- Run several independent attempts per task at a higher temperature to test whether early localisation is a matter of luck, and test a locating aid such as a context reset after 20 steps without an edit.
 - Test how withholding the failing test names changes the results.
 
 ## Layout
